@@ -1,14 +1,14 @@
 +++
 content_offer = "reserved"
 outputs = ["HTML"]
-title = "Guilt-Free IT for Computers"
+title = "Keegoid Guilt-Free IT"
 weight = 40
 eyebrow = "For the computer you rely on"
 headline = "Ask for computer help without watching the clock."
-intro = "Guilt-Free IT is Keegoid’s remote computer support service. The Tech Care Plan is its monthly subscription for proactive maintenance and knowing who to call when something goes wrong. Covered help has no hourly fee."
+intro = "Keegoid Guilt-Free IT is remote computer support. The monthly computer care plan gives you proactive maintenance and the peace of mind of knowing who to call when something goes wrong. Covered help has no hourly fee."
 price = "Personal use $30 / Business use $50"
 price_detail = "USD / month / computer + applicable sales tax"
-format = "Tech Care Plan · Remote support + routine maintenance"
+format = "Monthly computer care plan · Remote support + routine maintenance"
 summary = "Everyday remote computer help and routine maintenance. Covered support has no hourly fee."
 description = "Remote computer support for $30 USD per computer per month for personal use or $50 for business use, plus applicable sales tax. Covered support has no hourly fee."
 cta_label = "Contact me"
@@ -32,7 +32,7 @@ title = "Know the monthly price"
 text = "$30 for personal use or $50 for business use, USD per computer per month, plus applicable sales tax. Covered support has no hourly fee."
 +++
 
-## What the Tech Care Plan includes
+## What the monthly computer care plan includes
 
 Get routine maintenance to catch issues early and remote help with everyday Windows, Mac and Linux problems or questions. Covered support has no hourly fee. Each subscription unit covers one computer.
 
@@ -40,7 +40,7 @@ Get routine maintenance to catch issues early and remote help with everyday Wind
 
 This service covers remote help with everyday Windows, Mac and Linux computer issues, questions, and routine maintenance. Typical support hours are Monday–Friday, 8 a.m.–8 p.m. Pacific Time. On-site visits and physical repairs are outside its scope. Other work requires a separate quote and your approval.
 
-The Tech Care Plan is part of Guilt-Free IT, separate from Keegoid’s AI consulting services.
+The monthly computer care plan is part of Keegoid Guilt-Free IT, separate from Keegoid’s AI consulting services.
 
 ## Read the service terms
 
