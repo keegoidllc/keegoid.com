@@ -26,11 +26,20 @@ title = "Practice getting a file back"
 text = "Restore a sample file during setup so you know what recovery looks like before you need it."
 +++
 
-## Do I need managed backup?
+## Why pay Keegoid $25 a month instead of Backblaze $99 a year?
 
-If you're comfortable setting up backup software, checking its status, and restoring files yourself, [Backblaze Computer Backup](https://www.backblaze.com/cloud-backup/pricing) is a good choice on its own. Its published annual price is **$99 per computer**, or **$8.25 per month when paid annually**, before any applicable tax. There’s no reason to pay Keegoid extra if you’d rather handle those steps yourself.
+**Buy Backblaze directly if you’re happy to manage it yourself.** [Backblaze Computer Backup](https://www.backblaze.com/cloud-backup/pricing) is $99 per computer when paid annually. You install it, check that your backups are current, and restore files yourself when you need them.
 
-The proposed Keegoid file backup rate is **$25 per protected computer per month**, including the backup license, in addition to your computer care plan. The difference pays for the work around the software: checking what’s covered, watching for a problem, showing you a real restore, and helping with recovery when a file goes missing. It isn’t a charge for more storage.
+**Choose Keegoid if you want someone to take care of those steps with you.** The proposed managed add-on is **$25 per protected computer per month**, or **$300 over 12 months**, including the Backblaze license. That’s **$201 more over a year** than buying directly, before any applicable tax. This is an optional add-on to your Guilt-Free IT computer care plan, not the price of the care plan itself.
+
+Here’s what that difference pays for:
+
+- **Know what’s covered.** We review what you’d miss most and check whether those files and drives are included.
+- **Find out if backups fall behind.** If a laptop hasn’t backed up for a while, we check the status and follow up so you don’t discover the gap while trying to recover a file.
+- **Try a restore before you need one.** During setup, we recover a sample file so you can see what getting it back actually looks like.
+- **Call someone who knows your setup.** If you delete the wrong folder or a drive fails, Keegoid helps you find the right backup and restore individual files instead of leaving you to figure it out on your own.
+
+You’re not paying for extra storage. You’re paying for someone to check on your backup and help when it matters.
 
 ## Choose what you need to recover
 
