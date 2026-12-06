@@ -42,6 +42,8 @@ A short email tells you what I checked or fixed, what it helps prevent, and if a
 
 > **Example:** I installed this month’s security updates and checked that your computer started back up. Those updates close known security gaps. Nothing you need to do.
 
+[One quick tip: try a passkey](/posts/try-a-passkey/).
+
 ## Is it right for your computer?
 
 This service covers remote help with everyday Windows, Mac and Linux computer issues, questions, and routine maintenance. Typical support hours are Monday–Friday, 8 a.m.–8 p.m. Pacific Time. On-site visits and physical repairs are outside its scope. Other work requires a separate quote and your approval.
