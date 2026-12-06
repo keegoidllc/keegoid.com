@@ -1,7 +1,7 @@
 +++
 content_offer = "reserved"
 title = "Services"
-description = "Practical AI consulting for people and businesses, everyday remote computer support, and developer testing materials from Keegoid LLC."
+description = "Practical AI consulting for people and businesses and everyday remote computer support from Keegoid LLC."
 outputs = ["HTML"]
 +++
 
