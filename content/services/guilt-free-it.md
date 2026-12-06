@@ -2,7 +2,7 @@
 content_offer = "reserved"
 outputs = ["HTML"]
 title = "Keegoid Guilt-Free IT"
-weight = 40
+weight = 5
 eyebrow = "For the computer you rely on"
 headline = "Ask for computer help without watching the clock."
 intro = "Keegoid Guilt-Free IT is remote computer support. The monthly computer care plan gives you proactive maintenance and the peace of mind of knowing who to call when something goes wrong. Covered help has no hourly fee."
