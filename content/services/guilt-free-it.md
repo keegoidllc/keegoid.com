@@ -1,11 +1,11 @@
 +++
 content_offer = "reserved"
 outputs = ["HTML"]
-title = "Keegoid Guilt-Free IT"
+title = "Guilt-Free IT"
 weight = 5
 eyebrow = "For the computer you rely on"
 headline = "Ask for computer help without watching the clock."
-intro = "Keegoid Guilt-Free IT is remote computer support. The monthly computer care plan gives you proactive maintenance and the peace of mind of knowing who to call when something goes wrong. Covered help has no hourly fee."
+intro = "Guilt-Free IT is remote computer support. The monthly computer care plan gives you proactive maintenance and the peace of mind of knowing who to call when something goes wrong. Covered help has no hourly fee."
 price = "Personal use $30 / Business use $50"
 price_detail = "USD / month / computer + applicable sales tax"
 format = "Monthly computer care plan · Remote support + routine maintenance"
@@ -48,7 +48,7 @@ A short email tells you what I checked or fixed, what it helps prevent, and if a
 
 This service covers remote help with everyday Windows, Mac and Linux computer issues, questions, and routine maintenance. Typical support hours are Monday–Friday, 8 a.m.–8 p.m. Pacific Time. On-site visits and physical repairs are outside its scope. Other work requires a separate quote and your approval.
 
-The monthly computer care plan is part of Keegoid Guilt-Free IT, separate from Keegoid’s AI consulting services.
+The monthly computer care plan is part of Guilt-Free IT, separate from Keegoid’s AI consulting services.
 
 ## Optional: managed backup
 
