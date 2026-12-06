@@ -68,3 +68,18 @@ test('superseded prices and checkouts are absent from public offer pages', async
   assert.match(text(terms), /Cancel before the scheduled session or assessment begins for a full refund/);
   assert.match(text(terms), /A purchase made under an earlier offer keeps its agreed scope and terms/);
 });
+
+test('Guilt-Free IT comes first without duplicating cards on both listings', async () => {
+  const expected = [
+    '/services/guilt-free-it/',
+    '/services/personal-ai-session/',
+    '/services/business-ai-assessment/',
+    '/services/ai-implementation/',
+    '/services/backups/',
+  ];
+  for (const route of ['/', '/services/']) {
+    const page = await html(route);
+    const cards = [...page.matchAll(/<article class="service-card">[\s\S]*?<h3><a href="([^"]+)"/g)];
+    assert.deepEqual(cards.map(match => match[1]), expected, route);
+  }
+});
