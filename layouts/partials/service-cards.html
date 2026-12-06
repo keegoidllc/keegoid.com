@@ -1,5 +1,11 @@
 <div class="service-grid">
-{{ range (where .Site.RegularPages "Section" "services").ByWeight }}
+{{ $services := (where .Site.RegularPages "Section" "services").ByWeight }}
+{{ if .IsHome }}
+  {{ with .Site.GetPage "/services/guilt-free-it" }}
+    {{ $services = union (slice .) $services }}
+  {{ end }}
+{{ end }}
+{{ range $services }}
   <article class="service-card">
     <p class="eyebrow">{{ .Params.eyebrow }}</p>
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
