@@ -42,6 +42,10 @@ This service covers remote help with everyday Windows, Mac and Linux computer is
 
 The monthly computer care plan is part of Keegoid Guilt-Free IT, separate from Keegoid’s AI consulting services.
 
+## Optional: managed backup
+
+Want help making sure your files are backed up and getting them back when you need them? [Explore managed computer backups](/services/backups/), including file backup for everyday computers and separately quoted full-system recovery for Windows business PCs. Add backup only to the computers that need it.
+
 ## Read the service terms
 
 The existing scope, cancellation, proportional refund, payment, and remote-access terms are available in the [Guilt-Free IT terms section](/terms/guilt-free-it/).
