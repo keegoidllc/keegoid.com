@@ -2,7 +2,7 @@
 content_offer = "reserved"
 outputs = ["HTML"]
 title = "Managed computer backups"
-weight = 45
+weight = 7
 eyebrow = "Optional Guilt-Free IT add-on"
 headline = "Know your files are backed up. Know who to call to get them back."
 intro = "Backup software makes a copy. Keegoid helps you set it up, checks that backups are keeping up, and helps you get your files back when you need them. Choose file backup for an everyday computer or ask about full-system recovery for a Windows business PC."

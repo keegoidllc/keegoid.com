@@ -529,7 +529,7 @@ code {
 .section-heading>a { font-size:1rem; }
 .service-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1.2rem; }
 .service-card { grid-column:span 2; min-width:0; display:flex; flex-direction:column; padding:1.65rem; background:var(--surface); border:1px solid var(--rule); border-radius:.65rem; }
-.service-card:nth-child(n+4) { grid-column:span 3; }
+.service-card:nth-child(-n+2) { grid-column:span 3; }
 .service-card .eyebrow { font-size:.69rem; margin-bottom:.65rem; }
 .service-card h3 { font-size:1.42rem; line-height:1.2; letter-spacing:-.025em; font-weight:700; margin:0 0 1rem; }
 .service-card h3 a { color:var(--ink); text-decoration:none; }
@@ -575,13 +575,15 @@ code {
   .header-row { flex-direction:column; align-items:flex-start; gap:.85rem; }
   .masthead { padding:1.25rem 0 .7rem; }
   .primary-nav { width:100%; gap:1.3rem; }
-  .service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .service-card, .service-card:nth-child(n+4) { grid-column:span 1; }
-  .service-card:last-child { grid-column:1/-1; }
   .service-hero { gap:1.75rem; grid-template-columns:minmax(0,1fr); padding:2.25rem 0; }
   .service-hero .price-panel { max-width:36rem; }
   .benefit-grid { gap:1.25rem; }
   .closing-cta { grid-template-columns:1fr; gap:1.5rem; }
+}
+@media (max-width:680px) {
+  .service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .service-card, .service-card:nth-child(-n+2) { grid-column:span 1; }
+  .service-card:last-child { grid-column:1/-1; }
 }
 @media (max-width:520px) {
   .page { padding-left:1.1rem; padding-right:1.1rem; }
@@ -592,7 +594,7 @@ code {
   .home-hero h1 { font-size:3.45rem; }
   .hero-intro { font-size:1.08rem; }
   .service-grid { grid-template-columns:1fr; }
-  .service-card, .service-card:nth-child(n+4) { grid-column:1; padding:1.4rem; }
+  .service-card, .service-card:nth-child(-n+2) { grid-column:1; padding:1.4rem; }
   .service-card h3 { font-size:1.45rem; }
   .benefit-grid { grid-template-columns:1fr; padding:1.75rem 0; gap:1.5rem; }
   .price-panel { padding:1.5rem; }
