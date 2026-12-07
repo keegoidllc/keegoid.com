@@ -6,9 +6,9 @@ weight = 7
 eyebrow = "Optional Guilt-Free IT add-on"
 headline = "Know your files are backed up. Know who to call to get them back."
 intro = "Backup software makes a copy. Keegoid helps you set it up, checks that backups are keeping up, and helps you get your files back when you need them. Choose file backup for an everyday computer or ask about full-system recovery for a Windows business PC."
-price = "$25 / month"
-price_detail = "Proposed pilot price · USD per protected computer + applicable tax · business image backup quoted separately"
-format = "Optional with a Guilt-Free IT monthly computer care plan"
+price = "$10 / month or $100 / year"
+price_detail = "Backup care pilot pricing · per computer + applicable tax · Backblaze subscription sold separately"
+format = "Optional with a Guilt-Free IT computer care plan"
 summary = "Get help setting up backups, checking that they run, and getting files back. Optional with Guilt-Free IT."
 description = "Compare direct Backblaze file backup with Keegoid managed file backup and separately quoted Windows business image backup."
 cta_label = "Ask about backup"
@@ -26,20 +26,19 @@ title = "Practice getting a file back"
 text = "Restore a sample file during setup so you know what recovery looks like before you need it."
 +++
 
-## Why pay Keegoid $25 a month instead of Backblaze $99 a year?
+## Your backup account. Help when you need it.
 
-**Buy Backblaze directly if you’re happy to manage it yourself.** [Backblaze Computer Backup](https://www.backblaze.com/cloud-backup/pricing) is $99 per computer when paid annually. You install it, check that your backups are current, and restore files yourself when you need them.
+Buy [Backblaze Computer Backup](https://www.backblaze.com/cloud-backup/pricing) directly for **$99/year per computer**. If you’re comfortable setting it up, checking it, and restoring files yourself, that’s all you need.
 
-**Choose Keegoid if you want someone to take care of those steps with you.** The proposed managed add-on is **$25 per protected computer per month**, or **$300 over 12 months**, including the Backblaze license. That’s **$201 more over a year** than buying directly, before any applicable tax. This is an optional add-on to your Guilt-Free IT computer care plan, not the price of the care plan itself.
+Want help? Add **Keegoid backup care for $10/month or $100/year per computer**. The annual price is 12 months for the price of 10. If you pay both annually, that’s **$199/year per computer before tax**, not including your Guilt-Free IT computer care plan. Backblaze bills you separately and your account stays yours.
 
-Here’s what that difference pays for:
+With backup care, we help you:
 
-- **Know what’s covered.** We review what you’d miss most and check whether those files and drives are included.
-- **Find out if backups fall behind.** If a laptop hasn’t backed up for a while, we check the status and follow up so you don’t discover the gap while trying to recover a file.
-- **Try a restore before you need one.** During setup, we recover a sample file so you can see what getting it back actually looks like.
-- **Call someone who knows your setup.** If you delete the wrong folder or a drive fails, Keegoid helps you find the right backup and restore individual files instead of leaving you to figure it out on your own.
+- Set up Backblaze and check that the files and drives you care about are covered.
+- Check backup status and follow up when backups fall behind.
+- Test a sample restore during setup and help recover individual files when needed.
 
-You’re not paying for extra storage. You’re paying for someone to check on your backup and help when it matters.
+**Pilot pricing.** Ask about availability; online purchase isn’t open yet.
 
 ## Choose what you need to recover
 
@@ -57,10 +56,10 @@ Before you buy, we’ll agree on what’s covered, storage and retention, how mu
 
 ## New and existing clients
 
-If you’re new to Guilt-Free IT, choose a [monthly computer care plan](/services/guilt-free-it/) and ask to add backup for the computers that need it. If you already have a plan, ask to add backup to the computers you choose. **You don’t need to start another computer care subscription.** The backup add-on is optional.
+If you’re new to Guilt-Free IT, choose a [computer care plan](/services/guilt-free-it/) and ask to add backup for the computers that need it. If you already have a plan, ask to add backup to the computers you choose. **You don’t need to start another computer care subscription.** The backup add-on is optional.
 
 ## Access and cancellation
 
-We’ll confirm in writing who owns the backup account, who can view or restore files, how to request help, and which work is included before activating a plan. Don’t send passwords or encryption keys by email. Monitoring backup status does not require reading the contents of your files.
+You own your Backblaze account and keep control of your files. We’ll agree on what we can check and how we’ll help with a restore before setup. Don’t share your password or encryption key. We don’t need to read your files to check backup status.
 
-If you cancel, we’ll review the provider’s retention and billing terms with you and agree on a handoff or export before managed coverage ends. Don’t rely on a canceled plan to retain a copy of your files.
+If you cancel Keegoid backup care, our checks and restore help end. Your backup keeps running as long as you keep your Backblaze subscription active. Canceling Backblaze itself is separate and subject to its retention terms.

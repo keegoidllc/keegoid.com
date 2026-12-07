@@ -84,3 +84,15 @@ test('Computer care and backups precede the AI services on both listings', async
     assert.match(page, /<h3><a href="\/services\/guilt-free-it\/">Guilt-Free IT<\/a><\/h3>/, route);
   }
 });
+
+test('Backup care prices exclude the client-owned license and checkout stays closed', async () => {
+  const page = await html('/services/backups/');
+  const copy = text(page);
+  for (const amount of ['$10/month', '$100/year', '$99/year', '$199/year']) assert(copy.includes(amount), amount);
+  assert.match(copy, /Backblaze bills you separately/);
+  assert.match(copy, /online purchase isn’t open yet/);
+  assert.match(copy, /Your backup keeps running as long as you keep your Backblaze subscription active/);
+  assert(!page.includes('buy.stripe.com'));
+  assert(!copy.includes('$25') && !copy.includes('including the Backblaze license'));
+  assert.match(text(await html('/services/guilt-free-it/')), /Backblaze is billed separately/);
+});
