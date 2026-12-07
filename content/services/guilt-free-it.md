@@ -52,7 +52,7 @@ The monthly computer care plan is part of Guilt-Free IT, separate from Keegoidâ€
 
 ## Optional: managed backup
 
-Want help making sure your files are backed up and getting them back when you need them? [Explore managed computer backups](/services/backups/), including file backup for everyday computers and separately quoted full-system recovery for Windows business PCs. Add backup only to the computers that need it.
+Want help making sure your files are backed up and getting them back when you need them? [Explore managed computer backups](/services/backups/), including optional care for your own Backblaze account at $10/month or $100/year per computer. Backblaze is billed separately. Full-system recovery for Windows business PCs is quoted separately.
 
 ## Read the service terms
 
