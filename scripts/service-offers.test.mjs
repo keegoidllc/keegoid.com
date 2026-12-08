@@ -96,3 +96,15 @@ test('Backup care prices exclude the client-owned license and checkout stays clo
   assert(!copy.includes('$25') && !copy.includes('including the Backblaze license'));
   assert.match(text(await html('/services/guilt-free-it/')), /Backblaze is billed separately/);
 });
+
+test('Guilt-Free IT preview separates estimates and existing-client help from payment', async () => {
+  const page = await html('/services/guilt-free-it/');
+  assert.match(page, /Choose your coverage/);
+  assert.match(page, /data-amount="30" checked/);
+  assert.match(page, /data-amount="50"/);
+  assert.match(page, /USD, plus applicable sales tax/);
+  assert.match(page, /mailto:support@keegoid\.com\?subject=Help%20with%20my%20Guilt-Free%20IT%20plan/);
+  assert.equal([...page.matchAll(/<a class="button"/g)].length, 1);
+  assert(!/buy\.stripe\.com|checkout\.stripe\.com|workers\.dev|<form\b/i.test(page));
+  assert.match(page, /Your monthly maintenance update/);
+});

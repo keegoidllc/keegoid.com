@@ -1,0 +1,35 @@
+<aside class="price-panel gfit-preview" aria-labelledby="gfit-preview-title">
+  <h2 id="gfit-preview-title">Choose your coverage</h2>
+  <fieldset id="gfit-choices" hidden>
+    <legend>Computer use</legend>
+    <div class="gfit-plan-options">
+      {{ range $index, $tier := .Params.price_tiers }}
+      <label class="gfit-plan-option">
+        <input type="radio" name="gfit-plan" value="{{ $tier.label }}" data-amount="{{ strings.TrimPrefix "$" $tier.amount }}"{{ if eq $index 0 }} checked{{ end }}>
+        <span><strong>{{ $tier.label }}</strong><br>{{ $tier.amount }} / month</span>
+      </label>
+      {{ end }}
+    </div>
+    <label class="gfit-quantity" for="gfit-computers">Computers
+      <select id="gfit-computers" name="gfit-computers">
+        {{ range seq 1 20 }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+      </select>
+    </label>
+  </fieldset>
+  <div id="gfit-fallback">{{ partial "service-price.html" (dict "page" . "variant" "panel") }}</div>
+  <div class="gfit-total" id="gfit-estimate" hidden>
+    <output id="gfit-monthly" for="gfit-computers" aria-live="polite"></output>
+    <span class="gfit-info">
+      <button type="button" class="gfit-info-toggle" aria-label="About this estimate" aria-describedby="gfit-estimate-detail" aria-expanded="false">i</button>
+      <span class="gfit-info-tip" id="gfit-estimate-detail" role="tooltip">USD per month, plus applicable sales tax. One plan unit per computer. Nothing is charged here.</span>
+    </span>
+  </div>
+  <div class="get-started">
+    <p class="gfit-tax" id="gfit-tax" hidden>USD, plus applicable sales tax</p>
+    <a class="button" id="gfit-contact" href="mailto:support@keegoid.com?subject=Guilt-Free%20IT%20setup">Contact me to get started <span aria-hidden="true">↗</span></a>
+    <p class="cta-note">Already a client? <a href="mailto:support@keegoid.com?subject=Help%20with%20my%20Guilt-Free%20IT%20plan">Get help with your plan</a>.</p>
+    <a class="terms-link" href="{{ .Params.terms_url | relURL }}">Read scope &amp; terms</a>
+  </div>
+</aside>
+{{ $script := resources.Get "js/gfit-plan-preview.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
