@@ -66,3 +66,7 @@ content/about-me.md
 
 # Private source and invitation code for encrypted personal introduction
 /.private-about/
+
+# Local opposite-model review logs written by agent-pr-flow
+.codex-reviews/
+.claude-reviews/
