@@ -1,0 +1,4 @@
+{{- /* Small colored-pencil sprig used as a section divider. Pass "fern" or "cedar". */ -}}
+{{- $art := resources.Get (printf "images/olympic/sprig-%s.jpg" .) -}}
+{{- $img := $art.Resize "360x webp q80" -}}
+<div class="sketch-divider" aria-hidden="true"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy" decoding="async"></div>

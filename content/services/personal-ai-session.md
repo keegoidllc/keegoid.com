@@ -1,6 +1,6 @@
 +++
 content_offer = "reserved"
-landscape_art = true
+landscape_art = "hurricane-ridge"
 outputs = ["HTML"]
 title = "Personal AI assessment"
 weight = 10

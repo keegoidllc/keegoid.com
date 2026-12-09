@@ -8,18 +8,28 @@
 
   {{ if .Params.private }}<meta name="robots" content="noindex, nofollow, noarchive">{{ end }}
 
+  {{- $ogDefault := "" -}}
+  {{- with resources.Get "images/olympic/hood-canal-olympics.jpg" -}}
+    {{- /* Whole drawing at 1100px under a white band that holds the logo: 1200x630. */ -}}
+    {{- $logo := (resources.Get "images/brand/keegoid-logo-1620.png").Resize "460x" -}}
+    {{- $card := .Resize "1100x" -}}
+    {{- $card = $card.Filter (images.Brightness 6) (images.Opacity 0.85) (images.Padding (sub 630 $card.Height) 50 0 50 "#ffffff") -}}
+    {{- $card = $card.Filter (images.Overlay $logo (div (sub 1200 $logo.Width) 2) 44) -}}
+    {{- $ogDefault = ($card.Process "jpg q86").Permalink -}}
+  {{- end -}}
+  {{- $ogImage := $ogDefault -}}{{- with .Params.background_image }}{{ $ogImage = absURL (string .) }}{{ end -}}
   <!-- Open Graph Meta Tags -->
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:image" content="{{ with .Params.background_image }}{{ . | absURL }}{{ else }}{{ .Site.Params.defaultImage | absURL }}{{ end }}">
+  <meta property="og:image" content="{{ $ogImage }}">
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ .Title }}">
   <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-  <meta name="twitter:image" content="{{ with .Params.background_image }}{{ . | absURL }}{{ else }}{{ .Site.Params.defaultImage | absURL }}{{ end }}">
+  <meta name="twitter:image" content="{{ $ogImage }}">
 
   <!-- Fonts -->
   <link rel="preload" href="/fonts/Figtree-Variable.woff2" as="font" type="font/woff2" crossorigin>

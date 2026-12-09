@@ -1,4 +1,10 @@
-{{ $art := resources.Get "images/colored-pencil-landscape.png" }}
-{{ $small := $art.Resize "480x webp q80" }}
-{{ $large := $art.Resize "960x webp q80" }}
-<figure class="landscape-art" aria-hidden="true"><img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w" sizes="(max-width: 768px) calc(100vw - 3rem), 720px" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="" loading="lazy" decoding="async"></figure>
+{{- /* Colored-pencil Olympic Peninsula scene for a page.
+     Front matter: landscape_art = "<name>" picks assets/images/olympic/<name>.jpg;
+     landscape_art = true keeps the Hood Canal default. */ -}}
+{{- $name := "hood-canal-olympics" -}}
+{{- with .Params.landscape_art }}{{ if eq (printf "%T" .) "string" }}{{ $name = . }}{{ end }}{{ end -}}
+{{- $art := resources.Get (printf "images/olympic/%s.jpg" $name) -}}
+{{- if not $art }}{{ errorf "landscape_art %q not found in assets/images/olympic/ (%s)" $name .RelPermalink }}{{ end -}}
+{{- $small := $art.Resize "640x webp q78" -}}
+{{- $large := $art.Resize "1280x webp q78" -}}
+<figure class="landscape-art" aria-hidden="true"><img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1280w" sizes="(max-width: 768px) calc(100vw - 3rem), 720px" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="" loading="lazy" decoding="async"></figure>

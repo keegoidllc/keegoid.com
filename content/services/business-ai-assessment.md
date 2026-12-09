@@ -1,6 +1,6 @@
 +++
 content_offer = "reserved"
-landscape_art = true
+landscape_art = "hood-canal-shore"
 outputs = ["HTML"]
 title = "Business AI assessment"
 weight = 20
