@@ -1,6 +1,6 @@
 <aside class="price-panel gfit-preview" aria-labelledby="gfit-preview-title">
   <h2 id="gfit-preview-title">Choose your coverage</h2>
-  <fieldset id="gfit-choices" hidden>
+  <fieldset id="gfit-choices" data-annual-months="{{ .Params.annual_paid_months }}" hidden>
     <legend>Computer use</legend>
     <div class="gfit-plan-options">
       {{ range $index, $tier := .Params.price_tiers }}
@@ -16,13 +16,21 @@
       </select>
     </label>
   </fieldset>
-  <div id="gfit-fallback">{{ partial "service-price.html" (dict "page" . "variant" "panel") }}</div>
+  <div id="gfit-fallback">
+    <dl class="gfit-static-prices">{{ range .Params.price_tiers }}
+      <dt>{{ .label }}</dt><dd>{{ .amount }}/month or ${{ mul (int (strings.TrimPrefix "$" .amount)) $.Params.annual_paid_months }}/year</dd>
+    {{ end }}</dl>
+    <p class="gfit-tax">Per computer, plus applicable sales tax. Pay for {{ .Params.annual_paid_months }} months, get 12.</p>
+  </div>
   <div class="gfit-total" id="gfit-estimate" hidden>
-    <output id="gfit-monthly" for="gfit-computers" aria-live="polite"></output>
-    <span class="gfit-info">
-      <button type="button" class="gfit-info-toggle" aria-label="About this estimate" aria-describedby="gfit-estimate-detail" aria-expanded="false">i</button>
-      <span class="gfit-info-tip" id="gfit-estimate-detail" role="tooltip">USD per month, plus applicable sales tax. One plan unit per computer. Nothing is charged here.</span>
-    </span>
+    <div class="gfit-total-row">
+      <output id="gfit-monthly" for="gfit-computers" aria-live="polite"></output>
+      <span class="gfit-info">
+        <button type="button" class="gfit-info-toggle" aria-label="About this estimate" aria-describedby="gfit-estimate-detail" aria-expanded="false">i</button>
+        <span class="gfit-info-tip" id="gfit-estimate-detail" role="tooltip">Annual care is paid up front: pay for {{ .Params.annual_paid_months }} months, get 12. Both estimates cover the computers selected. Nothing is charged here.</span>
+      </span>
+    </div>
+    <output id="gfit-yearly" class="gfit-yearly" for="gfit-computers" aria-live="polite"></output>
   </div>
   <div class="get-started">
     <p class="gfit-tax" id="gfit-tax" hidden>USD, plus applicable sales tax</p>

@@ -4,6 +4,8 @@
   const choices = panel.querySelector('#gfit-choices');
   const quantity = panel.querySelector('#gfit-computers');
   const monthly = panel.querySelector('#gfit-monthly');
+  const yearly = panel.querySelector('#gfit-yearly');
+  const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   const contact = panel.querySelector('#gfit-contact');
   const info = panel.querySelector('.gfit-info');
   const toggle = info.querySelector('button');
@@ -14,7 +16,10 @@
   function updateEstimate() {
     const plan = choices.querySelector('input:checked');
     const count = Number(quantity.value);
-    monthly.textContent = '$' + (Number(plan.dataset.amount) * count) + ' / month';
+    const monthTotal = Number(plan.dataset.amount) * count;
+    const annualTotal = monthTotal * Number(choices.dataset.annualMonths);
+    monthly.textContent = dollars.format(monthTotal) + ' / month';
+    yearly.textContent = 'Or ' + dollars.format(annualTotal) + '/year · save ' + dollars.format(monthTotal * 12 - annualTotal);
     const selection = plan.value + ' · ' + count + (count === 1 ? ' computer' : ' computers');
     contact.href = 'mailto:support@keegoid.com?subject=Guilt-Free%20IT%20setup&body=' +
       encodeURIComponent('Hi Keegan, I’m interested in Guilt-Free IT for: ' + selection + '.');
