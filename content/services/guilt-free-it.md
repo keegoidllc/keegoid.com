@@ -5,10 +5,11 @@ title = "Guilt-Free IT"
 weight = 5
 eyebrow = "For the computer you rely on"
 headline = "Ask for computer help without watching the clock."
-intro = "Guilt-Free IT is remote computer support. The monthly computer care plan gives you proactive maintenance and the peace of mind of knowing who to call when something goes wrong. Covered help has no hourly fee."
+intro = "Guilt-Free IT is remote computer support. The plan gives you proactive maintenance and the peace of mind of knowing who to call when something goes wrong. Covered help has no hourly fee."
 price = "Personal use $30 / Business use $50"
 price_detail = "USD / month / computer + applicable sales tax"
-format = "Monthly computer care plan · Remote support + routine maintenance"
+annual_paid_months = 10
+format = "Computer care plan · Remote support + routine maintenance"
 summary = "Everyday remote computer help and routine maintenance. Covered support has no hourly fee."
 description = "Remote computer support for $30 USD per computer per month for personal use or $50 for business use, plus applicable sales tax. Covered support has no hourly fee."
 cta_label = "Contact me"
@@ -28,11 +29,11 @@ text = "Get help with the computer questions that come up while you work, browse
 title = "Get remote support"
 text = "Receive help with everyday computer issues without an on-site visit. Remote access requires your permission."
 [[benefits]]
-title = "Know the monthly price"
-text = "$30 for personal use or $50 for business use, USD per computer per month, plus applicable sales tax. Covered support has no hourly fee."
+title = "Save two months every year"
+text = "Pay monthly, or pay for 10 months up front and get 12 months of the same care."
 +++
 
-## What the monthly computer care plan includes
+## What the computer care plan includes
 
 Get routine maintenance to catch issues early and remote help with everyday Windows, Mac and Linux problems or questions. Covered support has no hourly fee. Each subscription unit covers one computer.
 
@@ -48,7 +49,7 @@ A short email tells you what I checked or fixed, what it helps prevent, and if a
 
 This service covers remote help with everyday Windows, Mac and Linux computer issues, questions, and routine maintenance. Typical support hours are Monday–Friday, 8 a.m.–8 p.m. Pacific Time. On-site visits and physical repairs are outside its scope. Other work requires a separate quote and your approval.
 
-The monthly computer care plan is part of Guilt-Free IT, separate from Keegoid’s AI consulting services.
+The computer care plan is part of Guilt-Free IT, separate from Keegoid’s AI consulting services.
 
 ## Optional: managed backup
 

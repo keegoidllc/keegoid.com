@@ -100,6 +100,11 @@ test('Backup care prices exclude the client-owned license and checkout stays clo
 test('Guilt-Free IT preview separates estimates and existing-client help from payment', async () => {
   const page = await html('/services/guilt-free-it/');
   assert.match(page, /Choose your coverage/);
+  assert.match(page, /data-annual-months="10"/);
+  const fallback = text(page.split('id="gfit-fallback"')[1].split('class="gfit-total"')[0]);
+  assert.match(fallback, /Personal use \$30\/month or \$300\/year/);
+  assert.match(fallback, /Business use \$50\/month or \$500\/year/);
+  assert.match(fallback, /Pay for 10 months, get 12/);
   assert.match(page, /data-amount="30" checked/);
   assert.match(page, /data-amount="50"/);
   assert.match(page, /USD, plus applicable sales tax/);
