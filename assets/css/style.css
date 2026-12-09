@@ -681,3 +681,18 @@ code {
 .gfit-preview .button { gap:.5rem; }
 
 .gfit-tax { margin:0 0 .65rem; font-size:.88rem; }
+
+/* Olympic Peninsula colored-pencil scenery: faint, decorative, behind content. */
+html { overflow-x:clip; }
+
+.home-hero { position:relative; isolation:isolate; }
+.olympic-hero { position:absolute; z-index:-1; top:-1rem; right:-15rem; width:min(62rem,78vw); margin:0; opacity:.42; pointer-events:none; -webkit-mask-image:linear-gradient(to right,transparent 5%,#000 40%); mask-image:linear-gradient(to right,transparent 5%,#000 40%); }
+.olympic-hero img { display:block; width:100%; height:auto; }
+@media (max-width:1100px) { .olympic-hero { right:-6rem; opacity:.4; } }
+@media (max-width:768px) { .olympic-hero { top:auto; bottom:-1rem; right:-3rem; width:120%; opacity:.28; } }
+
+.olympic-band { position:relative; z-index:-1; max-width:100rem; margin:4rem auto -3rem; opacity:.5; pointer-events:none; -webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%); mask-image:linear-gradient(to bottom,transparent,#000 30%); }
+.olympic-band img { display:block; width:100%; height:auto; max-height:26rem; object-fit:cover; object-position:center 60%; }
+.olympic-band + .site-footer { margin-top:0; border-top:0; position:relative; background:linear-gradient(to bottom,transparent,#fff 2.5rem); }
+
+@media print { .olympic-hero, .olympic-band { display:none; } }
