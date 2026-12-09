@@ -5,7 +5,6 @@ description = "Why I'm exploring human and AI collaboration, and how practical h
 date = 2026-10-12T00:00:00Z
 outputs = ["HTML"]
 pinned = true
-landscape_art = "fern-trail"
 draft = false
 +++
 
