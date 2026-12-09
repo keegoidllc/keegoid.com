@@ -1,0 +1,12 @@
+{{- /* Faint colored-pencil Olympic Peninsula scenery. Decorative only.
+     Pass a dict: {"part": "footer" | "hero"}. */ -}}
+{{- $part := .part -}}
+{{- if eq $part "footer" -}}
+  {{- $src := resources.Get "images/olympic/lake-crescent-ferns.jpg" -}}
+  {{- $s := $src.Resize "800x webp q72" -}}{{- $m := $src.Resize "1400x webp q72" -}}{{- $lg := $src.Resize "2200x webp q70" -}}
+<figure class="olympic-band" aria-hidden="true"><img src="{{ $m.RelPermalink }}" srcset="{{ $s.RelPermalink }} 800w, {{ $m.RelPermalink }} 1400w, {{ $lg.RelPermalink }} 2200w" sizes="100vw" width="{{ $m.Width }}" height="{{ $m.Height }}" alt="" loading="lazy" decoding="async"></figure>
+{{- else if eq $part "hero" -}}
+  {{- $src := resources.Get "images/olympic/hood-canal-olympics.jpg" -}}
+  {{- $s := $src.Resize "800x webp q74" -}}{{- $m := $src.Resize "1400x webp q74" -}}{{- $lg := $src.Resize "2200x webp q72" -}}
+<figure class="olympic-hero" aria-hidden="true"><img src="{{ $m.RelPermalink }}" srcset="{{ $s.RelPermalink }} 800w, {{ $m.RelPermalink }} 1400w, {{ $lg.RelPermalink }} 2200w" sizes="(max-width: 768px) 100vw, 70vw" width="{{ $m.Width }}" height="{{ $m.Height }}" alt="" fetchpriority="low" decoding="async"></figure>
+{{- end -}}

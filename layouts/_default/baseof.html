@@ -8,6 +8,8 @@
   <!-- Main Content -->
   {{ block "main" . }}{{ end }}
 
+  {{ partial "olympic-art.html" (dict "part" "footer") }}
+
   <!-- Footer Section -->
   {{ partial "footer.html" . }}
 
