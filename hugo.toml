@@ -7,7 +7,6 @@ enableGitInfo = true
 [params]
   mainSections = ["posts"]
   description = "Practical AI consulting and everyday remote computer support from Keegoid LLC."
-  defaultImage = "https://keegoid.com/images/brand/keegoid-og-card.png"
 
 [markup]
   [markup.highlight]

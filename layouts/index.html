@@ -11,11 +11,13 @@
     <div class="section-heading"><h2 id="home-services-heading">A clear place to start.</h2><a href="{{ "/services/" | relURL }}">All services <span aria-hidden="true">→</span></a></div>
     {{ partial "service-cards.html" . }}
   </section>
+  {{ partial "sketch-divider.html" "fern" }}
   {{ $posts := (where (where .Site.RegularPages "Section" "posts") "Params.demo" "ne" true).ByDate.Reverse }}
   {{ $selectedPin := first 1 (where $posts "Params.pinned" true) }}
   {{ range $selectedPin }}
     {{ partial "blog-post.html" (dict "page" . "level" 2 "pinned" true) }}
   {{ end }}
+  {{ partial "sketch-divider.html" "cedar" }}
   <section id="notes" class="notes-section" aria-labelledby="notes-heading">
     <h2 id="notes-heading">Recent posts</h2>
     {{ $feed := complement $selectedPin $posts }}

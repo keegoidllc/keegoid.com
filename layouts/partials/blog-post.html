@@ -18,5 +18,5 @@
        | replaceRE `href="#fnref:` (printf `href="#%s-fnref:` $slug)
        | safeHTML }}
   </div>
-  {{ if $post.Params.landscape_art }}{{ partial "landscape-art.html" . }}{{ else }}{{ with $post.Params.background_image }}<figure class="post-art"><img src="{{ . }}" alt="" loading="lazy"></figure>{{ end }}{{ end }}
+  {{ if $post.Params.landscape_art }}{{ partial "landscape-art.html" $post }}{{ else }}{{ with $post.Params.background_image }}<figure class="post-art"><img src="{{ . }}" alt="" loading="lazy"></figure>{{ end }}{{ end }}
 </article>

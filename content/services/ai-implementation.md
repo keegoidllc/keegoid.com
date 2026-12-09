@@ -1,6 +1,6 @@
 +++
 content_offer = "reserved"
-landscape_art = true
+landscape_art = "sol-duc-river"
 outputs = ["HTML"]
 title = "AI implementation"
 weight = 30
