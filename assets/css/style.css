@@ -650,6 +650,9 @@ code {
 .service-price-tiers>div { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem; margin-bottom:.35rem; }
 .service-price-tiers dt { font-size:1rem; }
 .service-price-tiers dd { margin:0; font-size:1.3rem; line-height:1.3; font-weight:700; white-space:nowrap; }
+.service-price-tiers--annual>div { flex-wrap:wrap; gap:.1rem .5rem; }
+.service-price-tiers--annual dd { font-size:1rem; white-space:normal; }
+.service-price-tiers--annual dd span { white-space:nowrap; }
 .tier-price-block .price-detail { margin:0; }
 .tier-price-block--panel { margin:0 0 1.25rem; }
 .tier-price-block--panel .service-price-tiers dd { font-size:1.8rem; }
