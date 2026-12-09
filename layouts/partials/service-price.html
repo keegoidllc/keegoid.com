@@ -1,9 +1,17 @@
 {{ $page := .page }}
 {{ $panel := eq .variant "panel" }}
+{{ $annualMonths := $page.Params.annual_paid_months }}
 {{ with $page.Params.price_tiers }}
   <div class="tier-price-block{{ if $panel }} tier-price-block--panel{{ end }}">
+    {{ if and (not $panel) $annualMonths }}
+    <dl class="service-price-tiers service-price-tiers--annual">
+      {{ range . }}<div><dt>{{ .label }}</dt><dd><span>{{ .amount }}/month</span> or <span>${{ mul (int (strings.TrimPrefix "$" .amount)) $annualMonths }}/year</span></dd></div>{{ end }}
+    </dl>
+    <p class="price-detail"><strong>Pay for {{ $annualMonths }} months, get 12.</strong> Per computer, plus applicable sales tax.</p>
+    {{ else }}
     <dl class="service-price-tiers">{{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .amount }}</dd></div>{{ end }}</dl>
     <p class="price-detail">{{ $page.Params.price_detail }}</p>
+    {{ end }}
   </div>
 {{ else }}
   {{ if $panel }}<p class="price">{{ $page.Params.price }}</p><p class="price-detail">{{ $page.Params.price_detail }}</p>{{ else }}<p class="card-price">{{ $page.Params.price }} {{ with $page.Params.price_detail }}<span>{{ . }}</span>{{ end }}</p>{{ end }}

@@ -85,6 +85,20 @@ test('Computer care and backups precede the AI services on both listings', async
   }
 });
 
+test('Home and Services pair each care tier with its annual option before the client clicks', async () => {
+  for (const route of ['/', '/services/']) {
+    const page = await html(route);
+    const card = page.match(/<article class="service-card">[\s\S]*?<\/article>/)?.[0];
+    assert(card && card.includes('href="/services/guilt-free-it/"'), route);
+    const copy = text(card);
+    assert.match(copy, /Personal use \$30\/month or \$300\/year/);
+    assert.match(copy, /Business use \$50\/month or \$500\/year/);
+    assert.match(copy, /Pay for 10 months, get 12/);
+    assert.match(copy, /Per computer, plus applicable sales tax/);
+    assert([...card.matchAll(/href="([^"]+)"/g)].every(link => link[1] === '/services/guilt-free-it/'));
+  }
+});
+
 test('Backup care prices exclude the client-owned license and checkout stays closed', async () => {
   const page = await html('/services/backups/');
   const copy = text(page);
