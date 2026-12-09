@@ -17,7 +17,7 @@
     {{- $card = $card.Filter (images.Overlay $logo (div (sub 1200 $logo.Width) 2) 44) -}}
     {{- $ogDefault = ($card.Process "jpg q86").Permalink -}}
   {{- end -}}
-  {{- $ogImage := cond (isset .Params "background_image") (absURL (string .Params.background_image)) $ogDefault -}}
+  {{- $ogImage := $ogDefault -}}{{- with .Params.background_image }}{{ $ogImage = absURL (string .) }}{{ end -}}
   <!-- Open Graph Meta Tags -->
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
