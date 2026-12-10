@@ -11,7 +11,14 @@ Typical support hours: Monday–Friday, 8 a.m.–8 p.m. Pacific Time.
 
 We do not provide on-site visits or physical repairs. Other work requires a separate quote and your approval.
 
-Cancel anytime. We refund unused prepaid time proportionally. We may pause support while payment is overdue.
+## Cancellation and refunds
+
+You can cancel anytime. Email [support@keegoid.com](mailto:support@keegoid.com) and tell us which option you prefer:
+
+- **Stop renewal.** Your service continues through the period you’ve already paid for. You won’t be charged for the next period.
+- **End service early.** We refund the unused portion of what you prepaid, based on the time remaining in your billing period, plus any applicable sales tax on that amount. Card refunds go back to the original card.
+
+We may pause support while payment is overdue.
 
 Remote access requires your permission.
 
