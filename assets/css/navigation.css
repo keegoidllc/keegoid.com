@@ -86,10 +86,10 @@
 }
 .bar {
   min-height: 82px;
-  gap: clamp(20px, 2.5vw, 36px);
+  gap: clamp(14px, 6vw - 55px, 32px);
 }
 .bar .topics {
-  gap: clamp(24px, 3vw, 46px);
+  gap: clamp(16px, 6vw - 50px, 32px);
   margin-left: auto;
 }
 .bar .topics a,
@@ -200,19 +200,16 @@
   .wrap {
     width: 90%;
   }
-  .bar {
-    gap: 28px;
-  }
-  .bar .topics {
-    gap: 21px;
-  }
   .bar .topics a,
   .account,
   .mail {
     font-size: 15px;
   }
-  .brand img {
-    max-width: 148px;
+  .bar .brand img {
+    max-width: 136px;
+  }
+  .bar .mail {
+    padding-inline: 12px;
   }
 }
 @media (max-width: 1024px) {
@@ -278,14 +275,6 @@
   font-weight: 640;
   padding-block: 12px;
 }
-@media (min-width: 1025px) {
-  .bar:has(.language) {
-    gap: clamp(14px, 8vw - 68px, 36px);
-  }
-  .bar:has(.language) .topics {
-    gap: clamp(18px, 7vw - 54px, 40px);
-  }
-}
 @media (max-width: 1024px) {
   .bar:has(.language) {
     grid-template-columns: minmax(0, 1fr) auto auto auto;
@@ -311,7 +300,6 @@
   }
   .bar .mail {
     min-height: 44px;
-    padding-inline: 12px;
   }
   .bar .mail span {
     display: none;

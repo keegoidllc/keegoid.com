@@ -4,8 +4,12 @@
 {{ $diagram := index hugo.Data.service_steps $service }}
 <main class="page" id="main-content" tabindex="-1">
   <nav class="service-nav" aria-label="{{ i18n "serviceNavigation" }}">
-    {{ $current := . }}
-    {{ range (where .Site.RegularPages "Section" "services").ByWeight }}<a href="{{ .RelPermalink }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>{{ end }}
+    {{/* Keep the menu in the default language's order even when a local catalog features different services. */}}
+    {{ range (where hugo.Sites.Default.RegularPages "Section" "services").ByWeight }}
+      {{ with $.Site.GetPage .Path }}
+        <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+      {{ end }}
+    {{ end }}
   </nav>
   <article>
     <header class="service-hero{{ if $diagram }} process-hero{{ end }}">
