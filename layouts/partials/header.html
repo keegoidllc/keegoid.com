@@ -1,16 +1,25 @@
-<a class="skip" href="#main-content">Skip to content</a>
+<a class="skip" href="#main-content">{{ i18n "skip" }}</a>
 <header class="site-top">
   <div class="wrap bar">
-    <a class="brand" href="{{ "" | relURL }}" aria-label="Keegoid home"><img src="{{ partial "logo-url.html" . }}" width="168" height="36" alt="Keegoid LLC"></a>
-    <nav aria-label="Main">
-      <a href="{{ "services/guilt-free-it/" | relURL }}"{{ if eq .RelPermalink ("services/guilt-free-it/" | relURL) }} aria-current="page"{{ end }}>Computer help</a>
-      <a href="{{ "ai/" | relURL }}"{{ if eq .RelPermalink ("ai/" | relURL) }} aria-current="page"{{ end }}>AI consulting</a>
-      <a href="{{ "longevity/" | relURL }}"{{ if eq .RelPermalink ("longevity/" | relURL) }} aria-current="page"{{ end }}>Longevity</a>
-      <a href="{{ "" | relURL }}#notes">Notes</a>
+    <a class="brand" href="{{ "" | relURL }}" aria-label="{{ i18n "home" }}"><img src="{{ partial "logo-url.html" . }}" width="168" height="36" alt="Keegoid LLC"></a>
+    {{ range .Translations }}
+      <a class="language" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" href="{{ .RelPermalink }}">{{ .Language.Label }}</a>
+    {{ end }}
+    <nav aria-label="{{ i18n "main" }}">
+      {{ if eq .Language.Lang "en" }}
+      <a href="{{ "services/guilt-free-it/" | relURL }}"{{ if eq .RelPermalink ("services/guilt-free-it/" | relURL) }} aria-current="page"{{ end }}>{{ i18n "help" }}</a>
+      <a href="{{ "ai/" | relURL }}"{{ if eq .RelPermalink ("ai/" | relURL) }} aria-current="page"{{ end }}>{{ i18n "consulting" }}</a>
+      {{ end }}
+      <a href="{{ "longevity/" | relLangURL }}"{{ if eq .RelPermalink ("longevity/" | relLangURL) }} aria-current="page"{{ end }}>{{ i18n "series" }}</a>
+      {{ if eq .Language.Lang "en" }}
+      <a href="{{ "" | relURL }}#notes">{{ i18n "notes" }}</a>
+      {{ else }}
+      <a href="{{ relref . "/terms/longevity" }}"{{ if eq .RelPermalink (relref . "/terms/longevity") }} aria-current="page"{{ end }}>{{ i18n "seriesNavTerms" }}</a>
+      {{ end }}
     </nav>
-    <a class="mail" href="mailto:support@keegoid.com{{ if .IsHome }}?subject=Help%20choosing%20a%20Keegoid%20service{{ end }}">
+    <a class="mail" aria-label="{{ i18n "contact" }}" href="mailto:support@keegoid.com{{ if .IsHome }}?subject=Help%20choosing%20a%20Keegoid%20service{{ end }}">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
-      Email Keegan
+      <span>{{ i18n "contact" }}</span>
     </a>
   </div>
 </header>

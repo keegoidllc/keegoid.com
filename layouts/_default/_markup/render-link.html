@@ -4,4 +4,4 @@
 {{- if and (eq .Page.Section "posts") (strings.HasPrefix $dest "#") -}}
   {{- $dest = printf "#%s-%s" .Page.File.TranslationBaseName (strings.TrimPrefix "#" $dest) -}}
 {{- end -}}
-<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>{{- /* Keep punctuation beside inline links. */ -}}

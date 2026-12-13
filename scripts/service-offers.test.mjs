@@ -222,3 +222,65 @@ test('Guilt-Free IT explains renewal and cancellation before the contact button 
   assert.match(copy, /correct billing errors and honor all refunds required by law/);
   assert.doesNotMatch(text(page) + copy, /proportional refund|refund the unused portion|end service early/i);
 });
+
+test('The series and reader terms link both ways in HTML and both sitemaps', async () => {
+  const origin = 'https://keegoid.com';
+  const sitemap = file => readFile(resolve(output, file, 'sitemap.xml'), 'utf8');
+  const index = await sitemap('.');
+  const languages = [
+    { tag: 'en-US', path: '/', name: 'English', map: 'en' },
+    { tag: 'es', path: '/es/', name: 'Español', map: 'es' },
+  ];
+  for (const { tag, path, map } of languages) {
+    assert(index.includes(`<loc>${origin}/${map}/sitemap.xml</loc>`));
+    const xml = await sitemap(map);
+    assert.doesNotMatch(xml, /href=""/);
+    for (const slug of ['longevity/', 'terms/longevity/']) {
+      const page = await html(path + slug);
+      assert(page.includes(`<html lang="${tag}">`));
+      assert(page.includes(`<link rel="canonical" href="${origin}${path}${slug}">`));
+      const entry = xml.split('<url>').find(block => block.includes(`<loc>${origin}${path}${slug}</loc>`));
+      assert(entry, path + slug);
+      for (const lang of languages) {
+        const alternate = lang.path + slug;
+        const expected = `rel="alternate" hreflang="${lang.tag}" href="${origin}${alternate}"`;
+        assert(page.includes(expected));
+        assert(entry.replace(/\s+/g, ' ').includes(expected));
+        if (tag !== lang.tag) assert(anchors(page).some(a => a.href === alternate && a.label === lang.name));
+      }
+      assert.doesNotMatch(page, /buy\.stripe\.com|checkout\.stripe\.com|<form\b|\$\d|\/Users\/|file:\/\/|member\.md|full-issue\.md/i);
+    }
+  }
+  for (const path of ['/', '/terms/', '/ai/', '/services/', '/posts/more-possible-together/']) {
+    assert.doesNotMatch(await html(path), /hreflang="es"|href=""/);
+  }
+});
+
+test('Spanish readers get the same free offer with English email and localized disclosures', async () => {
+  const series = await html('/es/longevity/');
+  const terms = await html('/es/terms/longevity/');
+  const signup = 'https://longevityreconsidered.substack.com/subscribe';
+  const privacy = '/es/terms/longevity/';
+  assert.deepEqual(anchors(main(series)).map(a => a.href), [signup, privacy, signup, privacy]);
+  assert.match(series, /property="og:description"[^>]*boletín en inglés/);
+  assert.match(series, /alt="Dibujo a lápiz del lago Crescent/);
+  assert.match(text(main(series)), /Suscríbete gratis en Substack/);
+  assert.match(text(main(series)), /Acuérdate del martes/);
+  assert.match(text(main(series)), /personajes de ficción.*inteligencia artificial.*profesional de la salud/);
+  for (const page of [series, terms]) {
+    assert.match(text(main(page)), /idioma predeterminado del boletín es el inglés/);
+    assert.match(text(main(page)), /tres primeras entregas.*seguirán siendo gratuitas/);
+    assert.doesNotMatch(page, /Skip to content|Projects on GitHub|All scope|Computer help|<a [^>]*href="\/es\/(?:terms\/)?"/);
+    for (const { href } of anchors(page)) {
+      if (href.startsWith('/')) await html(href.split('#')[0]);
+      if (href.startsWith('#')) assert(page.includes(`id="${href.slice(1)}"`));
+    }
+  }
+  assert.match(text(main(terms)), /suscripción es gratuita.*nunca se convertirá en una de pago/);
+  assert.match(text(main(terms)), /corrección con fecha/);
+  assert.match(text(main(terms)), /No usamos tu actividad de lectura para deducir/);
+  const links = anchors(main(terms)).map(a => a.href);
+  for (const href of ['/es/longevity/', '#privacy', 'mailto:support@keegoid.com', 'https://substack.com/tos', 'https://substack.com/privacy']) {
+    assert(links.includes(href), href);
+  }
+});
