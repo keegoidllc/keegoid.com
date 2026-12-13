@@ -24,6 +24,6 @@ dialogue = [
 
 Every episode comes with the full film, a plain-language look at the findings and risks, and links to the original studies. All of that is free. Important updates and corrections stay free.
 
-The first three issues will also include the full research notebook. Follow Jesse and Lara into the figures, compare studies and see what evidence could change their minds.
+The first three issues will also include the full research notebook and a research library entry. Those issues will stay free. Follow Jesse and Lara into the figures, compare studies and see what evidence could change their minds.
 
 When a study we’ve been waiting for reports back, we’ll return to the original question and show you what changed.
