@@ -1,28 +1,36 @@
 +++
 content_offer = "reserved"
 title = "Guilt-Free IT terms"
-description = "Existing scope and terms for Guilt-Free IT for Computers from Keegoid LLC."
+description = "What Guilt-Free IT covers and how monthly and annual billing, cancellation, refunds and remote access work."
 outputs = ["HTML"]
 +++
 
-**$30 for personal use or $50 for business use, USD per computer per month, plus applicable sales tax.** Keegoid LLC provides remote help with everyday Windows, Mac and Linux computer issues, questions, and routine maintenance. Covered support has no hourly fee.
+These terms apply to new Guilt-Free IT subscriptions. Existing clients keep the terms they agreed to.
+
+Keegoid LLC provides remote help with everyday Windows, Mac and Linux computer issues, questions, and routine maintenance. Covered support has no hourly fee.
 
 Typical support hours: Monday–Friday, 8 a.m.–8 p.m. Pacific Time.
 
 We do not provide on-site visits or physical repairs. Other work requires a separate quote and your approval.
 
+## Billing and renewal
+
+Prices are in USD per computer, plus applicable sales tax.
+
+- **Personal use** costs $30 per month or $300 per year.
+- **Business use** costs $50 per month or $500 per year.
+
+You pay in advance for the full month or year you choose. Your plan renews automatically at the same interval until you cancel. We may pause support while payment is overdue.
+
 ## Cancellation and refunds
 
-You can cancel anytime. Email [support@keegoid.com](mailto:support@keegoid.com) and tell us which option you prefer:
+**You can cancel automatic renewal at any time.** Email [support@keegoid.com](mailto:support@keegoid.com?subject=Stop%20Guilt-Free%20IT%20renewal) before your next charge to stop renewal. Your service continues through the end of the month or year you paid for.
 
-- **Stop renewal.** Your service continues through the period you’ve already paid for. You won’t be charged for the next period.
-- **End service early.** We refund the unused portion of what you prepaid, based on the time remaining in your billing period, plus any applicable sales tax on that amount. Card refunds go back to the original card.
-
-We may pause support while payment is overdue.
-
-Remote access requires your permission.
+We don’t issue partial refunds for unused time when you cancel. We correct billing errors and honor all refunds required by law.
 
 ## Remote management and data retention
+
+Remote access requires your permission.
 
 We use Level for remote support and device management. Removing your device from Level does not erase every record: uploaded library files and shared scripts or automations can remain and need separate review. Level has confirmed that identifying device names may remain in Activity audit records, which its documentation says it currently retains indefinitely.
 
