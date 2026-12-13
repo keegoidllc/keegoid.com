@@ -55,7 +55,7 @@ If you'd like to run the site locally or explore the code, follow these steps:
 1. **Clone the Repository**
 
     ```sh
-    git clone https://github.com/keegoid/keegoid.com.git
+    git clone https://github.com/keegoidllc/keegoid.com.git
     ```
 
 1. **Run the Hugo server in development mode**
@@ -87,8 +87,12 @@ The [public summary](https://keegoid.com/terms/licensing/) is brief. [LICENSING.
 
 ## Blog publishing
 
-The homepage shows the full “Choose your starting point” service overview first, pins the introductory post below it, then shows editorial posts newest first with pagination. A contact panel at the bottom welcomes open-ended goals using the existing business email route. The syntax-highlighting specimen remains in source with `demo = true`; demo posts are excluded before pagination. Technical subject matter alone never excludes a post. Keep one introductory post marked `pinned = true`; additional pinned posts remain in the dated feed rather than disappearing. use `draft = true` for unpublished writing. Give each new editorial post a permanent HTML route with `outputs = ["HTML"]`, and keep its title and slug stable. Share that permalink: fragment links in a paginated article index point into the current list and can move as new posts are added. There were no existing genuine editorial posts in this checkout; the excluded formatting specimen remains in source. Start body headings at `##`; the feed renderer adjusts their level beneath each article title. Set explicit `content_offer` according to the licensing policy.
+The homepage leads to computer support, the AI guide and Longevity, Reconsidered. Edit the choices and the featured story in `data/home.toml`. The service comparison, prices and checkout links remain under `/services/`. The guides in `content/ai.md` and `content/longevity.md` use the landing page styles. The series page currently invites readers to subscribe free. Use verified public episode and article links when the first film is released.
+
+The Notes section at `/#notes` links to dated posts and a pinned introduction. Mark one post `pinned = true`. Any additional pinned posts stay in the feed. Demo posts are excluded before pagination. Use `draft = true` for unpublished writing. Give each new editorial post a permanent HTML route with `outputs = ["HTML"]`. Keep its title and slug stable. Set `linkTitle` for a shorter title in Notes and set `content_offer` according to the licensing policy. Keep disclosures with the full article.
+
+Build with `hugo`, then run `node --test scripts/*.test.mjs`. Set `KEEGOID_PUBLIC_DIR` for a custom Hugo destination.
 
 The Red Rising affiliate destination and existing tag are recorded in `data/affiliate_links.toml`. The tag was verified from the prior site's short-link redirect; no Amazon account settings changed. A disclosure appears near the beginning of the post and the footnote labels the Amazon link “paid link.” Qualifying purchases may earn commission; clicks alone do not. [Amazon's official disclosure guidance](https://affiliate-program.amazon.com/help/node/topic/GHQNZAU6669EZS98) and [Operating Agreement](https://affiliate-program.amazon.com/help/operating/agreement) provide the source requirements. Add the `amazon-disclosure` shortcode whenever using the `amazon-book` shortcode.
 
-The colored-pencil Olympic Peninsula drawings are original generated assets in `assets/images/olympic/`. Hugo serves responsive WebP derivatives; the source JPEGs are not loaded by the browser. A service page picks its scene with `landscape_art = "<name>"` in front matter (the file name without `.jpg`). Posts carry no art, so the homepage feed stays a clean run of posts and dividers. The homepage hero, footer band, sprig dividers and the default social card (built in `layouts/partials/head.html` from the Hood Canal drawing and `assets/images/brand/keegoid-logo-1620.png`) use the same set.
+The colored-pencil Olympic Peninsula drawings are original generated assets in `assets/images/olympic/`. Hugo serves responsive WebP derivatives; the source JPEGs are not loaded by the browser. A service page picks its scene with `landscape_art = "<name>"` in front matter (the file name without `.jpg`). The landing pages use the home-scene partial for responsive illustrations. Other pages retain the Lake Crescent footer band. The social card in `layouts/partials/head.html` combines the Hood Canal drawing and the Keegoid logo.

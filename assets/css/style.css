@@ -110,73 +110,6 @@ a:focus-visible {
   border-radius: 2px;
 }
 
-/* Masthead */
-.masthead {
-  padding: 3rem 0 1.5rem;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 2.75rem;
-}
-
-.masthead-lockup {
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-  text-decoration: none;
-  color: inherit;
-  width: fit-content;
-}
-
-.masthead-lockup:hover {
-  color: inherit;
-}
-
-.masthead-mark {
-  width: 42px;
-  height: 42px;
-  flex: none;
-}
-
-.masthead-mark .mark-tile {
-  fill: var(--accent);
-}
-
-/* K is knocked out of the tile, so it tracks the page ground */
-.masthead-mark .mark-k {
-  stroke: var(--bg);
-}
-
-.masthead-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 620;
-  font-size: clamp(2rem, 5vw, 2.5rem);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-.masthead-logo { display:block; width:320px; max-width:100%; height:auto; background:#fff; }
-.masthead--compact .masthead-logo { width:240px; }
-.masthead-lockup { max-width:100%; }
-
-.masthead-tagline {
-  margin: 0.85rem 0 0;
-  color: var(--ink-soft);
-  font-size: 1.0625rem;
-}
-
-.masthead--compact {
-  padding-top: 2rem;
-}
-
-.masthead--compact .masthead-mark {
-  width: 30px;
-  height: 30px;
-}
-
-.masthead--compact .masthead-title {
-  font-size: 1.5rem;
-}
-
 /* Contents — leader-dot index of articles */
 .contents {
   margin: 0 0 3.5rem;
@@ -433,34 +366,6 @@ code {
   --callout-color: #1B7A5A;
 }
 
-/* Footer */
-.site-footer {
-  border-top: 1px solid var(--rule);
-  margin-top: 5rem;
-  padding: 2rem 0 3rem;
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-  text-align: center;
-}
-
-.site-footer p {
-  margin: 0 0 0.5em;
-}
-
-.site-footer a {
-  color: inherit;
-}
-
-.site-footer a:hover {
-  color: var(--accent);
-}
-
-.site-footer img {
-  height: 20px !important;
-  margin-left: 3px;
-  vertical-align: text-bottom;
-}
-
 /* Entrance motion — one staggered rise on load. Each element carries its
    own --rise-d from the template, capped so deep content never lags. */
 @media (prefers-reduced-motion: no-preference) {
@@ -485,10 +390,6 @@ code {
     font-size: 1.125rem;
   }
 
-  .masthead {
-    padding-top: 2rem;
-  }
-
   .contents-link .when {
     display: none;
   }
@@ -505,20 +406,8 @@ code {
 
 /* Service navigation and marketing pages. Native links keep direct routes and
    browser history usable without client-side routing or menu scripts. */
-.skip-link { position:fixed; top:1rem; left:1rem; z-index:10; padding:.7rem 1rem; background:var(--accent); color:#fff; transform:translateY(-200%); }
-.skip-link:focus { transform:none; }
 .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
-.masthead { padding:1.6rem 0; margin-bottom:0; }
-.header-row { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; }
-.masthead--compact .masthead-logo { width:210px; }
-.primary-nav, .footer-nav { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem 1.25rem; }
-.primary-nav a { font-size:.95rem; color:var(--ink-soft); text-decoration:none; padding:.65rem 0; }
-.primary-nav a:hover, .primary-nav a[aria-current] { color:var(--accent); text-decoration:underline; text-underline-offset:.4rem; }
-.primary-nav a[aria-current] { font-weight:700; }
-.footer-nav { justify-content:center; margin-bottom:1.5rem; }
 .eyebrow { margin:0 0 1rem; font-size:.76rem; line-height:1.5; letter-spacing:.11em; text-transform:uppercase; color:var(--accent); font-weight:750; }
-.home-hero { padding:5rem 0 4.5rem; max-width:51rem; }
-.home-hero h1 { margin:0 0 1.5rem; font-size:clamp(3.25rem,7.5vw,5.4rem); line-height:1.02; font-weight:650; letter-spacing:-.055em; }
 .hero-intro { color:var(--ink-soft); font-size:1.25rem; line-height:1.65; margin:0 0 1.75rem; max-width:44rem; }
 .hero-intro p { margin:0; }
 .button { display:inline-flex; align-items:center; justify-content:space-between; gap:1.5rem; background:var(--accent); color:#fff; border:2px solid var(--accent); border-radius:.4rem; padding:.75rem 1.15rem; font-size:1rem; line-height:1.4; font-weight:700; text-decoration:none; }
@@ -572,9 +461,6 @@ code {
 .back-link { display:inline-block; font-size:.95rem; margin-bottom:2rem; }
 :target { scroll-margin-top:1.5rem; }
 @media (max-width:800px) {
-  .header-row { flex-direction:column; align-items:flex-start; gap:.85rem; }
-  .masthead { padding:1.25rem 0 .7rem; }
-  .primary-nav { width:100%; gap:1.3rem; }
   .service-hero { gap:1.75rem; grid-template-columns:minmax(0,1fr); padding:2.25rem 0; }
   .service-hero .price-panel { max-width:36rem; }
   .benefit-grid { gap:1.25rem; }
@@ -587,11 +473,6 @@ code {
 }
 @media (max-width:520px) {
   .page { padding-left:1.1rem; padding-right:1.1rem; }
-  .masthead--compact .masthead-logo { width:180px; }
-  .primary-nav { gap:1rem; }
-  .primary-nav a { font-size:.85rem; }
-  .home-hero { padding:3rem 0; }
-  .home-hero h1 { font-size:3.45rem; }
   .hero-intro { font-size:1.08rem; }
   .service-grid { grid-template-columns:1fr; }
   .service-card, .service-card:nth-child(-n+2) { grid-column:1; padding:1.4rem; }
@@ -603,11 +484,6 @@ code {
   .section-intro { padding-top:2.5rem; }
   .closing-cta { padding:1.4rem; }
   .notes-section { margin-top:3rem; padding-top:2rem; }
-}
-@media (max-width:360px) {
-  .home-hero h1 { font-size:3rem; }
-  .primary-nav { gap:.8rem; }
-  .primary-nav a { font-size:.8rem; }
 }
 @media (forced-colors:active) {
   .button { border-color:ButtonText; }
@@ -636,13 +512,6 @@ code {
 .notes-section .post-content h4 { font-size:1.625rem; }
 .notes-section .post-content h5 { font-size:1.25rem; }
 .notes-section .post-content h6 { font-family:var(--font-display); font-size:1.0625rem; font-weight:620; line-height:1.2; }
-
-/* The full service overview precedes the narrower blog reading column. */
-.pinned-services { margin:0; padding:0; }
-.home-with-services>.pinned-post, .home-with-services>.notes-section { max-width:45rem; margin-left:auto; margin-right:auto; }
-.home-with-services>.notes-section { margin-top:3rem; }
-.home-with-services>.help-panel { margin-top:4rem; }
-.pinned-services .card-link, .home-with-services>.help-panel>a { display:inline-flex; align-items:center; min-height:32px; }
 
 /* Shared tier prices keep personal/business rates paired with their labels. */
 .tier-price-block { margin:auto 0 1.5rem; }
@@ -685,7 +554,6 @@ code {
 /* Olympic Peninsula colored-pencil scenery: faint, decorative, behind content. */
 html { overflow-x:clip; }
 
-.home-hero { position:relative; isolation:isolate; }
 @media (max-width:1100px) { .home-with-services { overflow-x:clip; } }
 .olympic-hero { position:absolute; z-index:-1; top:-1rem; right:-15rem; width:min(62rem,78vw); margin:0; opacity:.42; pointer-events:none; -webkit-mask-image:linear-gradient(to right,transparent 5%,#000 40%); mask-image:linear-gradient(to right,transparent 5%,#000 40%); }
 .olympic-hero img { display:block; width:100%; height:auto; }
@@ -694,7 +562,6 @@ html { overflow-x:clip; }
 
 .olympic-band { position:relative; z-index:-1; max-width:100rem; margin:4rem auto -3rem; opacity:.5; pointer-events:none; -webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%); mask-image:linear-gradient(to bottom,transparent,#000 30%); }
 .olympic-band img { display:block; width:100%; height:auto; max-height:26rem; object-fit:cover; object-position:center 60%; }
-.olympic-band + .site-footer { margin-top:0; border-top:0; position:relative; background:linear-gradient(to bottom,transparent,#fff 2.5rem); }
 
 @media print { .olympic-hero, .olympic-band { display:none; } }
 

@@ -1,0 +1,45 @@
+{{ define "main" }}
+<main id="main-content" tabindex="-1">
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <p class="kicker">Animated series &amp; Substack newsletter</p>
+      <h1 id="title">Longevity,<br><em>Reconsidered</em></h1>
+      <p class="lead">{{ .Params.intro }}</p>
+      <a class="button" href="{{ .Params.subscribe_url }}">Subscribe free on Substack <span aria-hidden="true">↗</span></a>
+      <p class="quiet">{{ .Params.status }}</p>
+    </div>
+    <figure>
+      {{ partial "home-scene.html" (dict "hero" true "name" "lake-crescent-ferns" "alt" "A pencil illustration of Lake Crescent through a stand of evergreens") }}
+      <figcaption>Lake Crescent, Washington</figcaption>
+    </figure>
+  </section>
+  {{ with .Params.scene }}
+  <section class="feature" id="tuesday">
+    <div class="wrap pair">
+      <div class="story">
+        <p class="kicker">Season one &nbsp;·&nbsp; Opening scene</p>
+        <h2>{{ .title }}</h2>
+        <p>{{ .question }}</p>
+        <p>{{ .summary }}</p>
+      </div>
+      <figure class="dialogue">
+        <blockquote>
+          {{ range .dialogue }}
+            <p><b>{{ .speaker }}</b> {{ .line }}</p>
+          {{ end }}
+        </blockquote>
+        <figcaption>Jesse and Lara are fictional hosts.</figcaption>
+      </figure>
+    </div>
+  </section>
+  {{ end }}
+  <section class="wrap lower">
+    <div><p class="kicker">In your inbox</p><h2>Stay for the follow-up.</h2></div>
+    <div class="copy">
+      {{ .Content }}
+      <a class="action" href="{{ .Params.subscribe_url }}">Get the free newsletter <span aria-hidden="true">↗</span></a>
+      <p class="quiet">An AI-assisted educational series by Keegan Mullaney. For research and discussion only. For medical advice, consult your clinician.</p>
+    </div>
+  </section>
+</main>
+{{ end }}

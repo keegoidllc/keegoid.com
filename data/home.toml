@@ -1,0 +1,30 @@
+[[routes]]
+title = "Get computer help"
+summary = "Remote support and regular maintenance for home or work. Ask the small questions, too."
+action = "Explore Guilt-Free IT"
+destination = "/services/guilt-free-it"
+image = "hood-canal-shore"
+
+[[routes]]
+title = "Put AI to work"
+summary = "Bring one task you’re tired of repeating. We’ll figure out where AI can save you time."
+action = "Compare AI sessions"
+destination = "/ai"
+image = "hurricane-ridge"
+
+[[routes]]
+title = "Follow peptide research"
+summary = "Meet Jesse and Lara in my upcoming animated series. Follow each study in the free Substack newsletter."
+action = "Longevity, Reconsidered"
+destination = "/longevity"
+image = "sol-duc-river"
+
+[feature]
+status = "Coming up"
+series = "Longevity, Reconsidered"
+title = "Remember Tuesday"
+summary = "Lara has a job interview next Tuesday. Jesse thinks she’s testing his memory. He’s about to find out what she really wants him to remember."
+action = "Read the opening scene"
+destination = "/longevity#tuesday"
+image = "lake-crescent-ferns"
+alt = "A colored-pencil view across Lake Crescent framed by ferns"

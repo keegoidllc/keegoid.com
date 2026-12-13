@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale }}">
 {{ partial "head.html" . }}
-<body>
+<body{{ if .IsHome }} class="home"{{ else if .Params.landing }} class="{{ .Layout }}"{{ end }}>
   <!-- Header Section -->
   {{ partial "header.html" . }}
 
   <!-- Main Content -->
   {{ block "main" . }}{{ end }}
 
-  {{ partial "olympic-art.html" (dict "part" "footer") }}
+  {{ if not .Params.landing }}{{ partial "olympic-art.html" (dict "part" "footer") }}{{ end }}
 
   <!-- Footer Section -->
   {{ partial "footer.html" . }}

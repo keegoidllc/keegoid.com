@@ -1,12 +1,16 @@
-<a class="skip-link" href="#main-content">Skip to content</a>
-<header class="masthead masthead--compact">
-  <div class="page header-row">
-    <a class="masthead-lockup" href="{{ "/" | relURL }}" aria-label="Keegoid home">
-      <p class="masthead-title"><img class="masthead-logo" src="{{ "images/brand/keegoid-logo.svg" | relURL }}?v={{ readFile "static/images/brand/keegoid-logo.svg" | sha256 | truncate 12 "" }}" width="1491" height="321" alt="Keegoid LLC"></p>
-    </a>
-    <nav class="primary-nav" aria-label="Main navigation">
-      <a href="{{ "/services/" | relURL }}"{{ if eq .Section "services" }} aria-current="{{ if .IsSection }}page{{ else }}true{{ end }}"{{ end }}>Services</a>
-      <a href="{{ "/terms/" | relURL }}"{{ if eq .Section "terms" }} aria-current="{{ if .IsSection }}page{{ else }}true{{ end }}"{{ end }}>Scope & terms</a>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="site-top">
+  <div class="wrap bar">
+    <a class="brand" href="{{ "" | relURL }}" aria-label="Keegoid home"><img src="{{ partial "logo-url.html" . }}" width="168" height="36" alt="Keegoid LLC"></a>
+    <nav aria-label="Main">
+      <a href="{{ "services/guilt-free-it/" | relURL }}"{{ if eq .RelPermalink ("services/guilt-free-it/" | relURL) }} aria-current="page"{{ end }}>Computer help</a>
+      <a href="{{ "ai/" | relURL }}"{{ if eq .RelPermalink ("ai/" | relURL) }} aria-current="page"{{ end }}>AI consulting</a>
+      <a href="{{ "longevity/" | relURL }}"{{ if eq .RelPermalink ("longevity/" | relURL) }} aria-current="page"{{ end }}>Longevity</a>
+      <a href="{{ "" | relURL }}#notes">Notes</a>
     </nav>
+    <a class="mail" href="mailto:support@keegoid.com{{ if .IsHome }}?subject=Help%20choosing%20a%20Keegoid%20service{{ end }}">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+      Email Keegan
+    </a>
   </div>
 </header>

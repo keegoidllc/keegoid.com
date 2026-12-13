@@ -1,44 +1,64 @@
 {{ define "main" }}
-<main class="page home-with-services" id="main-content" tabindex="-1">
-  <section class="home-hero" aria-labelledby="home-title">
-    {{ partial "olympic-art.html" (dict "part" "hero") }}
-    <p class="eyebrow">Keegoid LLC · practical help with technology</p>
-    <h1 id="home-title">Practical AI.<br>Everyday IT.</h1>
-    <p class="hero-intro">Find a useful way to work with AI, put a defined idea into practice, or get help with the computer you rely on.</p>
-    <a class="button" href="{{ "/services/" | relURL }}">Find your starting point <span aria-hidden="true">↗</span></a>
+<main id="main-content" tabindex="-1">
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <p class="kicker"><svg width="15" height="17" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 8c0 5-7 11.5-7 11.5S2 13 2 8a7 7 0 0 1 14 0Z"/><circle cx="9" cy="8" r="2.6"/></svg>Pacific Northwest</p>
+      <h1 id="title">Hi, I’m <em>Keegan.</em></h1>
+      <p class="lead">I help people with their computers, put AI to work on everyday tasks, and make short films about the science of living well for longer.</p>
+    </div>
+    <figure>
+      {{ partial "home-scene.html" (dict "hero" true "name" "hood-canal-olympics" "alt" "A pencil drawing of mist in the Olympic Mountains above Hood Canal" "sizes" "(max-width: 720px) 100vw, (max-width: 1360px) 64vw, 850px") }}
+      <figcaption>Hood Canal &amp; the Olympics</figcaption>
+    </figure>
   </section>
-  <section class="pinned-services" id="home-services" aria-labelledby="home-services-heading">
-    <div class="section-heading"><h2 id="home-services-heading">A clear place to start.</h2><a href="{{ "/services/" | relURL }}">All services <span aria-hidden="true">→</span></a></div>
-    {{ partial "service-cards.html" . }}
+  <section class="wrap paths" id="home-services" aria-label="Explore Keegoid">
+    {{ range $i, $route := hugo.Data.home.routes }}
+      <a class="route" aria-labelledby="route-{{ $i }} route-action-{{ $i }}" href="{{ relref $ .destination }}">
+        {{ partial "home-scene.html" (dict "name" .image "alt" "" "sizes" "(max-width: 720px) 190px, (max-width: 1360px) 26vw, 360px") }}
+        <h2 id="route-{{ $i }}">{{ .title }}</h2>
+        <p>{{ .summary }}</p>
+        <strong id="route-action-{{ $i }}">{{ .action }} <span aria-hidden="true">→</span></strong>
+      </a>
+    {{ end }}
   </section>
-  {{ partial "sketch-divider.html" "fern" }}
+  {{ with hugo.Data.home.feature }}
+  <section class="feature">
+    <div class="wrap pair">
+      <div class="story">
+        <p class="kicker">{{ .status }} &nbsp;·&nbsp; {{ .series }}</p>
+        <h2>{{ .title }}</h2>
+        <p>{{ .summary }}</p>
+        <a class="action" href="{{ relref $ .destination }}">{{ .action }} <span aria-hidden="true">→</span></a>
+      </div>
+      {{ partial "home-scene.html" (dict "name" .image "alt" .alt "class" "scene" "sizes" "(max-width: 720px) 89vw, (max-width: 1360px) 47vw, 632px" "lazy" true) }}
+    </div>
+  </section>
+  {{ end }}
+
   {{ $posts := (where (where .Site.RegularPages "Section" "posts") "Params.demo" "ne" true).ByDate.Reverse }}
   {{ $selectedPin := first 1 (where $posts "Params.pinned" true) }}
-  {{ range $selectedPin }}
-    {{ partial "blog-post.html" (dict "page" . "level" 2 "pinned" true) }}
-  {{ end }}
-  {{ partial "sketch-divider.html" "cedar" }}
-  <section id="notes" class="notes-section" aria-labelledby="notes-heading">
-    <h2 id="notes-heading">Recent posts</h2>
-    {{ $feed := complement $selectedPin $posts }}
-    {{ $paginator := .Paginate $feed }}
-    {{ with $paginator.Pages }}
-      <nav class="contents" aria-label="Article index"><ol>
-        {{ range . }}<li><a class="contents-link" href="#{{ .File.TranslationBaseName }}"><span class="what">{{ .Title }}</span><span class="leader" aria-hidden="true"></span><span class="when">{{ .Date.Format "Jan 2006" }}</span></a></li>{{ end }}
-      </ol></nav>
-      {{ range $i, $post := . }}
-        {{ if gt $i 0 }}<hr class="post-divider" aria-hidden="true">{{ end }}
-        {{ partial "blog-post.html" (dict "page" $post "level" 3 "pinned" false) }}
+  {{ $paginator := .Paginate (complement $selectedPin $posts) }}
+  <section class="wrap notes" id="notes" aria-labelledby="notes-heading">
+    <div><p class="kicker">From Keegan Mullaney</p><h2 id="notes-heading">Notes</h2></div>
+    <div>
+      <div class="rows">
+        {{ range $paginator.Pages }}
+          <a {{ with .Params.legacy_home_anchor }}id="{{ . }}" {{ end }}href="{{ .RelPermalink }}"><small>{{ .Date.Format "Jan 2006" }}</small>{{ .LinkTitle }} <span aria-hidden="true">→</span></a>
+        {{ end }}
+        {{/* Keep the About link after the dated notes on every archive page. */}}
+        {{ range $selectedPin }}
+          <a {{ with .Params.legacy_home_anchor }}id="{{ . }}" {{ end }}href="{{ .RelPermalink }}"><small>About me</small>{{ .LinkTitle }} <span aria-hidden="true">→</span></a>
+        {{ end }}
+        {{ if not $posts }}<p>New posts will appear here as I publish them.</p>{{ end }}
+      </div>
+      {{ if gt $paginator.TotalPages 1 }}
+        <nav class="blog-pagination" aria-label="More posts">
+          {{ with $paginator.Prev }}<a href="{{ .URL }}#notes">← Newer posts</a>{{ end }}
+          <span>Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+          {{ with $paginator.Next }}<a href="{{ .URL }}#notes">Older posts →</a>{{ end }}
+        </nav>
       {{ end }}
-    {{ else }}
-      <p class="feed-empty">{{ if $selectedPin }}I'm starting with the introduction above. {{ end }}New posts will appear here as I publish them.</p>
-    {{ end }}
-    {{ if gt $paginator.TotalPages 1 }}<nav class="blog-pagination" aria-label="More posts">
-      {{ with $paginator.Prev }}<a href="{{ .URL }}">← Newer posts</a>{{ end }}
-      <span>Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
-      {{ with $paginator.Next }}<a href="{{ .URL }}">Older posts →</a>{{ end }}
-    </nav>{{ end }}
+    </div>
   </section>
-  {{ partial "service-contact.html" . }}
 </main>
 {{ end }}

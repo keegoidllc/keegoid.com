@@ -1,0 +1,32 @@
+{{ define "main" }}
+<main id="main-content" tabindex="-1">
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <p class="kicker">{{ .Title }}</p>
+      <h1 id="title">Start with <br><em>one task.</em></h1>
+      <p class="lead">{{ .Params.intro }}</p>
+    </div>
+    <figure>
+      {{ partial "home-scene.html" (dict "hero" true "name" "hurricane-ridge" "alt" "A pencil sketch of wildflowers and mountains at Hurricane Ridge") }}
+      <figcaption>Hurricane Ridge, Washington</figcaption>
+    </figure>
+  </section>
+  <section class="wrap compare" aria-label="AI consulting options">
+    {{ range $i, $choice := .Params.choices }}
+      {{ $service := $.Site.GetPage .service }}
+      {{ if not $service }}{{ errorf "Unknown AI service %q" .service }}{{ end }}
+      <a class="choice" aria-labelledby="choice-{{ $i }} choice-action-{{ $i }}" href="{{ $service.RelPermalink }}">
+        <div>
+          <p class="kicker">{{ $service.Title }}</p>
+          <h2 id="choice-{{ $i }}">{{ .heading }}</h2>
+        </div>
+        <div>
+          <p>{{ .summary }}</p>
+          <strong id="choice-action-{{ $i }}">{{ .action }} <span aria-hidden="true">→</span></strong>
+        </div>
+      </a>
+    {{ end }}
+  </section>
+  <div class="wrap assist">Unsure where to start? <a class="action" href="mailto:support@keegoid.com?subject=Choosing%20an%20AI%20session">Tell me about the task <span aria-hidden="true">↗</span></a></div>
+</main>
+{{ end }}

@@ -11,6 +11,9 @@ const output = resolve(process.env.KEEGOID_PUBLIC_DIR || resolve(root, 'public')
 const links = JSON.parse(await readFile(resolve(root, 'data/service_links.json'), 'utf8'));
 const html = route => readFile(resolve(output, route.replace(/^\//, ''), 'index.html'), 'utf8');
 const text = value => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const main = page => page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+const anchors = fragment => [...fragment.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+  .map(([, href, label]) => ({ href, label: text(label) }));
 const offers = [
   { slug: 'personal-ai-session', title: 'Personal AI assessment', initial: '$100', implementation: '$150', minutes: 60, anchor: 'personal-ai-session' },
   { slug: 'business-ai-assessment', title: 'Business AI assessment', initial: '$250', implementation: '$500', minutes: 90, anchor: 'business-ai-assessment' },
@@ -38,7 +41,7 @@ for (const offer of offers) {
       const meta = [...page.matchAll(/<meta\b[^>]*>/g)].map(match => match[0]).find(value => value.includes(tag));
       assert(meta?.includes(offer.initial) && meta.includes(offer.implementation), `${tag} includes both prices`);
     }
-    for (const route of ['/', '/services/', `/services/${offer.slug}/`]) {
+    for (const route of ['/services/', `/services/${offer.slug}/`]) {
       const rendered = await html(route);
       const block = route === `/services/${offer.slug}/`
         ? rendered.match(/<aside class="price-panel"[\s\S]*?<\/aside>/)?.[0]
@@ -69,7 +72,52 @@ test('superseded prices and checkouts are absent from public offer pages', async
   assert.match(text(terms), /A purchase made under an earlier offer keeps its agreed scope and terms/);
 });
 
-test('Computer care and backups precede the AI services on both listings', async () => {
+test('Homepage leads to computer help, AI consulting, the series and the blog', async () => {
+  const home = main(await html('/'));
+  const destinations = anchors(home).map(link => link.href);
+  for (const route of ['/services/guilt-free-it/', '/ai/', '/longevity/']) {
+    assert(destinations.includes(route), `Missing homepage path to ${route}`);
+  }
+  assert.match(home, /id="notes"/);
+  assert(destinations.includes('/longevity/#tuesday'));
+  assert.match(main(await html('/longevity/')), /id="tuesday"/);
+  const inquiry = 'mailto:support@keegoid.com?subject=Help%20choosing%20a%20Keegoid%20service';
+  for (const route of ['/', '/services/']) {
+    assert(anchors(await html(route)).some(a => a.href === inquiry), route);
+  }
+  assert(destinations.includes('/posts/more-possible-together/'), 'Keep the pinned introduction');
+  const posts = destinations.filter(href => href.startsWith('/posts/'));
+  assert(posts.some(href => href !== '/posts/more-possible-together/'), 'Link to recent notes');
+  assert(!posts.some(href => href.includes('syntax_highlighting_test')), 'Exclude the demo post');
+  for (const post of posts) assert(main(await html(post)).includes('href="/#notes"'), post);
+});
+
+test('AI guide leads to both assessments and scoped implementation, series to free signup', async () => {
+  const guide = anchors(main(await html('/ai/')));
+  for (const slug of [...offers.map(offer => offer.slug), 'ai-implementation']) {
+    assert(guide.some(link => link.href === `/services/${slug}/`), slug);
+  }
+  const series = anchors(main(await html('/longevity/')));
+  const signup = 'https://longevityreconsidered.substack.com/subscribe';
+  assert(series.some(link => link.href === signup && /\bfree\b/i.test(link.label)), 'Free Substack signup');
+});
+
+test('Landing pages distinguish both GitHub profiles and leave purchases on service pages', async () => {
+  for (const route of ['/', '/ai/', '/longevity/']) {
+    const page = await html(route);
+    const priority = [...main(page).matchAll(/<img\b[^>]*fetchpriority="high"[^>]*>/g)];
+    assert.equal(priority.length, 1, route);
+    assert.equal(priority[0].index, main(page).indexOf('<img'), 'Prioritize only the hero');
+    assert.doesNotMatch(page, /buy\.stripe\.com|checkout\.stripe\.com|<form\b/i, route);
+    const footer = anchors(page.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '');
+    for (const [role, account] of [['Personal', 'keegoid'], ['Business', 'keegoidllc']]) {
+      const profile = footer.find(link => link.href === `https://github.com/${account}`);
+      assert(profile?.label.includes(role) && profile.label.split(' ').includes(`@${account}`), `${route} ${role} GitHub profile`);
+    }
+  }
+});
+
+test('Computer care and backups precede the AI services on the Services listing', async () => {
   const expected = [
     '/services/guilt-free-it/',
     '/services/backups/',
@@ -77,26 +125,31 @@ test('Computer care and backups precede the AI services on both listings', async
     '/services/business-ai-assessment/',
     '/services/ai-implementation/',
   ];
-  for (const route of ['/', '/services/']) {
-    const page = await html(route);
-    const cards = [...page.matchAll(/<article class="service-card">[\s\S]*?<h3><a href="([^"]+)"/g)];
-    assert.deepEqual(cards.map(match => match[1]), expected, route);
-    assert.match(page, /<h3><a href="\/services\/guilt-free-it\/">Guilt-Free IT<\/a><\/h3>/, route);
+  const page = await html('/services/');
+  const cards = [...page.matchAll(/<article class="service-card">[\s\S]*?<h3><a href="([^"]+)"/g)];
+  assert.deepEqual(cards.map(match => match[1]), expected);
+  // A missing front matter summary would turn into an automatic excerpt in Hugo.
+  // Check the generated cards against the authored summaries on both build versions.
+  const summaries = [...page.matchAll(/<article class="service-card">[\s\S]*?<p class="card-summary">([^<]*)<\/p>/g)];
+  for (const [index, path] of expected.entries()) {
+    const source = await readFile(resolve(root, 'content', path.slice(1, -1) + '.md'), 'utf8');
+    const summary = source.match(/^summary = "(.+)"$/m)?.[1];
+    assert(summary, path + ' needs an explicit summary');
+    assert.equal(summaries[index]?.[1], summary, path);
   }
+  assert.match(page, /<h3><a href="\/services\/guilt-free-it\/">Guilt-Free IT<\/a><\/h3>/);
 });
 
-test('Home and Services pair each care tier with its annual option before the client clicks', async () => {
-  for (const route of ['/', '/services/']) {
-    const page = await html(route);
-    const card = page.match(/<article class="service-card">[\s\S]*?<\/article>/)?.[0];
-    assert(card && card.includes('href="/services/guilt-free-it/"'), route);
-    const copy = text(card);
-    assert.match(copy, /Personal use \$30\/month or \$300\/year/);
-    assert.match(copy, /Business use \$50\/month or \$500\/year/);
-    assert.match(copy, /Pay for 10 months, get 12/);
-    assert.match(copy, /Per computer, plus applicable sales tax/);
-    assert([...card.matchAll(/href="([^"]+)"/g)].every(link => link[1] === '/services/guilt-free-it/'));
-  }
+test('Services pairs each care tier with its annual option before the client clicks', async () => {
+  const page = await html('/services/');
+  const card = page.match(/<article class="service-card">[\s\S]*?<\/article>/)?.[0];
+  assert(card && card.includes('href="/services/guilt-free-it/"'));
+  const copy = text(card);
+  assert.match(copy, /Personal use \$30\/month or \$300\/year/);
+  assert.match(copy, /Business use \$50\/month or \$500\/year/);
+  assert.match(copy, /Pay for 10 months, get 12/);
+  assert.match(copy, /Per computer, plus applicable sales tax/);
+  assert([...card.matchAll(/href="([^"]+)"/g)].every(link => link[1] === '/services/guilt-free-it/'));
 });
 
 test('Backup care prices exclude the client-owned license and checkout stays closed', async () => {
