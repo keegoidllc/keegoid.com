@@ -9,25 +9,29 @@ intro = "Tell me what ate up your afternoon. We’ll walk through it together, p
 
 [[choices]]
 service = "/services/ai-for-quotes"
-heading = "I want to prepare quotes faster"
-summary = "In 45 minutes, I set up your AI app for one type of job. Paste a request and it checks your list, drafts questions and fills your quote template in English or Spanish using the price you set."
-action = "Explore the $125 setup plus applicable tax"
+icon = "quote-request"
+heading = "Prepare quotes faster"
+summary = "I set up your AI app to draft questions and quotes for one type of job in English or Spanish."
+detail = "45 minutes"
 
 [[choices]]
 service = "/services/business-ai-assessment"
-heading = "Would AI help my team?"
-summary = "Pick one process, such as preparing weekly reports. In 90 minutes, see a demonstration and get a short plan with a recommendation and an estimate of the potential benefit."
-action = "Explore the $250 assessment plus applicable tax"
+icon = "plan"
+heading = "Evaluate a business task"
+summary = "See a demo, estimate the benefit and leave with a short plan."
+detail = "90 minutes"
 
 [[choices]]
 service = "/services/ai-implementation"
-heading = "I want to connect my tools"
-summary = "We design and build a workflow for your team. For example, connect your inbox to your customer management system so each request reaches the right person. Typical projects cost $2,500–$5,000."
-action = "Describe my project"
+icon = "crm"
+heading = "Connect my tools"
+summary = "Send sales inquiries from your inbox to your customer database, for example."
+detail = "Typical range"
 
 [[choices]]
 service = "/services/personal-ai-session"
-heading = "For my own work"
-summary = "In a 60-minute video call, we’ll work on a writing, research or organizing task. You’ll get a guide to use afterward."
-action = "View the personal session"
+icon = "demo"
+heading = "Help with my own work"
+summary = "Try a writing, research or organizing task and keep a guide to use again."
+detail = "60 minutes"
 +++

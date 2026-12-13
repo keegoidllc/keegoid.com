@@ -1,0 +1,16 @@
+<ol class="service-steps" data-service="{{ .service }}" role="list" aria-label="{{ i18n .diagram.label }}">
+  {{ $last := sub (len .diagram.steps) 1 }}
+  {{ range $i, $step := .diagram.steps }}
+    <li>
+      {{ partial "diagrams/icon.html" $step.icon }}
+      {{ if ne $i $last }}
+        <svg class="step-arrow" viewBox="-36 -10 72 20" width="72" height="20" aria-hidden="true" stroke="#627c77" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-35 0H31" stroke-dasharray="2 7"/>
+          <path d="M24 -8L34 0L24 8"/>
+        </svg>
+      {{ end }}
+      <strong>{{ i18n $step.key }}</strong>
+      <span>{{ i18n (printf "%sExample" $step.key) }}</span>
+    </li>
+  {{ end }}
+</ol>

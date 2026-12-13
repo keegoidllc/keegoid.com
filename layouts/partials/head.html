@@ -45,7 +45,7 @@
 
   <!-- CSS Styles -->
   {{ $navigation := resources.Get "css/navigation.css" }}
-  {{ $sheets := slice (resources.Get "css/syntax.css") (resources.Get "css/style.css") $navigation }}
+  {{ $sheets := slice (resources.Get "css/syntax.css") (resources.Get "css/style.css") (resources.Get "css/care-cycle.css") $navigation }}
   {{ $bundle := "css/site.css" }}
   {{ if .Params.landing }}
     {{ $sheets = slice (resources.Get "css/landing.css") $navigation }}

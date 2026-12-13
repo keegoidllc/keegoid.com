@@ -42,6 +42,8 @@ With backup care, we help you:
 
 ## Choose what you need to recover
 
+{{< recovery-options >}}
+
 ### Managed file backup · Backblaze Computer Backup
 
 For everyday Windows or Mac computers where documents, pictures, and other personal files are what matter. We review which files and drives are included, test a sample restore during setup, check backup status, and help with individual file restores.

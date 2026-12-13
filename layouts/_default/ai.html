@@ -12,22 +12,6 @@
       <figcaption>Hurricane Ridge, Washington</figcaption>
     </figure>
   </section>
-  <section class="wrap compare" aria-label="{{ i18n "aiOptions" }}">
-    {{ range $i, $choice := .Params.choices }}
-      {{ $service := $.Site.GetPage .service }}
-      {{ if not $service }}{{ errorf "Unknown AI service %q" .service }}{{ end }}
-      <a class="choice" aria-labelledby="choice-{{ $i }} choice-action-{{ $i }}" href="{{ $service.RelPermalink }}">
-        <div>
-          <p class="kicker">{{ .heading }}</p>
-          <h2 id="choice-{{ $i }}">{{ $service.Title }}</h2>
-        </div>
-        <div>
-          <p>{{ .summary }}</p>
-          <strong id="choice-action-{{ $i }}">{{ .action }} <span aria-hidden="true">→</span></strong>
-        </div>
-      </a>
-    {{ end }}
-  </section>
-  <div class="wrap assist">{{ i18n "unsure" }} <a class="action" href="{{ partial "inquiry-url.html" (dict "subject" (i18n "aiSubject")) }}">{{ i18n "tellTask" }} <span aria-hidden="true">↗</span></a></div>
+  {{ partial "diagrams/ai-tree.html" . }}
 </main>
 {{ end }}

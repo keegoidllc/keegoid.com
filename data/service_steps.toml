@@ -1,0 +1,36 @@
+# Keys refer to a localized step title and its matching Example caption.
+[ai-for-quotes]
+label = "quoteSteps"
+steps = [
+  { icon = "quote-request", key = "quoteRequest" },
+  { icon = "quote-gaps", key = "quoteGaps" },
+  { icon = "quote-price", key = "quotePrice" },
+  { icon = "quote-review", key = "quoteReview" },
+]
+
+[business-ai-assessment]
+label = "assessmentSteps"
+steps = [
+  { icon = "notes", key = "assessmentTask" },
+  { icon = "demo", key = "assessmentDraft" },
+  { icon = "clock", key = "assessmentTime" },
+  { icon = "plan", key = "assessmentPlan" },
+]
+
+[ai-implementation]
+label = "projectSteps"
+steps = [
+  { icon = "inbox", key = "projectInquiry" },
+  { icon = "sort", key = "projectSort" },
+  { icon = "crm", key = "projectRecord" },
+  { icon = "notify", key = "projectNotify" },
+]
+
+[backups]
+label = "backupSteps"
+steps = [
+  { icon = "computer", key = "backupFiles" },
+  { icon = "cloud", key = "backupCopy" },
+  { icon = "check", key = "backupCheck" },
+  { icon = "restore", key = "backupRestore" },
+]

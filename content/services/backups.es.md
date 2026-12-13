@@ -40,6 +40,8 @@ Si pagas ambas suscripciones anualmente, la suma es de **$199 USD al año por co
 
 ## Qué necesitas recuperar
 
+{{< recovery-options >}}
+
 ### Archivos en Windows o Mac
 
 Con Backblaze Computer Backup revisamos qué archivos y unidades se incluyen, probamos la recuperación de un archivo al configurar el servicio, supervisamos las copias y te ayudamos a recuperar archivos individuales.
