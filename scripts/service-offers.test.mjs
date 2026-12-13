@@ -128,6 +128,15 @@ test('Computer care and backups precede the AI services on the Services listing'
   const page = await html('/services/');
   const cards = [...page.matchAll(/<article class="service-card">[\s\S]*?<h3><a href="([^"]+)"/g)];
   assert.deepEqual(cards.map(match => match[1]), expected);
+  // A missing front matter summary would turn into an automatic excerpt in Hugo.
+  // Check the generated cards against the authored summaries on both build versions.
+  const summaries = [...page.matchAll(/<article class="service-card">[\s\S]*?<p class="card-summary">([^<]*)<\/p>/g)];
+  for (const [index, path] of expected.entries()) {
+    const source = await readFile(resolve(root, 'content', path.slice(1, -1) + '.md'), 'utf8');
+    const summary = source.match(/^summary = "(.+)"$/m)?.[1];
+    assert(summary, path + ' needs an explicit summary');
+    assert.equal(summaries[index]?.[1], summary, path);
+  }
   assert.match(page, /<h3><a href="\/services\/guilt-free-it\/">Guilt-Free IT<\/a><\/h3>/);
 });
 
