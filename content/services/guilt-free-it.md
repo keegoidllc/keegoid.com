@@ -57,6 +57,6 @@ Want help making sure your files are backed up and getting them back when you ne
 
 ## Read the service terms
 
-The existing scope, cancellation, proportional refund, payment, and remote-access terms are available in the [Guilt-Free IT terms section](/terms/guilt-free-it/).
+See the [Guilt-Free IT terms](/terms/guilt-free-it/) for coverage, automatic renewal, cancellation and refunds. Existing clients keep the terms they agreed to.
 
 We use Level for remote support and device management. Read the separate [device-management and data-retention disclosure](/terms/guilt-free-it/#remote-management-and-data-retention), including links to Level’s own policies and documentation.

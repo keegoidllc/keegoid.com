@@ -199,3 +199,26 @@ test('Guilt-Free IT preview separates estimates and existing-client help from pa
   assert(!/buy\.stripe\.com|checkout\.stripe\.com|workers\.dev|<form\b/i.test(page));
   assert.match(page, /Your monthly maintenance update/);
 });
+
+test('Guilt-Free IT explains renewal and cancellation before the contact button and in the terms', async () => {
+  const page = main(await html('/services/guilt-free-it/'));
+  const panel = page.match(/<div class="get-started">([\s\S]*?)<a class="button" id="gfit-contact"/)?.[1];
+  assert(panel, 'Missing pricing disclosure before the contact button');
+  const disclosure = text(panel);
+  assert.match(disclosure, /renew automatically each month or year/);
+  assert.match(disclosure, /Care continues through the paid period/);
+  assert.match(disclosure, /don’t refund unused time unless required by law/);
+
+  const terms = main(await html('/terms/guilt-free-it/'));
+  const copy = text(terms);
+  assert.match(copy, /Existing clients keep the terms they agreed to/);
+  assert.match(copy, /Personal use costs \$30 per month or \$300 per year/);
+  assert.match(copy, /Business use costs \$50 per month or \$500 per year/);
+  assert.match(copy, /renews automatically at the same interval until you cancel/);
+  assert.match(copy, /cancel automatic renewal at any time/);
+  assert.match(terms, /mailto:support@keegoid\.com\?subject=Stop%20Guilt-Free%20IT%20renewal/);
+  assert.match(copy, /continues through the end of the month or year you paid for/);
+  assert.match(copy, /don’t issue partial refunds for unused time when you cancel/);
+  assert.match(copy, /correct billing errors and honor all refunds required by law/);
+  assert.doesNotMatch(text(page) + copy, /proportional refund|refund the unused portion|end service early/i);
+});
