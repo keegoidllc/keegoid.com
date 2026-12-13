@@ -1,6 +1,6 @@
 +++
-title = "Manage billing"
-description = "View Guilt-Free IT invoices, update a card or stop automatic renewal through Stripe."
+title = "Guilt-Free IT account"
+description = "See enrolled devices, maintenance history and monthly reports. Manage your subscription, invoices and autopay."
 layout = "account"
 outputs = ["HTML"]
 content_offer = "reserved"
