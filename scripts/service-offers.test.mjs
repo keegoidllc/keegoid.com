@@ -235,9 +235,31 @@ test('Autopay is a separate preference for future invoices on eligible monthly p
   const billing = main(await html('/account/'));
   const options = anchors(billing).filter(a => a.href.includes('autopay'));
   assert.deepEqual(options, [{ href: '/account/autopay', label: 'Change autopay' }]);
-  assert.match(text(billing), /Monthly autopay On eligible plans/);
+  assert.match(billing, /<h2>Monthly autopay<\/h2>/);
+  assert.match(text(billing), /On eligible plans/);
   assert.match(text(billing), /Changes apply only to future invoices/);
   assert.match(text(billing), /Turning off autopay keeps your plan active/);
+});
+
+// Hugo serves /account/. The linked Worker is deployed separately.
+test('The deployed autopay link opens the sign-in page directly', {
+  skip: process.env.KEEGOID_VERIFY_AUTOPAY !== '1',
+}, async () => {
+  const link = anchors(main(await html('/account/'))).find(a => a.label === 'Change autopay');
+  assert.equal(link?.href, '/account/autopay');
+  const response = await fetch('https://keegoid.com' + link.href, {
+    redirect: 'error',
+    signal: AbortSignal.timeout(10000),
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Keegoid public route check)' },
+  });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type'), /^text\/html\b/);
+  assert.match(response.headers.get('cache-control'), /no-store/);
+  const page = await response.text();
+  assert.match(text(main(page)), /Billing email address/);
+  assert.match(text(main(page)), /Send sign-in code/);
+  assert.match(page, /src="\/account\/autopay\.js"/);
+  assert(anchors(page).some(a => a.href === '/account/'), 'Return to billing');
 });
 
 test('Guilt-Free IT explains renewal and cancellation before the contact button and in the terms', async () => {
