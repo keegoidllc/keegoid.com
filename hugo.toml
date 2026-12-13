@@ -1,8 +1,19 @@
 baseURL = 'https://keegoid.com/'
-locale = 'en-US'
+defaultContentLanguage = 'en'
 title = 'Keegoid'
 enableRobotsTXT = true
 enableGitInfo = true
+
+[languages.en]
+  label = 'English'
+  locale = 'en-US'
+  weight = 1
+[languages.es]
+  label = 'Español'
+  locale = 'es'
+  weight = 2
+  # Only the series and its terms have Spanish editions.
+  disableKinds = ['home', 'section']
 
 [params]
   mainSections = ["posts"]

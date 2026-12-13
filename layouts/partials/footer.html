@@ -2,20 +2,20 @@
 {{ if not (in (slice "reserved" "historical-only") $offer) }}{{ errorf "Set an explicit content_offer for %s" .RelPermalink }}{{ end }}
 <footer class="site-bottom">
   <nav class="wrap projects" id="github" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">Projects on GitHub</h2>
-    <a href="https://github.com/keegoid">Personal <span>@keegoid <span aria-hidden="true">↗</span></span></a>
-    <a href="https://github.com/keegoidllc">Business <span>@keegoidllc <span aria-hidden="true">↗</span></span></a>
+    <h2 id="projects-heading">{{ i18n "projects" }}</h2>
+    <a href="https://github.com/keegoid">{{ i18n "personal" }} <span>@keegoid <span aria-hidden="true">↗</span></span></a>
+    <a href="https://github.com/keegoidllc">{{ i18n "business" }} <span>@keegoidllc <span aria-hidden="true">↗</span></span></a>
   </nav>
   <div class="wrap foot">
     <div>
-      <a class="brand" href="{{ "" | relURL }}"><img src="{{ partial "logo-url.html" . }}" width="133" height="29" alt="Keegoid home"></a>
+      <a class="brand" href="{{ "" | relURL }}"><img src="{{ partial "logo-url.html" . }}" width="133" height="29" alt="{{ i18n "home" }}"></a>
       <p>© {{ now.Year }} Keegoid LLC</p>
-      <p class="source"><a href="https://github.com/keegoidllc/keegoid.com/">Source on GitHub</a> · <a href="https://github.com/keegoidllc/keegoid.com/blob/main/LICENSE">MIT</a></p>
+      <p class="source"><a href="https://github.com/keegoidllc/keegoid.com/">{{ i18n "source" }}</a> · <a href="https://github.com/keegoidllc/keegoid.com/blob/main/LICENSE">MIT</a></p>
     </div>
-    <nav aria-label="Footer">
-      <a href="{{ "services/" | relURL }}">All services</a>
-      <a href="{{ "terms/" | relURL }}">Scope &amp; terms</a>
-      <a href="{{ "terms/licensing/" | relURL }}">Licensing</a>
+    <nav aria-label="{{ i18n "footer" }}">
+      <a href="{{ "services/" | relURL }}">{{ i18n "services" }}</a>
+      <a href="{{ "terms/" | relURL }}">{{ i18n "terms" }}</a>
+      <a href="{{ "terms/licensing/" | relURL }}">{{ i18n "licensing" }}</a>
       <a href="mailto:support@keegoid.com">support@keegoid.com</a>
     </nav>
   </div>

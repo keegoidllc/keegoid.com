@@ -18,6 +18,12 @@
     {{- $ogDefault = ($card.Process "jpg q86").Permalink -}}
   {{- end -}}
   {{- $ogImage := $ogDefault -}}{{- with .Params.background_image }}{{ $ogImage = absURL (string .) }}{{ end -}}
+  {{ if .IsTranslated }}
+    <link rel="canonical" href="{{ .Permalink }}">
+    {{ range .AllTranslations }}
+      <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+    {{ end }}
+  {{ end }}
   <!-- Open Graph Meta Tags -->
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">

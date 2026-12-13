@@ -89,6 +89,10 @@ The [public summary](https://keegoid.com/terms/licensing/) is brief. [LICENSING.
 
 The homepage leads to computer support, the AI guide and Longevity, Reconsidered. Edit the choices and the featured story in `data/home.toml`. The service comparison, prices and checkout links remain under `/services/`. The guides in `content/ai.md` and `content/longevity.md` use the landing page styles. The series page currently invites readers to subscribe free. Use verified public episode and article links when the first film is released.
 
+The Spanish pilot pairs `content/longevity.es.md` and `content/terms/longevity.es.md` with the English pages by filename. Edit the matching page and its `i18n/` strings together. Preserve the English default for newsletter email, the complete free samples and the same correction and privacy commitments in both languages. Keep private drafts, member material and review exports out of this public repository.
+
+The Spanish routes are `/es/longevity/` and `/es/terms/longevity/`. Only published translations get a language link. Spanish home and section indexes are disabled until they have their own content. English-only service and legal links remain under the original paths. Verify both language switches, signup links and sitemap entries after each build.
+
 The Notes section at `/#notes` links to dated posts and a pinned introduction. Mark one post `pinned = true`. Any additional pinned posts stay in the feed. Demo posts are excluded before pagination. Use `draft = true` for unpublished writing. Give each new editorial post a permanent HTML route with `outputs = ["HTML"]`. Keep its title and slug stable. Set `linkTitle` for a shorter title in Notes and set `content_offer` according to the licensing policy. Keep disclosures with the full article.
 
 Build with `hugo`, then run `node --test scripts/*.test.mjs`. Set `KEEGOID_PUBLIC_DIR` for a custom Hugo destination.

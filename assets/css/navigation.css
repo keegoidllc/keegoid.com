@@ -260,3 +260,28 @@
     width: 117px;
   }
 }
+
+.site-top .language {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15px;
+  font-weight: 640;
+  padding-block: 12px;
+}
+@media (min-width: 861px) {
+  .bar:has(.language) {
+    gap: clamp(12px, 9vw - 66px, 40px);
+  }
+}
+@media (max-width: 860px) {
+  .bar:has(.language) {
+    grid-template-columns: 1fr auto auto;
+    column-gap: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .bar:has(.language) .mail span {
+    display: none;
+  }
+}
