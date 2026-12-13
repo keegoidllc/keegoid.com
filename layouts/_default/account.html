@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ $login := .Params.stripe_login }}
+{{ if not (findRE `^https://billing\.stripe\.com/p/login/[A-Za-z0-9]+$` $login) }}
+  {{ errorf "The account page requires a public Stripe billing login link" }}
+{{ end }}
+<main class="page" id="main-content" tabindex="-1">
+  <div class="service-hero billing-account">
+    <section aria-labelledby="billing-title">
+      <p class="eyebrow">Guilt-Free IT · Existing customers</p>
+      <h1 id="billing-title">{{ .Title }}</h1>
+      <p class="hero-intro">View invoices, update your card or stop automatic renewal in Stripe.</p>
+      <p>Use the email address on your Keegoid invoice. Stripe will email you instructions to sign in.</p>
+      <a class="button" href="{{ $login }}" rel="noreferrer">Sign in to Stripe <span aria-hidden="true">↗</span></a>
+    </section>
+    <aside class="price-panel" aria-label="Billing help">
+      <h2>Missing the email?</h2>
+      <p>Check your spam folder. If you still can’t sign in or your plan is missing, <a href="mailto:support@keegoid.com?subject=Help%20with%20my%20Guilt-Free%20IT%20plan">email support@keegoid.com</a>.</p>
+      <h2 id="stop-renewal">Want to stop renewal?</h2>
+      <p>Confirm cancellation in Stripe or <a href="mailto:support@keegoid.com?subject=Stop%20Guilt-Free%20IT%20renewal">ask us to stop renewal by email</a> before your next charge. Your existing agreement still applies.</p>
+    </aside>
+  </div>
+  <p class="billing-inquiry">New to Guilt-Free IT? <a href="{{ "services/guilt-free-it/" | relURL }}">See plans</a> or <a href="mailto:support@keegoid.com?subject=Guilt-Free%20IT%20setup">contact us to get started</a>.</p>
+</main>
+{{ end }}
