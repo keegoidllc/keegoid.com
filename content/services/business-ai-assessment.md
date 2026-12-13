@@ -37,7 +37,7 @@ text = "Get a practical recommendation and a short plan to support your next dec
 
 You spend hours each week on the same task and want to know whether AI could help. For example, we can look at how your team turns project updates into a weekly report, try a sample draft and estimate how much time it would take to check.
 
-If you want a reusable template for customer estimates and instructions for following up, choose [AI for Quotes](/services/ai-for-quotes/).
+For a setup that checks requests against your checklist and drafts estimates in your AI app, choose [AI for Quotes](/services/ai-for-quotes/).
 
 ## What is included
 

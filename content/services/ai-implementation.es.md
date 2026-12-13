@@ -31,7 +31,7 @@ text = "Pagas el 50 % al inicio y el otro 50 % cuando aceptas el trabajo por esc
 
 ## Cuándo pedir una cotización
 
-Si ya tienes claro qué necesitas, podemos hablar directamente del proyecto. Si prefieres probar un ejemplo primero, elige [IA para cotizaciones](/es/servicios/ia-para-cotizaciones/) para preparar presupuestos o la [evaluación de IA para empresas](/es/servicios/evaluacion-ia-empresas/) para estudiar otro proceso de tu negocio.
+Si ya tienes claro qué necesitas, podemos hablar directamente del proyecto. Para configurar tu chat de IA y preparar presupuestos, elige [IA para cotizaciones](/es/servicios/ia-para-cotizaciones/). Para estudiar otro proceso de tu negocio, consulta la [evaluación de IA para empresas](/es/servicios/evaluacion-ia-empresas/).
 
 ## Qué acordamos antes de empezar
 

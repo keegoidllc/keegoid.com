@@ -10,8 +10,8 @@ intro = "Tell me what ate up your afternoon. We’ll walk through it together, p
 [[choices]]
 service = "/services/ai-for-quotes"
 heading = "I want to prepare quotes faster"
-summary = "In 45 minutes, see how to ask for missing details and draft a quote in English or Spanish. You set the price. You get a reusable quote template and follow-up instructions."
-action = "Explore the $125 session plus applicable tax"
+summary = "In 45 minutes, I set up your AI app for one type of job. Paste a request and it checks your list, drafts questions and fills your quote template in English or Spanish using the price you set."
+action = "Explore the $125 setup plus applicable tax"
 
 [[choices]]
 service = "/services/business-ai-assessment"

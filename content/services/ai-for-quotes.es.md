@@ -6,74 +6,68 @@ slug = "ia-para-cotizaciones"
 title = "IA para cotizaciones"
 linkTitle = "IA para cotizaciones"
 weight = 5
-eyebrow = "Evaluación de 45 minutos · Negocios bilingües"
-headline = "¿Qué falta para dar un precio?"
-intro = "Aprende a detectar los datos que faltan en una solicitud y a redactar una cotización en español o inglés. Tú fijas el precio y apruebas la cotización antes de enviarla."
+eyebrow = "Configuración en 45 minutos · Negocios bilingües"
+headline = "¿Otra vez las mismas preguntas para cotizar?"
+intro = "Configuro tu chat de IA con las reglas de tu negocio. Pegas el mensaje sin datos personales y la IA redacta una respuesta en español o inglés para pedir solo lo que falta. Con tus respuestas, prepara la cotización según tu plantilla. Tú fijas el precio y revisas la cotización antes de enviarla."
 price = "$125"
 price_detail = "USD más impuestos aplicables · Pagos únicos por separado"
-format = "Sesión virtual de 45 minutos, plantilla reutilizable e instrucciones de seguimiento"
-summary = "Prepara cotizaciones en español o inglés. En 45 minutos practicamos con una solicitud de ejemplo. Te llevas una plantilla reutilizable e instrucciones de seguimiento."
-description = "IA para cotizaciones en español o inglés. Evaluación de 45 minutos por $125 USD e implementación opcional por $500 USD, más impuestos aplicables."
+format = "Sesión virtual de 45 minutos para un tipo de trabajo en el chat de IA que ya usas"
+summary = "Configuro tu chat de IA para un tipo de trabajo. Pegas una solicitud y la IA identifica los datos que faltan, redacta las preguntas y prepara la cotización con el precio que tú fijas."
+description = "En 45 minutos configuro tu chat de IA para preparar cotizaciones en español o inglés. $125 USD. Automatización a medida opcional por $500 USD, más impuestos aplicables."
 cta_label = "Consultar sobre mis cotizaciones"
-cta_subject = "[ES] IA para cotizaciones · Evaluación de 45 minutos"
-cta_body = "Hola, Keegan. Me interesa la evaluación de IA para cotizaciones.\r\n\r\nAl preparar una cotización, la tarea que más tiempo me lleva es…\r\nLa hago aproximadamente… veces por semana.\r\nPara la sesión en vivo prefiero hablar en…\r\n\r\n¿Podemos confirmar el idioma antes de pagar?"
-cta_note = "Escribe en español sin incluir datos de clientes ni información confidencial. La sesión es en inglés. Confirmaremos el idioma antes de que pagues."
+cta_subject = "[ES] IA para cotizaciones · Configuración de 45 minutos"
+cta_body = "Hola, Keegan. Me interesa configurar mi chat de IA para preparar cotizaciones.\r\n\r\nEl tipo de trabajo que quiero cotizar es…\r\nLa aplicación de IA que uso es…\r\nLa tarea que más tiempo me lleva es…\r\nLa hago aproximadamente… veces por semana.\r\nPara la sesión en vivo prefiero hablar en…\r\n\r\n¿Podemos confirmar el idioma y la compatibilidad de mi chat antes de pagar?"
+cta_note = "Escríbeme en español sin incluir datos de clientes ni información confidencial. La sesión es en inglés. Antes de que pagues, confirmaremos el idioma y si tu chat de IA es compatible."
 terms_url = "/es/condiciones/consultoria-ia/#ai-for-quotes"
 [[price_tiers]]
-label = "Evaluación inicial"
+label = "Configuración inicial"
 amount = "$125"
 [[price_tiers]]
-label = "Implementación opcional"
+label = "Flujo a medida opcional"
 amount = "$500"
 [[benefits]]
-title = "Empieza con una solicitud"
-text = "Usa un ejemplo sin datos de clientes para mostrarnos cómo preparas una cotización y qué parte te lleva más tiempo."
+title = "Tus reglas"
+text = "Preparo una lista con los datos que necesitas para cotizar, lo que suele quedar fuera del precio y las palabras que usas con tus clientes."
 [[benefits]]
-title = "Revisa un borrador"
-text = "Ve cómo la IA detecta datos pendientes y redacta una respuesta. Verifica el trabajo incluido, el precio y la redacción."
+title = "Tu plantilla"
+text = "La IA usa esa lista para revisar la solicitud. Cuando confirmas los detalles y el precio, prepara un borrador con el trabajo incluido, las exclusiones y el total."
 [[benefits]]
-title = "Reutiliza la plantilla"
-text = "Adapta la plantilla a cada trabajo y sigue las instrucciones para pedir datos pendientes o retomar el contacto con el cliente."
+title = "Una prueba por tu cuenta"
+text = "Probamos la configuración con un ejemplo. Antes de terminar, tú la usas con otra solicitud para comprobar que puedes repetir el proceso."
 +++
 
-## Del primer mensaje a una respuesta útil
+## Qué recibes por $125
 
-Imagina que te llega esta solicitud en inglés.
+En una **sesión virtual de 45 minutos** configuro tu chat de IA para un tipo de trabajo que cotizas con frecuencia. Usamos ejemplos ficticios. Te quedas con tu lista, una copia de las instrucciones para la IA, una **plantilla reutilizable de cotización** e **instrucciones de seguimiento** para retomar el contacto con el cliente.
 
-{{< example-message lang="en" >}}
-Could you give me a quote to paint two rooms next month?
-{{< /example-message >}}
+La lista le indica a la IA qué datos buscar. La plantilla le indica cómo presentar el trabajo, las exclusiones, el total y el siguiente paso. Para la próxima solicitud, abre un chat nuevo con las instrucciones que guardamos y pega el mensaje sin datos personales. Si tu aplicación no guarda las instrucciones, pega primero tu copia. Tú revisas los datos y envías los mensajes. Esta configuración no accede a tu correo ni envía mensajes por su cuenta.
 
-El cliente quiere pintar dos habitaciones el próximo mes. Ya sabes cuántas son, pero faltan las medidas y un detalle que cambia el precio. ¿Hay que pintar también los techos?
+## Un ejemplo para un negocio de pintura
 
-La IA podría preparar este borrador para que lo revises.
+Tu lista incluye las medidas, el estado de las paredes y las superficies que hay que pintar. Un cliente te escribe en inglés.
 
 {{< example-message lang="en" >}}
-Thanks for reaching out! Could you send me the approximate dimensions of each room and let me know whether you'd like the ceilings painted too?
+Could you quote two 10 × 12 ft rooms for next month? The walls are in good condition.
 {{< /example-message >}}
 
-Si la solicitud llega en español, el borrador podría decir lo siguiente.
+El cliente ya dio las medidas y describió el estado de las paredes. La IA puede preparar esta respuesta.
 
-> ¡Gracias por escribirnos! ¿Me puedes dar las medidas aproximadas de cada habitación y decirme si también quieres pintar los techos?
+{{< example-message lang="en" >}}
+Thanks for the measurements! Would you like us to paint just the walls, or should we include the ceilings or trim too?
+{{< /example-message >}}
 
-Cuando tengas los datos y hayas fijado el precio, la IA puede redactar la cotización. Por ejemplo, si acordaron pintar solo las paredes, el borrador podría quedar así.
+Si el cliente confirma que solo quiere las paredes, añades el precio y confirmas que incluye la pintura y la mano de obra. Así quedaría el borrador en español.
 
-> Pintar las paredes de las dos habitaciones cuesta [tu precio], con mano de obra y materiales incluidos. El precio no incluye los techos ni las molduras.
+> Pintar las paredes de las dos habitaciones cuesta [tu precio]. Incluye la pintura y la mano de obra. Se excluyen los techos y las molduras. ¿Es eso lo que necesitas? Si es así, podemos hablar de fechas.
 
-Tú revisas el trabajo incluido, los materiales y el precio. Solo tú apruebas la cotización y decides cuándo enviarla.
+Si luego el cliente pide que pintes los techos, revisa el trabajo adicional y confirma el nuevo precio antes de enviar otra cotización.
 
-## Qué incluye la evaluación
+## Antes de reservar
 
-Antes de reunirnos, identificamos qué parte de la cotización te lleva más tiempo. En la **sesión virtual de 45 minutos** trabajamos con una sola solicitud de ejemplo. Te mostramos cómo usar la IA para pedir los datos que faltan y preparar un borrador. Luego adaptamos la plantilla a tu negocio y practicamos cómo dar seguimiento a la cotización.
+Necesitas un chat de IA en el que puedas pegar texto e instrucciones. Tú cubres cualquier costo de la aplicación. La configuración cuesta **$125 USD más los impuestos aplicables**, con pago por adelantado. Puedes usarla por tu cuenta desde la primera sesión. Si quieres evaluar otra tarea de tu negocio, consulta la [evaluación de IA para empresas](/es/servicios/evaluacion-ia-empresas/).
 
-Recibes una **plantilla reutilizable de cotización** con espacio para detallar el trabajo, los materiales, las exclusiones y el precio que tú fijas. También recibes **instrucciones de seguimiento** para responder preguntas o volver a contactar al cliente. Por ejemplo, si ya le enviaste la cotización y aún no te responde, puedes adaptar este mensaje.
+## Flujo de trabajo a medida opcional {#optional-implementation}
 
-> Hola, ¿pudiste revisar la cotización para pintar las habitaciones? Si quieres incluir los techos, puedo enviarte otra opción.
+La configuración de $125 ya incluye la redacción de borradores en tu chat. Por **$500 USD más los impuestos aplicables**, en una compra aparte, implemento un flujo de trabajo sencillo en una herramienta que ya usas y te enseño a manejarlo. Por ejemplo, puedo configurar tu hoja de cálculo para que marque las cotizaciones que necesitan seguimiento.
 
-La evaluación cuesta **$125 USD más los impuestos aplicables** y se paga por adelantado. La plantilla y las instrucciones están incluidas. Si quieres evaluar otra tarea de tu negocio, elige la [evaluación de IA para empresas](/es/servicios/evaluacion-ia-empresas/).
-
-## Implementación opcional {#optional-implementation}
-
-Por **$500 USD más los impuestos aplicables**, en una compra aparte, ponemos en marcha **un solo flujo de trabajo sencillo para preparar cotizaciones** y te enseñamos a usarlo. Antes de pagar, acordamos por escrito el alcance, qué te entregaremos, los criterios de aceptación, los plazos y las condiciones de cancelación y reembolso.
-
-Para integrar varias herramientas o desarrollar una solución más amplia, consulta [Proyectos de IA a medida](/es/servicios/implementacion-ia/). Acordamos el alcance y el precio por separado.
+Antes de pagar, acordamos por escrito el alcance, qué recibirás, los criterios de aceptación, los plazos y las condiciones de cancelación y reembolso. Para integrar varias herramientas o desarrollar una solución más amplia, consulta [Proyectos de IA a medida](/es/servicios/implementacion-ia/). Acordamos el alcance y el precio por separado.

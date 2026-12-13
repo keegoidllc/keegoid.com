@@ -42,7 +42,7 @@ Imagina que cada viernes reúnes las notas de tu equipo para preparar un informe
 
 Con notas de ejemplo, vemos cómo pedirle a la IA que prepare un borrador y señale las fechas contradictorias. Después, comparamos el tiempo que hoy dedicas al informe con el que llevaría preparar las notas y verificar el borrador.
 
-Si lo que buscas es preparar presupuestos para tus clientes, [IA para cotizaciones](/es/servicios/ia-para-cotizaciones/) incluye una plantilla reutilizable e instrucciones de seguimiento.
+Si lo que buscas es preparar presupuestos para tus clientes, [IA para cotizaciones](/es/servicios/ia-para-cotizaciones/) incluye la configuración de tu chat de IA para revisar solicitudes y redactar presupuestos con tu plantilla.
 
 ## Qué incluye la evaluación
 
