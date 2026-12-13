@@ -11,6 +11,12 @@
       <p class="hero-intro">View invoices, update your card or stop automatic renewal in Stripe.</p>
       <p>Use the email address on your Keegoid invoice. Stripe will email you instructions to sign in.</p>
       <a class="button" href="{{ $login }}" rel="noreferrer">Sign in to Stripe <span aria-hidden="true">↗</span></a>
+      <div class="billing-autopay">
+        <h2>Monthly autopay</h2>
+        <p>On eligible plans, you can pay each invoice yourself or have Stripe charge your card automatically. Changes apply only to future invoices. Turning off autopay keeps your plan active.</p>
+        {{/* A separate Worker serves this exact path without a trailing slash. */}}
+        <a href="/account/autopay">Change autopay</a>
+      </div>
     </section>
     <aside class="price-panel" aria-label="Billing help">
       <h2>Missing the email?</h2>

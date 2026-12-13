@@ -534,6 +534,9 @@ code {
 .billing-account .button { margin-top:.5rem; }
 .billing-account h2 { font-size:1.22rem; line-height:1.3; margin:0 0 .5rem; }
 .billing-account .price-panel p { margin:0; }
+.billing-autopay { margin-top:1.75rem; border-top:1px solid var(--rule); padding-top:1.25rem; }
+.billing-autopay p { margin:0; }
+.billing-autopay a { display:inline-flex; align-items:center; min-height:2.75rem; margin-top:.25rem; font-weight:700; }
 .billing-account p + h2 { border-top:1px solid #d8cdef; margin-top:1.25rem; padding-top:1.25rem; }
 .billing-inquiry { border-top:1px solid var(--rule); padding-top:1.5rem; margin:0; font-size:1rem; }
 @media (max-width:520px) { .billing-account .button { width:100%; } }
