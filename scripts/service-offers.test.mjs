@@ -200,6 +200,37 @@ test('Guilt-Free IT preview separates estimates and existing-client help from pa
   assert.match(page, /Your monthly maintenance update/);
 });
 
+test('Existing customers can reach the public Stripe sign-in page without starting checkout', async () => {
+  const service = main(await html('/services/guilt-free-it/'));
+  assert.match(text(service), /Existing customer\? Manage billing/);
+  assert(anchors(service).some(a => a.href === '/account/' && a.label === 'Manage billing'));
+  assert.match(service, /id="gfit-contact" href="mailto:support@keegoid\.com\?subject=Guilt-Free%20IT%20setup"/);
+
+  const page = await html('/account/');
+  const billing = main(page);
+  const logins = anchors(billing).filter(a => a.href.includes('stripe.com'));
+  assert.equal(logins.length, 1);
+  assert.match(logins[0].href, /^https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9]+$/);
+  assert.match(billing, /rel="noreferrer">Sign in to Stripe/);
+  assert.match(billing, /id="stop-renewal"/);
+  assert.match(billing, /mailto:support@keegoid\.com\?subject=Stop%20Guilt-Free%20IT%20renewal/);
+  assert.match(billing, /mailto:support@keegoid\.com\?subject=Help%20with%20my%20Guilt-Free%20IT%20plan/);
+  assert.match(text(billing), /existing agreement still applies/);
+  assert.doesNotMatch(page, /<script\b|<form\b|<input\b|<iframe\b|buy\.stripe\.com|checkout\.stripe\.com|\/p\/session|prefilled_email|workers\.dev/i);
+  assert.match(page, /<meta name="robots" content="noindex, nofollow, noarchive">/);
+  assert.match(page, /<meta name="referrer" content="no-referrer">/);
+  assert.match(page, /rel="canonical" href="https:\/\/keegoid\.com\/account\/"/);
+  assert(!(await readFile(resolve(output, 'en/sitemap.xml'), 'utf8')).includes('/account/'));
+
+  const headers = await readFile(resolve(output, '_headers'), 'utf8');
+  for (const path of ['/account', '/account/']) {
+    const block = headers.split(path + '\n')[1]?.split('\n/')[0] ?? '';
+    assert.match(block, /Cache-Control: no-store, no-transform/);
+    assert.match(block, /Referrer-Policy: no-referrer/);
+    assert.match(block, /X-Robots-Tag: noindex/);
+  }
+});
+
 test('Guilt-Free IT explains renewal and cancellation before the contact button and in the terms', async () => {
   const page = main(await html('/services/guilt-free-it/'));
   const panel = page.match(/<div class="get-started">([\s\S]*?)<a class="button" id="gfit-contact"/)?.[1];

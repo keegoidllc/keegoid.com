@@ -7,7 +7,13 @@
   </nav>
   <article>
     <header class="service-hero">
-      <div><p class="eyebrow">{{ .Params.eyebrow }}</p><p class="service-name">{{ .Title }}</p><h1>{{ .Params.headline }}</h1><p class="hero-intro">{{ .Params.intro }}</p></div>
+      <div>
+        <p class="eyebrow">{{ .Params.eyebrow }}</p>
+        <p class="service-name">{{ .Title }}</p>
+        <h1>{{ .Params.headline }}</h1>
+        <p class="hero-intro">{{ .Params.intro }}</p>
+        {{ if $carePreview }}<p class="billing-access">Existing customer? <a href="{{ "account/" | relURL }}">Manage billing</a></p>{{ end }}
+      </div>
       {{ if $carePreview }}{{ partial "gfit-plan-preview.html" . }}{{ else }}
       <aside class="price-panel" aria-label="Price and getting started">{{ partial "service-price.html" (dict "page" . "variant" "panel") }}<p class="service-format">{{ .Params.format }}</p>{{ partial "service-cta.html" . }}</aside>
       {{ end }}
