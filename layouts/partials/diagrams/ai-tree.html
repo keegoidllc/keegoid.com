@@ -1,23 +1,24 @@
 {{ $quotes := .Site.GetPage "/services/ai-for-quotes" }}
 {{ $assessment := .Site.GetPage "/services/business-ai-assessment" }}
-{{ $training := (index $assessment.Params.price_tiers 1).amount }}
+{{ $training := where $assessment.Params.price_tiers "id" "implementation" }}
+{{ if ne (len $training) 1 }}{{ errorf "Expected one implementation price on %s" $assessment.RelPermalink }}{{ end }}
 <section class="wrap ai-tree" aria-labelledby="ai-goal">
   <h2 id="ai-goal">{{ i18n "aiTreeHeading" }}</h2>
   <div class="ai-branches">
-    {{ range .Params.choices }}
+    {{ range $i, $choice := .Params.choices }}
       {{ $service := $.Site.GetPage .service }}
       {{ if not $service }}{{ errorf "Unknown AI service %q" .service }}{{ end }}
-      <a class="choice" href="{{ $service.RelPermalink }}">
+      <a class="choice" aria-labelledby="choice-{{ $i }} price-{{ $i }}" href="{{ $service.RelPermalink }}">
         {{ partial "diagrams/icon.html" .icon }}
         <h3>{{ .heading }}</h3>
-        <strong>{{ $service.Title }} <span aria-hidden="true">→</span></strong>
-        <span class="choice-price">{{ $service.Params.price }} · {{ .detail }}</span>
+        <strong id="choice-{{ $i }}">{{ $service.Title }} <span aria-hidden="true">→</span></strong>
+        <span class="choice-price" id="price-{{ $i }}">{{ $service.Params.price }} · {{ .detail }}</span>
         <p>{{ .summary }}</p>
       </a>
     {{ end }}
     <div class="ai-training">
       <p class="kicker">{{ i18n "aiTreeFollowUp" }}</p>
-      <h3>{{ i18n "aiTreeTraining" }} · {{ $training }}</h3>
+      <h3>{{ i18n "aiTreeTraining" }} · {{ (index $training 0).amount }}</h3>
       <p>{{ i18n "aiTreeTrainingDetail" }}</p>
       <div>
         <a href="{{ $quotes.RelPermalink }}#optional-implementation">{{ i18n "aiTreeQuoteLink" }}</a>

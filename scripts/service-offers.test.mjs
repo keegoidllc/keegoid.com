@@ -518,6 +518,8 @@ test('AI guide connects the two eligible sessions to the optional workflow servi
       .map(slug => route('/services/' + slug + '/'));
     assert.deepEqual(options.map(link => link.href), paths, 'The first two branches join at training');
     for (const [index, price] of ['$125', '$250', '$2,500–$5,000', '$100'].entries()) {
+      assert(tree.includes(`aria-labelledby="choice-${index} price-${index}"`), paths[index]);
+      assert(tree.includes(`id="choice-${index}"`) && tree.includes(`id="price-${index}"`), paths[index]);
       assert(options[index].label.includes(price), paths[index]);
       assert(!options[index].label.includes('$500'), paths[index]);
     }
