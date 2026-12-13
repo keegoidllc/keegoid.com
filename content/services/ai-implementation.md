@@ -30,7 +30,7 @@ text = "Pay 50% as a deposit, with the remaining 50% at acceptance."
 
 ## A good fit when
 
-You know which tools your team uses and what you want them to do together. If you’re deciding whether a process is worth changing, start with a [Business AI Assessment](/services/business-ai-assessment/). For a reusable customer estimate template and follow-up instructions, see [AI for Quotes](/services/ai-for-quotes/).
+You know which tools your team uses and what you want them to do together. If you’re deciding whether a process is worth changing, start with a [Business AI Assessment](/services/business-ai-assessment/). For help setting up your AI chat to check customer requests and draft quotes, see [AI for Quotes](/services/ai-for-quotes/).
 
 ## Start with scope
 

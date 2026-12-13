@@ -31,7 +31,8 @@ test('AI for Quotes has a separate initial purchase and shares only the business
 });
 
 for (const offer of offers) {
-  test(`${offer.title}: standalone assessment and optional implementation`, async () => {
+  test(`${offer.title}: standalone service and optional implementation`, async () => {
+    const setup = offer.slug === 'ai-for-quotes';
     const page = await html(`/services/${offer.slug}/`);
     const copy = text(page);
     const entry = links[offer.slug];
@@ -44,15 +45,21 @@ for (const offer of offers) {
     const purchase = page.match(/<div class="get-started follow-up-purchase">[\s\S]*?<\/div>/)?.[0];
     assert(purchase, 'Missing implementation checkout');
     const checkoutLinks = block => anchors(block).map(a => a.href).filter(url => url.startsWith('https://buy.stripe.com/'));
-    assert.deepEqual(checkoutLinks(page.replace(purchase, '')), [entry.url, entry.url], 'Both primary CTAs buy only the initial assessment');
+    assert.deepEqual(checkoutLinks(page.replace(purchase, '')), [entry.url, entry.url], 'Both primary CTAs buy only the initial service');
     assert.deepEqual(checkoutLinks(purchase), [followUp.url], 'Implementation has its own purchase path');
     assert(anchors(purchase).some(a => a.href === followUp.terms_url));
     assert.match(text(purchase), /scope.*before paying/i);
     assert.match(copy, /one-time/i);
-    assert(copy.includes(`Pay for the initial assessment`));
-    assert(copy.includes(`${offer.minutes}-minute virtual assessment`) || copy.includes(`${offer.minutes}-minute virtual personal AI assessment`));
-    assert.match(copy, /You can stop after the assessment/);
-    assert.match(copy, /demonstration/);
+    if (setup) {
+      assert.match(copy, /Pay for my quote setup/);
+      assert(copy.includes(`${offer.minutes}-minute virtual setup`));
+      assert.doesNotMatch(copy, /initial assessment|pay for the assessment/i);
+    } else {
+      assert(copy.includes('Pay for the initial assessment'));
+      assert(copy.includes(`${offer.minutes}-minute virtual assessment`) || copy.includes(`${offer.minutes}-minute virtual personal AI assessment`));
+      assert.match(copy, /You can stop after the assessment/);
+      assert.match(copy, /demonstration/);
+    }
     assert.match(copy, /Before purchasing, agree the written scope/);
     const implementation = page.split('id="optional-implementation"')[1].split('<div class="get-started')[0];
     assert(!/\d+[ -]minute|timed session/i.test(text(implementation)), 'Implementation has no invented session duration');
@@ -66,14 +73,14 @@ for (const offer of offers) {
         ? rendered.match(/<aside class="price-panel"[\s\S]*?<\/aside>/)?.[0]
         : [...rendered.matchAll(/<article class="service-card">([\s\S]*?)<\/article>/g)].map(match => match[1]).find(value => value.includes(`href="/services/${offer.slug}/"`));
       assert(block, `${route} contains the offer`);
-      assert(text(block).includes(`Initial assessment ${offer.initial}`), `${route}: initial price`);
-      assert(text(block).includes(`Optional implementation ${offer.implementation}`), `${route}: optional price`);
+      assert(text(block).includes(`${setup ? 'Quote setup' : 'Initial assessment'} ${offer.initial}`), `${route}: initial price`);
+      assert(text(block).includes(`${setup ? 'Optional workflow build' : 'Optional implementation'} ${offer.implementation}`), `${route}: optional price`);
       assert(text(block).includes('applicable tax'), `${route}: tax disclosure`);
     }
     const terms = await html('/terms/ai-consulting/');
     assert(anchors(page).some(a => a.href === '/terms/ai-consulting/#' + offer.slug));
     const section = terms.split(`id="${offer.slug}"`)[1]?.split('<h2')[0];
-    assert(section?.includes(offer.initial), 'Assessment terms agree with marketing');
+    assert(section?.includes(offer.initial), 'Service terms agree with marketing');
     assert.match(text(section), /optional/);
   });
 }
@@ -113,7 +120,7 @@ test('Homepage leads to computer help, AI consulting, the series and the blog', 
   for (const post of posts) assert(main(await html(post)).includes('href="/#notes"'), post);
 });
 
-test('AI guide leads to all assessments and scoped implementation, series to free signup', async () => {
+test('AI guide leads to all sessions and scoped implementation, series to free signup', async () => {
   const guide = anchors(main(await html('/ai/')));
   for (const slug of [...offers.map(offer => offer.slug), 'ai-implementation']) {
     assert(guide.some(link => link.href === `/services/${slug}/`), slug);
@@ -480,6 +487,16 @@ test('Business assessments, quote preparation and custom projects stay distinct 
     assert.notEqual(headline(business), headline(quote));
     assert(!text(quote).includes('$250') && !text(business).includes('$125'));
     assert.match(text(business), es ? /plan breve/i : /short plan/i);
+    const setupTerms = terms.split('id="ai-for-quotes"')[1].split('<h2')[0];
+    for (const copy of [text(quote), text(setupTerms)]) {
+      assert.match(copy, es ? /un tipo de trabajo/i : /one (type|kind) of job/i);
+      assert.match(copy, es ? /lista/i : /checklist/i);
+      assert.match(copy, es ? /instrucciones/i : /instructions/i);
+      assert.match(copy, es ? /segunda|otra solicitud/i : /second|different request/i);
+      assert.match(copy, es ? /no accede a tu correo/i : /no access to your inbox|does not connect to your inbox/i);
+    }
+    assert.match(text(quote), es ? /hoja de cálculo/i : /spreadsheet/i);
+    assert.doesNotMatch(text(quote), /evaluación inicial|initial assessment/i);
     assert.match(text(quote), es ? /plantilla reutilizable/i : /reusable quote template/i);
     assert.match(text(quote), es ? /instrucciones de seguimiento/i : /follow-up instructions/i);
     assert.match(text(quote), es ? /Tú fijas el precio|Tú decides el precio/ : /You set the price/);

@@ -10,7 +10,7 @@
       <p class="lead">{{ .Params.intro }}</p>
       {{ else }}
       <h1 id="title">Hi, I’m <em>Keegan.</em></h1>
-      <p class="lead">I help people with their computers, show small businesses how to use AI to prepare quotes, and make short films about the science of living well for longer.</p>
+      <p class="lead">I help people with their computers, set up AI to draft quotes for small businesses, and make short films about the science of living well for longer.</p>
       {{ end }}
       <a class="button" href="{{ relref . $home.destination }}">{{ $home.action }} <span aria-hidden="true">→</span></a>
       {{ if eq .Language.Lang "es" }}<p class="quiet">{{ i18n "sessionLanguage" }}</p>{{ end }}

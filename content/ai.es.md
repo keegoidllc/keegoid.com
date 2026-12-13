@@ -11,8 +11,8 @@ intro = "¿Quieres preparar cotizaciones en dos idiomas, evaluar otra tarea de t
 [[choices]]
 service = "/services/ai-for-quotes"
 heading = "Quiero preparar cotizaciones más rápido"
-summary = "En 45 minutos practicamos cómo preparar una cotización en español o inglés. Tú fijas y apruebas el precio. Recibes una plantilla reutilizable e instrucciones de seguimiento."
-action = "Ver la sesión de $125 USD más impuestos"
+summary = "En 45 minutos configuro tu chat de IA para un tipo de trabajo. Pegas una solicitud y la IA revisa tu lista, redacta las preguntas y prepara un borrador con tu plantilla y el precio que tú fijas."
+action = "Ver la configuración de $125 USD más impuestos"
 
 [[choices]]
 service = "/services/business-ai-assessment"
