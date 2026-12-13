@@ -1,0 +1,6 @@
+{{- /* Encode subjects and optional prompts for mail apps, including accents and line breaks. */ -}}
+{{- $url := printf "mailto:support@keegoid.com?subject=%s" (replace (.subject | urlquery) "+" "%20") -}}
+{{- with .body -}}
+  {{- $url = printf "%s&body=%s" $url (replace (. | urlquery) "+" "%20") -}}
+{{- end -}}
+{{- return ($url | safeURL) -}}

@@ -1,6 +1,8 @@
 +++
 title = "Longevity, Reconsidered — Condiciones y privacidad"
 description = "Condiciones de la suscripción gratuita, criterios editoriales, correcciones y privacidad de los lectores de la serie animada y el boletín de Keegoid en Substack."
+# Preserve the published series terms URL.
+url = "/es/terms/longevity/"
 outputs = ["HTML"]
 content_offer = "reserved"
 +++

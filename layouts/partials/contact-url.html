@@ -1,0 +1,8 @@
+{{- $url := "mailto:support@keegoid.com" -}}
+{{- if or (eq .Language.Lang "es") .IsHome -}}
+  {{- $subject := .Params.cta_subject | default (i18n "helpSubject") -}}
+  {{- if or (eq .Section "terms") (eq .Layout "longevity") }}{{ $subject = printf "[ES] %s" .Title }}{{ end -}}
+  {{- if eq .Layout "ai" }}{{ $subject = i18n "aiSubject" }}{{ end -}}
+  {{- $url = partial "inquiry-url.html" (dict "subject" $subject "body" .Params.cta_body) -}}
+{{- end -}}
+{{- return $url -}}

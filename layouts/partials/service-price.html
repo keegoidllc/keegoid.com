@@ -5,9 +5,9 @@
   <div class="tier-price-block{{ if $panel }} tier-price-block--panel{{ end }}">
     {{ if and (not $panel) $annualMonths }}
     <dl class="service-price-tiers service-price-tiers--annual">
-      {{ range . }}<div><dt>{{ .label }}</dt><dd><span>{{ .amount }}/month</span> or <span>${{ mul (int (strings.TrimPrefix "$" .amount)) $annualMonths }}/year</span></dd></div>{{ end }}
+      {{ range . }}<div><dt>{{ .label }}</dt><dd><span>{{ .amount }}/{{ i18n "perMonth" }}</span> {{ i18n "or" }} <span>${{ mul (int (strings.TrimPrefix "$" .amount)) $annualMonths }}/{{ i18n "perYear" }}</span></dd></div>{{ end }}
     </dl>
-    <p class="price-detail"><strong>Pay for {{ $annualMonths }} months, get 12.</strong> Per computer, plus applicable sales tax.</p>
+    <p class="price-detail"><strong>{{ i18n "annualSavings" $annualMonths }}</strong> {{ i18n "perComputer" }}</p>
     {{ else }}
     <dl class="service-price-tiers">{{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .amount }}</dd></div>{{ end }}</dl>
     <p class="price-detail">{{ $page.Params.price_detail }}</p>
