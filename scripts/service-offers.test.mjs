@@ -201,6 +201,19 @@ test('Guilt-Free IT preview separates estimates and existing-client help from pa
   assert.match(page, /Your monthly maintenance update/);
 });
 
+test('Header and footer lead directly to the account page in both languages', async () => {
+  for (const route of ['/', '/services/guilt-free-it/', '/account/', '/es/', '/es/servicios/soporte-informatico/']) {
+    const page = await html(route);
+    const es = route.startsWith('/es/');
+    const header = page.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
+    const footer = page.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+    const labels = part => anchors(part).filter(a => a.href === '/account/').map(a => a.label);
+    assert.deepEqual(labels(header), [es ? 'Cuenta' : 'Account'], route);
+    assert.deepEqual(labels(footer), [es ? 'Facturación y pago automático (en inglés)' : 'Billing &amp; autopay'], route);
+    assert.equal(/href="\/account\/"[^>]*aria-current="page"/.test(header), route === '/account/');
+  }
+});
+
 test('Existing customers can reach the public Stripe sign-in page without starting checkout', async () => {
   const service = main(await html('/services/guilt-free-it/'));
   assert.match(text(service), /Existing customer\? Manage billing/);
@@ -209,10 +222,12 @@ test('Existing customers can reach the public Stripe sign-in page without starti
 
   const page = await html('/account/');
   const billing = main(page);
+  assert.deepEqual(anchors(billing.match(/<a class="button"[^>]*>[\s\S]*?<\/a>/g).join(' ')).map(a => a.label),
+    ['Manage subscription ↗', 'Change autopay']);
   const logins = anchors(billing).filter(a => a.href.includes('stripe.com'));
   assert.equal(logins.length, 1);
   assert.match(logins[0].href, /^https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9]+$/);
-  assert.match(billing, /rel="noreferrer">Sign in to Stripe/);
+  assert.match(billing, /rel="noreferrer">Manage subscription/);
   assert.match(billing, /id="stop-renewal"/);
   assert.match(billing, /mailto:support@keegoid\.com\?subject=Stop%20Guilt-Free%20IT%20renewal/);
   assert.match(billing, /mailto:support@keegoid\.com\?subject=Help%20with%20my%20Guilt-Free%20IT%20plan/);

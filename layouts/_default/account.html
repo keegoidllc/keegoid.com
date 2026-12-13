@@ -5,19 +5,24 @@
 {{ end }}
 <main class="page" id="main-content" tabindex="-1">
   <div class="service-hero billing-account">
-    <section aria-labelledby="billing-title">
+    <div>
       <p class="eyebrow">Guilt-Free IT · Existing customers</p>
-      <h1 id="billing-title">{{ .Title }}</h1>
-      <p class="hero-intro">View invoices, update your card or stop automatic renewal in Stripe.</p>
-      <p>Use the email address on your Keegoid invoice. Stripe will email you instructions to sign in.</p>
-      <a class="button" href="{{ $login }}" rel="noreferrer">Sign in to Stripe <span aria-hidden="true">↗</span></a>
-      <div class="billing-autopay">
+      <h1>{{ .Title }}</h1>
+      <p class="hero-intro">Choose what you’d like to do. Use the email address on your Keegoid invoice to sign in.</p>
+    </div>
+    <div class="billing-options">
+      <section class="service-card">
+        <h2>Subscription &amp; invoices</h2>
+        <p>View invoices, update your card or stop automatic renewal. Stripe will email you a sign-in link.</p>
+        <a class="button" href="{{ $login }}" rel="noreferrer">Manage subscription <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="service-card">
         <h2>Monthly autopay</h2>
-        <p>On eligible plans, you can pay each invoice yourself or have Stripe charge your card automatically. Changes apply only to future invoices. Turning off autopay keeps your plan active.</p>
+        <p>On eligible plans, turn automatic payments on or off. Changes apply only to future invoices. Turning off autopay keeps your plan active.</p>
         {{/* A separate Worker serves this exact path without a trailing slash. */}}
-        <a href="/account/autopay">Change autopay</a>
-      </div>
-    </section>
+        <a class="button" href="/account/autopay">Change autopay</a>
+      </section>
+    </div>
     <aside class="price-panel" aria-label="Billing help">
       <h2>Missing the email?</h2>
       <p>Check your spam folder. If you still can’t sign in or your plan is missing, <a href="mailto:support@keegoid.com?subject=Help%20with%20my%20Guilt-Free%20IT%20plan">email support@keegoid.com</a>.</p>
