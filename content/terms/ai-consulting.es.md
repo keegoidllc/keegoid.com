@@ -14,13 +14,13 @@ Esta página es una traducción de las condiciones originales en inglés. Puedes
 
 [Ver la evaluación para uso personal](/es/servicios/evaluacion-ia-personal/).
 
-## Evaluación de IA para empresas {#business-ai-assessment}
+## IA para cotizaciones · Evaluación de IA para empresas {#business-ai-assessment}
 
 **$250 USD más los impuestos aplicables, con pago por adelantado.** Incluye la recopilación de información inicial, una evaluación virtual de 90 minutos sobre un proceso costoso o repetitivo de tu negocio y una demostración de cómo podría ayudarte la IA. Recibes un plan breve con una recomendación práctica y una estimación realista de los posibles beneficios. No se garantizan ahorros medibles.
 
 La evaluación inicial se compra por separado. La implementación que se describe más adelante es opcional.
 
-[Ver la evaluación para empresas](/es/servicios/evaluacion-ia-empresas/).
+[Ver IA para cotizaciones](/es/servicios/evaluacion-ia-empresas/).
 
 ## Cancelación y cambio de fecha {#cancellation-and-rescheduling}
 
@@ -48,7 +48,7 @@ La cotización indica qué te entregaremos y los criterios de aceptación. Acept
 
 Antes de que apruebes el proyecto y pagues el anticipo, la cotización te indicará las condiciones de cancelación y qué pasará con el anticipo en caso de cancelación.
 
-[Consultar sobre un proyecto de implementación](/es/servicios/implementacion-ia/).
+[Ver Proyectos de IA a medida](/es/servicios/implementacion-ia/).
 
 ## Compras anteriores {#earlier-purchases}
 

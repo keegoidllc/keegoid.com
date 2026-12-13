@@ -11,13 +11,13 @@ outputs = ["HTML"]
 
 [Explore the personal AI assessment](/services/personal-ai-session/).
 
-## Business AI assessment
+## AI for Quotes · Business AI assessment {#business-ai-assessment}
 
 **$250 USD plus applicable tax, prepaid.** Includes intake, a 90-minute virtual assessment of one costly or repetitive business process, a demonstration of relevant AI potential, and a short plan with a practical recommendation and an honest benefit estimate. Benefits are estimates; measurable savings are not guaranteed.
 
 The initial assessment is a separate purchase. The implementation follow-up below is optional.
 
-[Explore the business AI assessment](/services/business-ai-assessment/).
+[Explore AI for Quotes](/services/business-ai-assessment/).
 
 ## Cancellation and rescheduling
 
@@ -45,7 +45,7 @@ Your project quote states the deliverables and acceptance criteria. Acceptance o
 
 Your quote states the cancellation terms and treatment of the deposit before you approve the project and pay the deposit.
 
-[Discuss an implementation](/services/ai-implementation/).
+[Discuss Custom AI Projects](/services/ai-implementation/).
 
 ## Earlier purchases
 

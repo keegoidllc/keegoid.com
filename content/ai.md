@@ -1,6 +1,6 @@
 +++
 title = "AI consulting"
-description = "Compare personal AI sessions, business assessments and custom implementation with Keegan Mullaney."
+description = "Compare AI for Quotes, Custom AI Projects and personal AI sessions with Keegan Mullaney."
 layout = "ai"
 landing = true
 outputs = ["HTML"]
@@ -15,13 +15,13 @@ action = "View the personal session"
 
 [[choices]]
 service = "/services/business-ai-assessment"
-heading = "For my team"
-summary = "Choose one process that costs time or money. In 90 minutes, we’ll assess the potential payoff and agree on a practical next step."
-action = "View the business session"
+heading = "I want to prepare quotes faster"
+summary = "In 90 minutes, see how to ask for missing details and draft a quote in English or Spanish. You set the price. You get a demonstration and a short plan."
+action = "See the $250 assessment plus applicable tax"
 
 [[choices]]
 service = "/services/ai-implementation"
-heading = "I know what to build"
-summary = "For a defined business workflow, we’ll agree on scope, budget and what a successful result looks like before work begins."
-action = "Explore a custom project"
+heading = "I want to connect my tools"
+summary = "We design and build a workflow for your team. For example, connect your inbox to your customer management system so each request reaches the right person. Typical projects cost $2,500–$5,000."
+action = "Describe my project"
 +++

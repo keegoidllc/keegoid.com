@@ -2,17 +2,19 @@
 content_offer = "reserved"
 landscape_art = "sol-duc-river"
 outputs = ["HTML"]
-title = "AI implementation"
+title = "Custom AI Projects"
+linkTitle = "Custom AI Projects"
 weight = 30
-eyebrow = "For a defined project"
-headline = "Put a practical AI idea to work."
-intro = "Move from a promising idea to an individually scoped implementation. Start with the workflow you want to improve, then define the project before work begins."
+eyebrow = "Design and implementation"
+headline = "What should your system do?"
+intro = "For example, we can connect your inbox to your customer management system to sort incoming requests and assign them to your team. We agree on scope, cost and acceptance criteria before work starts."
 price = "$2,500–$5,000"
 price_detail = "USD · typical project range · individually scoped"
 format = "50% deposit · 50% at acceptance"
-summary = "Build an individually scoped implementation around a defined business workflow."
-description = "Individually scoped AI implementations, typically $2,500–$5,000 USD, with 50% deposit and 50% at acceptance."
-cta_subject = "Get started: AI implementation scope"
+summary = "We build a workflow around your existing tools, such as routing incoming requests from your inbox to the right person on your team."
+description = "Custom AI projects to connect your tools and automate work. Typically $2,500–$5,000 USD, with a 50% deposit and 50% at acceptance."
+cta_label = "Describe my project"
+cta_subject = "Custom AI project"
 cta_note = "Contact Keegoid to discuss scope and a project quote."
 terms_url = "/terms/ai-consulting/#ai-implementation"
 [[benefits]]
@@ -28,7 +30,7 @@ text = "Pay 50% as a deposit, with the remaining 50% at acceptance."
 
 ## A good fit when
 
-You have a defined use for AI and are ready to discuss implementing it. The project might center on a repeated workflow or a practical use identified in a [business AI assessment](/services/business-ai-assessment/).
+You know which tools your team uses and what you want them to do together. If you want to start by improving how you prepare estimates for customers, explore the [AI for Quotes assessment](/services/business-ai-assessment/).
 
 ## Start with scope
 
