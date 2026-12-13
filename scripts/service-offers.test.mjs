@@ -223,7 +223,7 @@ test('Existing customers can reach the public Stripe sign-in page without starti
   const page = await html('/account/');
   const billing = main(page);
   assert.deepEqual(anchors(billing.match(/<a class="button"[^>]*>[\s\S]*?<\/a>/g).join(' ')).map(a => a.label),
-    ['Manage subscription ↗', 'Change autopay']);
+    ['View computer care', 'Manage subscription ↗', 'Change autopay']);
   const logins = anchors(billing).filter(a => a.href.includes('stripe.com'));
   assert.equal(logins.length, 1);
   assert.match(logins[0].href, /^https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9]+$/);
@@ -247,6 +247,20 @@ test('Existing customers can reach the public Stripe sign-in page without starti
   }
 });
 
+test('The account page links to computer care without embedding any records', async () => {
+  const page = await html('/account/');
+  const content = main(page);
+  assert.match(content, /<h1>Guilt-Free IT account<\/h1>/);
+  assert.match(text(content), /Use the email address on your Keegoid invoice to sign in/);
+  assert.match(text(content), /enrolled devices and maintenance history/);
+  assert.match(text(content), /Monthly reports appear here after review/);
+  assert.deepEqual(anchors(content).filter(a => a.href.startsWith('/account/')), [
+    { href: '/account/care', label: 'View computer care' },
+    { href: '/account/autopay', label: 'Change autopay' },
+  ]);
+  assert.doesNotMatch(page, /\/api\/|data-(?:client|device|report)\b|account\/care\.js/);
+});
+
 test('Autopay is a separate preference for future invoices on eligible monthly plans', async () => {
   const billing = main(await html('/account/'));
   const options = anchors(billing).filter(a => a.href.includes('autopay'));
@@ -258,6 +272,26 @@ test('Autopay is a separate preference for future invoices on eligible monthly p
 });
 
 // Hugo serves /account/. The linked Worker is deployed separately.
+test('The deployed computer care link opens the sign-in page directly', {
+  skip: process.env.KEEGOID_VERIFY_CARE !== '1',
+}, async () => {
+  const link = anchors(main(await html('/account/'))).find(a => a.label === 'View computer care');
+  assert.equal(link?.href, '/account/care');
+  const response = await fetch('https://keegoid.com' + link.href, {
+    redirect: 'error',
+    signal: AbortSignal.timeout(10000),
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Keegoid public route check)' },
+  });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type'), /^text\/html\b/);
+  assert.match(response.headers.get('cache-control'), /no-store/);
+  const page = await response.text();
+  assert.match(text(main(page)), /Billing email address/);
+  assert.match(text(main(page)), /Send sign-in code/);
+  assert.match(page, /src="\/account\/care\.js"/);
+  assert(anchors(page).some(a => a.href === '/account/'), 'Return to account');
+});
+
 test('The deployed autopay link opens the sign-in page directly', {
   skip: process.env.KEEGOID_VERIFY_AUTOPAY !== '1',
 }, async () => {

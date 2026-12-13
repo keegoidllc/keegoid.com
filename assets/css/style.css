@@ -531,10 +531,19 @@ code {
 .billing-access a { font-weight:700; }
 .billing-account { grid-template-columns:minmax(0,1fr); gap:1.75rem; font-size:1rem; overflow-wrap:anywhere; }
 .billing-account .hero-intro { max-width:none; }
-.billing-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:1.25rem; }
+.billing-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+@media (max-width:760px) {
+  .billing-options { grid-template-columns:minmax(0,1fr); }
+}
 .billing-options .service-card { grid-column:auto; padding:clamp(1rem,3vw,1.65rem); }
 .billing-options p { margin:0 0 1.25rem; }
 .billing-options .button { margin-top:auto; gap:.5rem; justify-content:center; }
+.billing-options .care-access { grid-column:1/-1; }
+@media (min-width:800px) {
+  .billing-options .care-access { flex-direction:row; align-items:center; justify-content:space-between; gap:2rem; }
+  .care-access p, .billing-options .care-access .button { margin:0; }
+  .care-access .button { flex:none; }
+}
 .billing-account h2 { font-size:1.22rem; line-height:1.3; margin:0 0 .5rem; }
 .billing-account .price-panel { max-width:none; }
 .billing-account .price-panel p { margin:0; }
