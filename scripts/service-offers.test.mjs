@@ -231,6 +231,15 @@ test('Existing customers can reach the public Stripe sign-in page without starti
   }
 });
 
+test('Autopay is a separate preference for future invoices on eligible monthly plans', async () => {
+  const billing = main(await html('/account/'));
+  const options = anchors(billing).filter(a => a.href.includes('autopay'));
+  assert.deepEqual(options, [{ href: '/account/autopay', label: 'Change autopay' }]);
+  assert.match(text(billing), /Monthly autopay On eligible plans/);
+  assert.match(text(billing), /Changes apply only to future invoices/);
+  assert.match(text(billing), /Turning off autopay keeps your plan active/);
+});
+
 test('Guilt-Free IT explains renewal and cancellation before the contact button and in the terms', async () => {
   const page = main(await html('/services/guilt-free-it/'));
   const panel = page.match(/<div class="get-started">([\s\S]*?)<a class="button" id="gfit-contact"/)?.[1];
