@@ -10,6 +10,7 @@
       <a href="{{ "services/guilt-free-it/" | relURL }}"{{ if eq .RelPermalink ("services/guilt-free-it/" | relURL) }} aria-current="page"{{ end }}>{{ i18n "help" }}</a>
       <a href="{{ "ai/" | relURL }}"{{ if eq .RelPermalink ("ai/" | relURL) }} aria-current="page"{{ end }}>{{ i18n "consulting" }}</a>
       {{ else }}
+      {{/* The extra Services link leaves less room for the Spanish AI label on phones. */}}
       {{ range slice (dict "page" "/ai" "label" "consulting") (dict "page" "/services/guilt-free-it" "label" "help") (dict "page" "/services" "label" "services") }}
       {{ $url := relref $ .page }}
       <a href="{{ $url }}"{{ if eq $.RelPermalink $url }} aria-current="page"{{ end }}>{{ if eq .label "consulting" }}<span class="topic-full">{{ i18n .label }}</span><span class="topic-short">{{ i18n "consultingShort" }}</span>{{ else }}{{ i18n .label }}{{ end }}</a>

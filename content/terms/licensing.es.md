@@ -6,6 +6,8 @@ outputs = ["HTML"]
 content_offer = "reserved"
 +++
 
+Esta página traduce el aviso de licencias de Keegoid. Puedes consultar el original en inglés con el enlace «English».
+
 El código del sitio web sigue bajo la [licencia MIT](https://github.com/keegoidllc/keegoid.com/blob/main/LICENSE).
 
 Desde el **12 de octubre de 2026**, Keegoid se reserva los derechos sobre las descripciones actuales de sus servicios y los nuevos contenidos comerciales originales. Esta reserva solo se aplica cuando Keegoid es titular de los derechos de autor y no ha concedido una licencia por separado.

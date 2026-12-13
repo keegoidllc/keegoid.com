@@ -14,10 +14,11 @@ const text = value => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
 const main = page => page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
 const anchors = fragment => [...fragment.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
   .map(([, href, label]) => ({ href, label: text(label) }));
+const businessLabel = 'Implementation &amp; training (optional)';
 const offers = [
-  { slug: 'personal-ai-session', title: 'Personal AI assessment', initial: '$100', implementation: '$150', minutes: 60 },
-  { slug: 'business-ai-assessment', title: 'Business AI Assessment', initial: '$250', implementation: '$500', minutes: 90 },
-  { slug: 'ai-for-quotes', title: 'AI for Quotes', initial: '$125', implementation: '$500', minutes: 45 },
+  { slug: 'personal-ai-session', title: 'Personal AI assessment', initial: '$100', implementation: '$150', label: 'Optional implementation', minutes: 60 },
+  { slug: 'business-ai-assessment', title: 'Business AI Assessment', initial: '$250', implementation: '$500', label: businessLabel, minutes: 90 },
+  { slug: 'ai-for-quotes', title: 'AI for Quotes', initial: '$125', implementation: '$500', label: businessLabel, minutes: 45 },
 ];
 
 test('AI for Quotes has a separate initial purchase and shares only the business follow-up', () => {
@@ -74,7 +75,7 @@ for (const offer of offers) {
         : [...rendered.matchAll(/<article class="service-card">([\s\S]*?)<\/article>/g)].map(match => match[1]).find(value => value.includes(`href="/services/${offer.slug}/"`));
       assert(block, `${route} contains the offer`);
       assert(text(block).includes(`${setup ? 'Quote setup' : 'Initial assessment'} ${offer.initial}`), `${route}: initial price`);
-      assert(text(block).includes(`${offer.slug !== 'personal-ai-session' ? 'Implementation &amp; training (optional)' : 'Optional implementation'} ${offer.implementation}`), `${route}: optional price`);
+      assert(text(block).includes(`${offer.label} ${offer.implementation}`), `${route}: optional price`);
       assert(text(block).includes('applicable tax'), `${route}: tax disclosure`);
     }
     const terms = await html('/terms/ai-consulting/');
@@ -454,6 +455,18 @@ test('Both account pages stay private and share one public login and two exact W
       assert(subjects.some(subject => subject.includes('Cancelar la renovación')));
     }
   }
+});
+
+test('Both languages preserve the licensing date, MIT license and earlier permissions link', async () => {
+  const path = '/terms/licensing/';
+  const en = main(await html(path));
+  const es = main(await html(spanish[path]));
+  assert.match(text(en), /October 12, 2026/);
+  assert.match(text(es), /12 de octubre de 2026/);
+  const sources = article => anchors(article).map(link => link.href).filter(href => href.startsWith('https://github.com/'));
+  assert.equal(sources(en).length, 2);
+  assert.deepEqual(sources(es), sources(en));
+  for (const article of [en, es]) assert.match(text(article), /MIT/);
 });
 
 test('Spanish Notes and the IT tip open published Spanish posts and return to the correct homepage', async () => {
