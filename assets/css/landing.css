@@ -220,13 +220,12 @@ a:hover span[aria-hidden] {
   border-block: 1px solid var(--rule);
 }
 .pair,
-.notes,
-.lower {
+.notes {
   display: grid;
   align-items: center;
   grid-template-columns: 42fr 53fr;
   gap: 5%;
-  padding-block: clamp(43px, 5vw, 76px);
+  padding-block: clamp(36px, 4vw, 56px);
 }
 .story h2,
 .lower h2,
@@ -298,7 +297,7 @@ a:hover span[aria-hidden] {
 }
 .longevity .hero,
 .ai .hero {
-  padding-block: 59px 64px;
+  padding-block: clamp(32px, 3.6vw, 50px);
   grid-template-columns: 44fr 53fr;
   gap: 3%;
 }
@@ -332,7 +331,14 @@ a:hover span[aria-hidden] {
   margin: 18px 0 0 72px;
 }
 .lower {
-  align-items: start;
+  max-width: 46rem;
+  padding-block: clamp(36px, 4vw, 56px);
+}
+.lower .copy {
+  margin-top: 1.25rem;
+}
+.lower .copy p {
+  max-width: none;
 }
 .copy p:first-child {
   margin-top: 0;
@@ -393,8 +399,7 @@ a:hover span[aria-hidden] {
     grid-template-columns: 51fr 46fr;
   }
   .pair,
-  .notes,
-  .lower {
+  .notes {
     gap: 4%;
   }
   .rows a {
@@ -492,8 +497,7 @@ a:hover span[aria-hidden] {
     grid-column: 1/-1;
   }
   .pair,
-  .notes,
-  .lower {
+  .notes {
     grid-template-columns: 1fr;
     gap: 26px;
     padding-block: 36px;
