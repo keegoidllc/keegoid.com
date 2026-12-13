@@ -1,7 +1,7 @@
 +++
 title = "Consultoría de IA"
 slug = "ia"
-description = "Explora cómo usar la inteligencia artificial en un negocio bilingüe. Compara la evaluación para empresas, la sesión personal y los proyectos a medida."
+description = "Compara IA para cotizaciones, proyectos de IA a medida y sesiones personales con Keegan Mullaney."
 layout = "ai"
 landing = true
 outputs = ["HTML"]
@@ -10,15 +10,15 @@ intro = "¿Recibes solicitudes de cotización en inglés y en español? Podemos 
 
 [[choices]]
 service = "/services/business-ai-assessment"
-heading = "Para mi negocio bilingüe"
-summary = "En 90 minutos revisamos un proceso de tu negocio. Verás una demostración y recibirás un plan breve para decidir si vale la pena dar el siguiente paso."
-action = "Ver precios y evaluación para empresas"
+heading = "Quiero preparar cotizaciones más rápido"
+summary = "En 90 minutos vemos cómo pedir los datos que faltan y redactar una cotización en español o inglés. Tú fijas el precio. Recibes una demostración y un plan breve."
+action = "Ver la evaluación de $250 USD más impuestos"
 
 [[choices]]
 service = "/services/ai-implementation"
-heading = "Tengo un proyecto en mente"
-summary = "Si ya sabes qué proceso quieres mejorar, acordaremos el alcance, el presupuesto y cómo comprobar que el resultado cumple lo que necesitas."
-action = "Explorar un proyecto a medida"
+heading = "Quiero conectar mis herramientas"
+summary = "Diseñamos e implementamos una solución para tu equipo. Por ejemplo, podemos conectar tu correo con tu sistema de clientes para asignar cada solicitud a la persona indicada. Los proyectos suelen costar entre $2,500 y $5,000 USD."
+action = "Describir mi proyecto"
 
 [[choices]]
 service = "/services/personal-ai-session"

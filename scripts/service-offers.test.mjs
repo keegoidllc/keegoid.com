@@ -16,7 +16,7 @@ const anchors = fragment => [...fragment.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]
   .map(([, href, label]) => ({ href, label: text(label) }));
 const offers = [
   { slug: 'personal-ai-session', title: 'Personal AI assessment', initial: '$100', implementation: '$150', minutes: 60, anchor: 'personal-ai-session' },
-  { slug: 'business-ai-assessment', title: 'Business AI assessment', initial: '$250', implementation: '$500', minutes: 90, anchor: 'business-ai-assessment' },
+  { slug: 'business-ai-assessment', title: 'AI for Quotes', initial: '$250', implementation: '$500', minutes: 90, anchor: 'business-ai-assessment' },
 ];
 
 for (const offer of offers) {
@@ -371,6 +371,35 @@ test('Spanish pages lead with business AI and preserve local links, including te
       const [route, id] = href.split('#');
       const target = route ? await html(route) : page;
       if (id) assert(target.includes(`id="${decodeURIComponent(id)}"`), `${path} → ${href}`);
+    }
+  }
+});
+
+test('AI for Quotes and Custom AI Projects stay distinct across both customer journeys', async () => {
+  for (const [es, assessment, project] of [
+    [false, 'AI for Quotes', 'Custom AI Projects'],
+    [true, 'IA para cotizaciones', 'Proyectos de IA a medida'],
+  ]) {
+    const route = path => es ? spanish[path] : path;
+    const quotePath = route('/services/business-ai-assessment/');
+    const projectPath = route('/services/ai-implementation/');
+    const quote = main(await html(quotePath));
+    const build = main(await html(projectPath));
+    const guide = main(await html(route('/ai/')));
+    const catalog = main(await html(route('/services/')));
+    for (const [path, label, detail] of [[quotePath, assessment, quote], [projectPath, project, build]]) {
+      assert(detail.includes('<p class="service-name">' + label + '</p>'), path);
+      for (const section of [guide, catalog, quote, build]) {
+        assert(anchors(section).some(a => a.href === path && a.label.includes(label)), path);
+      }
+    }
+    assert.match(text(quote), es ? /Tú fijas el precio|Tú decides el precio/ : /You set the price/);
+    assert.match(text(quote), es ? /\[tu precio\]/ : /\[your price\]/);
+    assert.doesNotMatch(build, /buy\.stripe\.com/);
+    assert.match(text(build), /\$2,500–\$5,000/);
+    if (!es) {
+      assert.match(text(quote), /Business AI Assessment — Initial/);
+      assert.match(text(quote), /Business AI — Small Workflow Follow-up/);
     }
   }
 });
