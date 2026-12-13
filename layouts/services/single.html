@@ -1,16 +1,20 @@
 {{ define "main" }}
 {{ $carePreview := eq .File.TranslationBaseName "guilt-free-it" }}
+{{ $quotes := eq .File.TranslationBaseName "ai-for-quotes" }}
 <main class="page" id="main-content" tabindex="-1">
   <nav class="service-nav" aria-label="{{ i18n "serviceNavigation" }}">
     {{ $current := . }}
     {{ range (where .Site.RegularPages "Section" "services").ByWeight }}<a href="{{ .RelPermalink }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>{{ end }}
   </nav>
   <article>
-    <header class="service-hero">
+    <header class="service-hero{{ if $quotes }} quote-hero{{ end }}">
       <div>
-        <p class="eyebrow">{{ .Params.eyebrow }}</p>
-        <p class="service-name">{{ .Title }}</p>
-        <h1>{{ .Params.headline }}</h1>
+        <div class="service-heading">
+          <p class="eyebrow">{{ .Params.eyebrow }}</p>
+          <p class="service-name">{{ .Title }}</p>
+          <h1>{{ .Params.headline }}</h1>
+          {{ if $quotes }}{{ partial "quote-steps.html" . }}{{ end }}
+        </div>
         <p class="hero-intro">{{ .Params.intro }}</p>
         {{ if $carePreview }}<p class="billing-access">{{ i18n "existing" }} <a href="{{ relref . "/account" }}">{{ i18n "billing" }}</a></p>{{ end }}
       </div>
