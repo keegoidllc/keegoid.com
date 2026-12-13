@@ -13,7 +13,7 @@ price = "$125"
 price_detail = "USD más impuestos aplicables · Pagos únicos por separado"
 format = "Sesión virtual de 45 minutos para un tipo de trabajo en el chat de IA que ya usas"
 summary = "Configuro tu chat de IA para un tipo de trabajo. Pegas una solicitud y la IA identifica los datos que faltan, redacta las preguntas y prepara la cotización con el precio que tú fijas."
-description = "En 45 minutos configuro tu chat de IA para preparar cotizaciones en español o inglés. $125 USD. Automatización a medida opcional por $500 USD, más impuestos aplicables."
+description = "Por $125 USD, configuro tu chat de IA para cotizaciones en una sesión de 45 minutos. Implementación y capacitación opcionales por $500 USD, más impuestos aplicables."
 cta_label = "Consultar sobre mis cotizaciones"
 cta_subject = "[ES] IA para cotizaciones · Configuración de 45 minutos"
 cta_body = "Hola, Keegan. Me interesa configurar mi chat de IA para preparar cotizaciones.\r\n\r\nEl tipo de trabajo que quiero cotizar es…\r\nLa aplicación de IA que uso es…\r\nLa tarea que más tiempo me lleva es…\r\nLa hago aproximadamente… veces por semana.\r\nPara la sesión en vivo prefiero hablar en…\r\n\r\n¿Podemos confirmar el idioma y la compatibilidad de mi chat antes de pagar?"
@@ -23,7 +23,7 @@ terms_url = "/es/condiciones/consultoria-ia/#ai-for-quotes"
 label = "Configuración inicial"
 amount = "$125"
 [[price_tiers]]
-label = "Flujo a medida opcional"
+label = "Implementación y capacitación (opcional)"
 amount = "$500"
 [[benefits]]
 title = "Tus reglas"
@@ -66,8 +66,8 @@ Si luego el cliente pide que pintes los techos, revisa el trabajo adicional y co
 
 Necesitas un chat de IA en el que puedas pegar texto e instrucciones. Tú cubres cualquier costo de la aplicación. La configuración cuesta **$125 USD más los impuestos aplicables**, con pago por adelantado. Puedes usarla por tu cuenta desde la primera sesión. Si quieres evaluar otra tarea de tu negocio, consulta la [evaluación de IA para empresas](/es/servicios/evaluacion-ia-empresas/).
 
-## Flujo de trabajo a medida opcional {#optional-implementation}
+## Implementación del flujo de trabajo y capacitación {#optional-implementation}
 
-La configuración de $125 ya incluye la redacción de borradores en tu chat. Por **$500 USD más los impuestos aplicables**, en una compra aparte, implemento un flujo de trabajo sencillo en una herramienta que ya usas y te enseño a manejarlo. Por ejemplo, puedo configurar tu hoja de cálculo para que marque las cotizaciones que necesitan seguimiento.
+La configuración de $125 ya incluye la redacción de borradores en tu chat. Por **$500 USD más los impuestos aplicables**, en una compra aparte, creo y configuro **un solo flujo de trabajo** en una herramienta que ya usas, según lo que acordemos. Por ejemplo, puedo configurar tu hoja de cálculo para que marque las cotizaciones que necesitan seguimiento. Lo probamos juntos y te enseño a usarlo.
 
 Antes de pagar, acordamos por escrito el alcance, qué recibirás, los criterios de aceptación, los plazos y las condiciones de cancelación y reembolso. Para integrar varias herramientas o desarrollar una solución más amplia, consulta [Proyectos de IA a medida](/es/servicios/implementacion-ia/). Acordamos el alcance y el precio por separado.

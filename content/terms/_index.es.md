@@ -10,4 +10,4 @@ Consulta qué incluye cada servicio, cómo se cobra y qué opciones tienes si de
 - [Consultoría de IA, evaluaciones e implementación](/es/condiciones/consultoria-ia/)
 - [Guilt-Free IT, cobertura, facturación y cancelación](/es/condiciones/soporte-informatico/)
 - [Longevity, Reconsidered, suscripción, criterios editoriales y privacidad](/es/terms/longevity/)
-- [Licencias del código y del contenido del sitio (en inglés)](/terms/licensing/)
+- [Licencias del código y del contenido del sitio](/es/condiciones/licencias/)

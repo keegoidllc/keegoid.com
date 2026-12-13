@@ -13,7 +13,7 @@ price = "$250"
 price_detail = "USD más impuestos aplicables · Pagos únicos por separado"
 format = "Recopilación de información, sesión virtual de 90 minutos y plan breve"
 summary = "Evalúa un proceso de tu negocio en 90 minutos. Recibe una demostración, una estimación de los posibles beneficios y un plan breve para decidir qué hacer."
-description = "Evaluación de IA para empresas. Analiza un proceso en 90 minutos por $250 USD. Implementación opcional por $500 USD. Se suman los impuestos aplicables."
+description = "Evalúa un proceso de tu negocio en 90 minutos por $250 USD. Implementación y capacitación opcionales por $500 USD, más impuestos aplicables."
 cta_label = "Consultar sobre mi negocio"
 cta_subject = "[ES] Evaluación de IA para empresas · 90 minutos"
 cta_body = "Hola, Keegan. Me interesa la evaluación de IA para empresas.\r\n\r\nLa tarea de mi negocio que quiero evaluar es…\r\nLa hago aproximadamente… veces por semana.\r\nPara la sesión en vivo prefiero hablar en…\r\n\r\n¿Podemos confirmar el idioma antes de pagar?"
@@ -23,7 +23,7 @@ terms_url = "/es/condiciones/consultoria-ia/#business-ai-assessment"
 label = "Evaluación inicial"
 amount = "$250"
 [[price_tiers]]
-label = "Implementación opcional"
+label = "Implementación y capacitación (opcional)"
 amount = "$500"
 [[benefits]]
 title = "Elige un proceso"
@@ -52,8 +52,10 @@ Si lo que buscas es preparar presupuestos para tus clientes, [IA para cotizacion
 
 La evaluación cuesta **$250 USD más los impuestos aplicables** y se paga por adelantado. No tienes que contratar ningún otro servicio.
 
-## Implementación opcional {#optional-implementation}
+## Implementación del flujo de trabajo y capacitación {#optional-implementation}
 
-Por **$500 USD más los impuestos aplicables**, en una compra aparte, ponemos en marcha **un solo flujo de trabajo pequeño** y te enseñamos a usarlo. Antes de pagar, acordamos por escrito el alcance, qué te entregaremos, los criterios de aceptación, los plazos y las condiciones de cancelación y reembolso.
+Por **$500 USD más los impuestos aplicables**, en una compra aparte, creo y configuro **un solo flujo de trabajo** que acordamos para tu negocio. Lo probamos juntos y te enseño a usarlo. Por ejemplo, tus notas semanales pueden convertirse en un borrador de informe que señale las fechas contradictorias para que las revises.
+
+Antes de pagar, acordamos por escrito el alcance, qué te entregaremos, los criterios de aceptación, los plazos y las condiciones de cancelación y reembolso.
 
 Para integrar varias herramientas o desarrollar una solución más amplia, consulta [Proyectos de IA a medida](/es/servicios/implementacion-ia/). Acordamos el alcance y el precio por separado.

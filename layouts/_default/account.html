@@ -1,42 +1,44 @@
 {{ define "main" }}
-{{ $login := .Params.stripe_login }}
+{{ $login := (index (where .AllTranslations "Language.Lang" "en") 0).Params.stripe_login }}
+{{/* A fragment selects the Worker language without changing its exact request path. */}}
+{{ $lang := cond (eq .Language.Lang "es") "#es" "" }}
 {{ if not (findRE `^https://billing\.stripe\.com/p/login/[A-Za-z0-9]+$` $login) }}
   {{ errorf "The account page requires a public Stripe billing login link" }}
 {{ end }}
 <main class="page" id="main-content" tabindex="-1">
   <div class="service-hero billing-account">
     <div>
-      <p class="eyebrow">Existing customers</p>
+      <p class="eyebrow">{{ i18n "accountCustomers" }}</p>
       <h1>{{ .Title }}</h1>
-      <p class="hero-intro">Use the email address on your Keegoid invoice to sign in.</p>
+      <p class="hero-intro">{{ i18n "accountIntro" }}</p>
     </div>
     <div class="billing-options">
       <section class="service-card care-access">
         <div>
-          <h2>Computer care</h2>
-          <p>See your enrolled devices and maintenance history. Monthly reports appear here after review.</p>
+          <h2>{{ i18n "accountCare" }}</h2>
+          <p>{{ i18n "accountCareInfo" }}</p>
         </div>
-        <a class="button" href="/account/care">View computer care</a>
+        <a class="button" href="/account/care{{ $lang }}">{{ i18n "accountCareLink" }}</a>
       </section>
       <section class="service-card">
-        <h2>Subscription &amp; invoices</h2>
-        <p>View invoices, update your card or stop automatic renewal. Stripe will email you a sign-in link.</p>
-        <a class="button" href="{{ $login }}" rel="noreferrer">Manage subscription <span aria-hidden="true">↗</span></a>
+        <h2>{{ i18n "accountSubscription" }}</h2>
+        <p>{{ i18n "accountSubscriptionInfo" }}</p>
+        <a class="button" href="{{ $login }}" rel="noreferrer">{{ i18n "accountSubscriptionLink" }} <span aria-hidden="true">↗</span></a>
       </section>
       <section class="service-card">
-        <h2>Monthly autopay</h2>
-        <p>On eligible plans, turn automatic payments on or off. Changes apply only to future invoices. Turning off autopay keeps your plan active.</p>
+        <h2>{{ i18n "accountAutopay" }}</h2>
+        <p>{{ i18n "accountAutopayInfo" }}</p>
         {{/* A separate Worker serves this exact path without a trailing slash. */}}
-        <a class="button" href="/account/autopay">Change autopay</a>
+        <a class="button" href="/account/autopay{{ $lang }}">{{ i18n "accountAutopayLink" }}</a>
       </section>
     </div>
-    <aside class="price-panel" aria-label="Billing help">
-      <h2>Missing the email?</h2>
-      <p>Check your spam folder. If you still can’t sign in or your plan is missing, <a href="mailto:support@keegoid.com?subject=Help%20with%20my%20Guilt-Free%20IT%20plan">email support@keegoid.com</a>.</p>
-      <h2 id="stop-renewal">Want to stop renewal?</h2>
-      <p>Confirm cancellation in Stripe or <a href="mailto:support@keegoid.com?subject=Stop%20Guilt-Free%20IT%20renewal">ask us to stop renewal by email</a> before your next charge. Your existing agreement still applies.</p>
+    <aside class="price-panel" aria-label="{{ i18n "accountHelp" }}">
+      <h2>{{ i18n "accountMissing" }}</h2>
+      <p>{{ i18n "accountSpam" }} <a href="{{ partial "inquiry-url.html" (dict "subject" (i18n "accountHelpSubject")) }}">{{ i18n "accountHelpLink" }}</a>.</p>
+      <h2 id="stop-renewal">{{ i18n "accountStop" }}</h2>
+      <p>{{ i18n "accountCancel" }} <a href="{{ partial "inquiry-url.html" (dict "subject" (i18n "accountStopSubject")) }}">{{ i18n "accountStopLink" }}</a> {{ i18n "accountBefore" }}</p>
     </aside>
   </div>
-  <p class="billing-inquiry">New to Guilt-Free IT? <a href="{{ "services/guilt-free-it/" | relURL }}">See plans</a> or <a href="mailto:support@keegoid.com?subject=Guilt-Free%20IT%20setup">contact us to get started</a>.</p>
+  <p class="billing-inquiry">{{ i18n "accountNew" }} <a href="{{ relref . "/services/guilt-free-it" }}">{{ i18n "accountPlans" }}</a> {{ i18n "accountOr" }} <a href="{{ partial "inquiry-url.html" (dict "subject" (i18n "accountSetupSubject")) }}">{{ i18n "accountContact" }}</a>.</p>
 </main>
 {{ end }}

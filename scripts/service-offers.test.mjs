@@ -14,10 +14,11 @@ const text = value => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
 const main = page => page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
 const anchors = fragment => [...fragment.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
   .map(([, href, label]) => ({ href, label: text(label) }));
+const businessLabel = 'Implementation &amp; training (optional)';
 const offers = [
-  { slug: 'personal-ai-session', title: 'Personal AI assessment', initial: '$100', implementation: '$150', minutes: 60 },
-  { slug: 'business-ai-assessment', title: 'Business AI Assessment', initial: '$250', implementation: '$500', minutes: 90 },
-  { slug: 'ai-for-quotes', title: 'AI for Quotes', initial: '$125', implementation: '$500', minutes: 45 },
+  { slug: 'personal-ai-session', title: 'Personal AI assessment', initial: '$100', implementation: '$150', label: 'Optional implementation', minutes: 60 },
+  { slug: 'business-ai-assessment', title: 'Business AI Assessment', initial: '$250', implementation: '$500', label: businessLabel, minutes: 90 },
+  { slug: 'ai-for-quotes', title: 'AI for Quotes', initial: '$125', implementation: '$500', label: businessLabel, minutes: 45 },
 ];
 
 test('AI for Quotes has a separate initial purchase and shares only the business follow-up', () => {
@@ -74,7 +75,7 @@ for (const offer of offers) {
         : [...rendered.matchAll(/<article class="service-card">([\s\S]*?)<\/article>/g)].map(match => match[1]).find(value => value.includes(`href="/services/${offer.slug}/"`));
       assert(block, `${route} contains the offer`);
       assert(text(block).includes(`${setup ? 'Quote setup' : 'Initial assessment'} ${offer.initial}`), `${route}: initial price`);
-      assert(text(block).includes(`${setup ? 'Optional workflow build' : 'Optional implementation'} ${offer.implementation}`), `${route}: optional price`);
+      assert(text(block).includes(`${offer.label} ${offer.implementation}`), `${route}: optional price`);
       assert(text(block).includes('applicable tax'), `${route}: tax disclosure`);
     }
     const terms = await html('/terms/ai-consulting/');
@@ -230,15 +231,18 @@ test('Guilt-Free IT preview separates estimates and existing-client help from pa
 });
 
 test('Header and footer lead directly to the account page in both languages', async () => {
-  for (const route of ['/', '/services/guilt-free-it/', '/account/', '/es/', '/es/servicios/soporte-informatico/']) {
+  for (const route of ['/', '/services/guilt-free-it/', '/account/', '/es/cuenta/', '/es/', '/es/servicios/soporte-informatico/']) {
     const page = await html(route);
     const es = route.startsWith('/es/');
     const header = page.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
     const footer = page.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
-    const labels = part => anchors(part).filter(a => a.href === '/account/').map(a => a.label);
+    const account = es ? '/es/cuenta/' : '/account/';
+    const labels = part => anchors(part).filter(a => a.href === account).map(a => a.label);
     assert.deepEqual(labels(header), [es ? 'Cuenta' : 'Account'], route);
-    assert.deepEqual(labels(footer), [es ? 'Facturación y pago automático (en inglés)' : 'Billing &amp; autopay'], route);
-    assert.equal(/href="\/account\/"[^>]*aria-current="page"/.test(header), route === '/account/');
+    assert.deepEqual(labels(footer), [es ? 'Facturación y pago automático' : 'Billing &amp; autopay'], route);
+    assert.equal(header.includes('href="' + account + '" aria-current="page"'), route === account);
+    assert(anchors(header).some(a => a.href === (es ? '/es/#notes' : '/#notes')));
+    assert(anchors(footer).some(a => a.href === (es ? '/es/condiciones/licencias/' : '/terms/licensing/')));
   }
 });
 
@@ -267,11 +271,13 @@ test('Existing customers can reach the public Stripe sign-in page without starti
   assert(!(await readFile(resolve(output, 'en/sitemap.xml'), 'utf8')).includes('/account/'));
 
   const headers = await readFile(resolve(output, '_headers'), 'utf8');
-  for (const path of ['/account', '/account/']) {
+  for (const path of ['/account', '/account/', '/es/cuenta', '/es/cuenta/']) {
     const block = headers.split(path + '\n')[1]?.split('\n/')[0] ?? '';
     assert.match(block, /Cache-Control: no-store, no-transform/);
     assert.match(block, /Referrer-Policy: no-referrer/);
     assert.match(block, /X-Robots-Tag: noindex/);
+    assert.match(block, /X-Content-Type-Options: nosniff/);
+    assert.match(block, /X-Frame-Options: DENY/);
   }
 });
 
@@ -366,6 +372,9 @@ test('Guilt-Free IT explains renewal and cancellation before the contact button 
 const spanish = {
   '/': '/es/',
   '/ai/': '/es/ia/',
+  '/terms/licensing/': '/es/condiciones/licencias/',
+  '/posts/try-a-passkey/': '/es/notas/prueba-una-clave-de-acceso/',
+  '/posts/more-possible-together/': '/es/notas/por-que-cree-keegoid/',
   '/services/': '/es/servicios/',
   '/services/business-ai-assessment/': '/es/servicios/evaluacion-ia-empresas/',
   '/services/ai-for-quotes/': '/es/servicios/ia-para-cotizaciones/',
@@ -392,6 +401,9 @@ test('All translations link both ways in HTML and both sitemaps', async () => {
     assert(index.includes(`<loc>${origin}/${map}/sitemap.xml</loc>`));
     const xml = await sitemap(map);
     assert.doesNotMatch(xml, /href=""/);
+    const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
+    const expectedRoutes = map === 'en' ? Object.keys(spanish) : Object.values(spanish);
+    assert.deepEqual(listed.sort(), expectedRoutes.sort(), 'Every indexable page needs a translation in ' + map);
     for (const [en, es] of Object.entries(spanish)) {
       const routes = { en, es };
       const path = routes[map];
@@ -411,8 +423,66 @@ test('All translations link both ways in HTML and both sitemaps', async () => {
       if (en.endsWith('/longevity/')) assert.doesNotMatch(page, /buy\.stripe\.com|checkout\.stripe\.com|<form\b|\$\d/i);
     }
   }
-  for (const path of ['/account/', '/terms/licensing/', '/posts/more-possible-together/']) {
-    assert.doesNotMatch(await html(path), /hreflang="es"|href=""/);
+});
+
+test('Both account pages stay private and share one public login and two exact Worker routes', async () => {
+  const redirects = (await readFile(resolve(output, '_redirects'), 'utf8')).split('\n');
+  for (const alias of ['/es/account', '/es/account/']) assert(redirects.includes(alias + ' /es/cuenta/ 301'));
+  const login = anchors(main(await html('/account/'))).find(a => a.href.startsWith('https://billing.stripe.com/'));
+  for (const path of ['/account/', '/es/cuenta/']) {
+    const es = path.startsWith('/es/');
+    const page = await html(path);
+    const content = main(page);
+    assert.equal(page.match(/rel="canonical"/g)?.length, 1);
+    assert(page.includes('rel="canonical" href="https://keegoid.com' + path + '"'));
+    assert(page.includes('hreflang="en-US" href="https://keegoid.com/account/"'));
+    assert(page.includes('hreflang="es" href="https://keegoid.com/es/cuenta/"'));
+    assert.match(page, /name="robots" content="noindex, nofollow, noarchive"/);
+    assert.match(page, /name="referrer" content="no-referrer"/);
+    assert.doesNotMatch(page, /<script\b|<form\b|<input\b|<iframe\b|buy\.stripe\.com|checkout\.stripe\.com|\/p\/session|prefilled_email|workers\.dev|\/api\/|data-(?:client|device|report)\b/i);
+    const urls = anchors(content).map(a => a.href);
+    assert.deepEqual(urls.filter(url => url.includes('stripe.com')), [login.href]);
+    assert.deepEqual(urls.filter(url => url.startsWith('/account/')), ['care', 'autopay'].map(route => '/account/' + route + (es ? '#es' : '')));
+    const plan = es ? spanish['/services/guilt-free-it/'] : '/services/guilt-free-it/';
+    assert(urls.includes(plan));
+    assert(anchors(main(await html(plan))).some(a => a.href === path));
+    if (es) {
+      assert.match(content, /<h1>Cuenta de Guilt-Free IT<\/h1>/);
+      assert.match(text(content), /Desactivarlo no cancela tu plan/);
+      const subjects = urls.filter(url => url.startsWith('mailto:')).map(url => new URL(url).searchParams.get('subject'));
+      assert.equal(subjects.length, 3);
+      assert(subjects.every(subject => subject.startsWith('[ES] ')));
+      assert(subjects.some(subject => subject.includes('Cancelar la renovación')));
+    }
+  }
+});
+
+test('Both languages preserve the licensing date, MIT license and earlier permissions link', async () => {
+  const path = '/terms/licensing/';
+  const en = main(await html(path));
+  const es = main(await html(spanish[path]));
+  assert.match(text(en), /October 12, 2026/);
+  assert.match(text(es), /12 de octubre de 2026/);
+  const sources = article => anchors(article).map(link => link.href).filter(href => href.startsWith('https://github.com/'));
+  assert.equal(sources(en).length, 2);
+  assert.deepEqual(sources(es), sources(en));
+  for (const article of [en, es]) assert.match(text(article), /MIT/);
+});
+
+test('Spanish Notes and the IT tip open published Spanish posts and return to the correct homepage', async () => {
+  const home = main(await html('/es/'));
+  const notes = home.split('id="notes"')[1]?.split('</section>')[0];
+  assert(notes, 'Missing /es/#notes');
+  const posts = anchors(notes).map(link => link.href);
+  const tip = '/es/notas/prueba-una-clave-de-acceso/';
+  assert(posts.includes(tip));
+  assert(posts.includes('/es/notas/por-que-cree-keegoid/'));
+  assert(anchors(main(await html('/es/servicios/soporte-informatico/'))).some(link => link.href === tip));
+  for (const post of posts.filter(href => !href.includes('#notes'))) {
+    assert(post.startsWith('/es/notas/'), post);
+    const article = main(await html(post));
+    assert(anchors(article).some(link => link.href === '/es/#notes'), post);
+    assert.match(text(article), /Publicado el/);
   }
 });
 
@@ -505,7 +575,7 @@ test('Business assessments, quote preparation and custom projects stay distinct 
     assert.match(text(build), /\$2,500–\$5,000/);
     if (!es) {
       assert.doesNotMatch(text(quote), /Business AI Assessment — Initial/);
-      for (const page of [business, quote]) assert.match(text(page), /Business AI — Small Workflow Follow-up/);
+      for (const page of [business, quote]) assert.match(text(page), /Business AI — Workflow Implementation &amp; Training/);
     }
   }
 });
@@ -513,7 +583,7 @@ test('Business assessments, quote preparation and custom projects stay distinct 
 test('Spanish service terms preserve the cancellation, refund and renewal conditions', async () => {
   const ai = text(main(await html(spanish['/terms/ai-consulting/'])));
   const care = text(main(await html(spanish['/terms/guilt-free-it/'])));
-  for (const copy of [ai, care]) assert.match(copy, /condiciones originales en inglés.*facturación se gestionan en inglés/);
+  for (const copy of [ai, care]) assert.match(copy, /condiciones originales en inglés.*facturación pueden aparecer en inglés/);
   assert.match(ai, /Si cancelas antes de que comience.*reembolso completo/);
   assert.match(ai, /Si Keegoid cancela y no aceptas otro horario.*devolveremos el pago/);
   assert.match(ai, /oferta anterior.*se mantienen el alcance y las condiciones/);
