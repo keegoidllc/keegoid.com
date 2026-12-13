@@ -56,4 +56,4 @@ El plan se paga por adelantado y se renueva automáticamente cada mes o cada añ
 
 Usamos Level para el soporte remoto y la administración de dispositivos. Lee cómo se gestiona el [acceso remoto y la conservación de datos](/es/condiciones/soporte-informatico/#remote-management-and-data-retention), con enlaces a las políticas y la documentación de Level.
 
-[Prueba una clave de acceso](/es/notas/prueba-una-clave-de-acceso/).
+Para iniciar sesión sin tener que recordar otra contraseña, [prueba una clave de acceso](/es/notas/prueba-una-clave-de-acceso/).

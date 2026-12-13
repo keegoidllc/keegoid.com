@@ -12,6 +12,8 @@
   Cache-Control: no-store, no-transform
   X-Robots-Tag: noindex, nofollow, noarchive
   Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
 /account/
   Cache-Control: no-store, no-transform
   X-Robots-Tag: noindex, nofollow, noarchive
@@ -22,6 +24,8 @@
   Cache-Control: no-store, no-transform
   X-Robots-Tag: noindex, nofollow, noarchive
   Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
 /es/cuenta/
   Cache-Control: no-store, no-transform
   X-Robots-Tag: noindex, nofollow, noarchive

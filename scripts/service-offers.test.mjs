@@ -74,7 +74,7 @@ for (const offer of offers) {
         : [...rendered.matchAll(/<article class="service-card">([\s\S]*?)<\/article>/g)].map(match => match[1]).find(value => value.includes(`href="/services/${offer.slug}/"`));
       assert(block, `${route} contains the offer`);
       assert(text(block).includes(`${setup ? 'Quote setup' : 'Initial assessment'} ${offer.initial}`), `${route}: initial price`);
-      assert(text(block).includes(`${offer.implementation === '$500' ? 'Implementation &amp; training (optional)' : 'Optional implementation'} ${offer.implementation}`), `${route}: optional price`);
+      assert(text(block).includes(`${offer.slug !== 'personal-ai-session' ? 'Implementation &amp; training (optional)' : 'Optional implementation'} ${offer.implementation}`), `${route}: optional price`);
       assert(text(block).includes('applicable tax'), `${route}: tax disclosure`);
     }
     const terms = await html('/terms/ai-consulting/');
@@ -275,6 +275,8 @@ test('Existing customers can reach the public Stripe sign-in page without starti
     assert.match(block, /Cache-Control: no-store, no-transform/);
     assert.match(block, /Referrer-Policy: no-referrer/);
     assert.match(block, /X-Robots-Tag: noindex/);
+    assert.match(block, /X-Content-Type-Options: nosniff/);
+    assert.match(block, /X-Frame-Options: DENY/);
   }
 });
 
@@ -423,6 +425,8 @@ test('All translations link both ways in HTML and both sitemaps', async () => {
 });
 
 test('Both account pages stay private and share one public login and two exact Worker routes', async () => {
+  const redirects = (await readFile(resolve(output, '_redirects'), 'utf8')).split('\n');
+  for (const alias of ['/es/account', '/es/account/']) assert(redirects.includes(alias + ' /es/cuenta/ 301'));
   const login = anchors(main(await html('/account/'))).find(a => a.href.startsWith('https://billing.stripe.com/'));
   for (const path of ['/account/', '/es/cuenta/']) {
     const es = path.startsWith('/es/');
@@ -449,6 +453,23 @@ test('Both account pages stay private and share one public login and two exact W
       assert(subjects.every(subject => subject.startsWith('[ES] ')));
       assert(subjects.some(subject => subject.includes('Cancelar la renovación')));
     }
+  }
+});
+
+test('Spanish Notes and the IT tip open published Spanish posts and return to the correct homepage', async () => {
+  const home = main(await html('/es/'));
+  const notes = home.split('id="notes"')[1]?.split('</section>')[0];
+  assert(notes, 'Missing /es/#notes');
+  const posts = anchors(notes).map(link => link.href);
+  const tip = '/es/notas/prueba-una-clave-de-acceso/';
+  assert(posts.includes(tip));
+  assert(posts.includes('/es/notas/por-que-cree-keegoid/'));
+  assert(anchors(main(await html('/es/servicios/soporte-informatico/'))).some(link => link.href === tip));
+  for (const post of posts.filter(href => !href.includes('#notes'))) {
+    assert(post.startsWith('/es/notas/'), post);
+    const article = main(await html(post));
+    assert(anchors(article).some(link => link.href === '/es/#notes'), post);
+    assert.match(text(article), /Publicado el/);
   }
 });
 
