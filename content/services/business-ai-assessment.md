@@ -21,6 +21,7 @@ label = "Initial assessment"
 amount = "$250"
 [[price_tiers]]
 label = "Implementation & training (optional)"
+id = "implementation"
 amount = "$500"
 [[benefits]]
 title = "Focus on one process"

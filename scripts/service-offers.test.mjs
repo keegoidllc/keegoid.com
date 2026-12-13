@@ -508,32 +508,88 @@ test('Spanish pages lead with AI for Quotes and preserve local links, including 
   }
 });
 
-test('Only AI for Quotes shows the four localized steps between the headline and introduction', async () => {
-  const quote = '/services/ai-for-quotes/';
-  const business = '/services/business-ai-assessment/';
-  for (const [path, other, steps] of [
-    [quote, business, [
-      /Paste a request.*Paint two rooms/i, /AI spots gaps.*Ceilings too/i,
-      /Set your price.*Confirm scope and cost/i, /Review & send.*AI drafts your quote/i,
-    ]],
-    [spanish[quote], spanish[business], [
-      /Pega la solicitud.*Pintar dos cuartos/i, /La IA pregunta.*Y los techos/i,
-      /Fija el precio.*Confirma qué incluye/i, /Revisa y envía.*La IA redacta la cotización/i,
-    ]],
-  ]) {
-    const page = main(await html(path));
-    const lists = [...page.matchAll(/<ol\b[^>]*class="quote-steps"[^>]*>([\s\S]*?)<\/ol>/g)];
-    assert.equal(lists.length, 1, path);
-    const [list] = lists;
-    assert(page.includes('</h1>') && page.indexOf('</h1>') < list.index, path);
-    assert(list.index + list[0].length < page.indexOf('class="hero-intro"'), path);
-    const items = [...list[1].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)];
-    assert.equal(items.length, steps.length, path);
-    for (const [i, [, item]] of items.entries()) {
-      assert.match(text(item).replaceAll('&amp;', '&'), steps[i], path);
-      assert.match(item, /<svg\b[^>]*aria-hidden="true"/, path);
+test('AI guide connects the two eligible sessions to the optional workflow service in each language', async () => {
+  for (const es of [false, true]) {
+    const route = path => es ? spanish[path] : path;
+    const page = main(await html(route('/ai/')));
+    const tree = page.match(/<section class="wrap ai-tree"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const options = anchors(tree).filter(link => link.href.startsWith('/') && !link.href.includes('#'));
+    const paths = ['ai-for-quotes', 'business-ai-assessment', 'ai-implementation', 'personal-ai-session']
+      .map(slug => route('/services/' + slug + '/'));
+    assert.deepEqual(options.map(link => link.href), paths, 'The first two branches join at training');
+    for (const [index, price] of ['$125', '$250', '$2,500–$5,000', '$100'].entries()) {
+      assert(tree.includes(`aria-labelledby="choice-${index} price-${index}"`), paths[index]);
+      assert(tree.includes(`id="choice-${index}"`) && tree.includes(`id="price-${index}"`), paths[index]);
+      assert(options[index].label.includes(price), paths[index]);
+      assert(!options[index].label.includes('$500'), paths[index]);
     }
-    assert.doesNotMatch(main(await html(other)), /class="quote-steps"/, other);
+    assert.equal(tree.match(/<svg\b[^>]*class="diagram-icon"[^>]*aria-hidden="true"/g)?.length, 4);
+    const training = tree.split('class="ai-training"')[1]?.split('class="assist"')[0] ?? '';
+    assert.match(text(training), es ? /Opcional.*capacitación.*\$500.*un flujo de trabajo/ : /Optional.*Training.*\$500.*one workflow/);
+    assert.deepEqual(anchors(training).map(link => link.href), paths.slice(0, 2).map(path => path + '#optional-implementation'));
+    for (const path of paths.slice(0, 2)) assert((await html(path)).includes('id="optional-implementation"'), path);
+    assert.match(text(tree), es ? /USD.*impuestos aplicables/ : /USD.*applicable tax/);
+  }
+});
+
+function checkDiagram(path, fragment, steps) {
+  const items = [...fragment.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)];
+  assert.equal(items.length, steps.length, path);
+  assert.doesNotMatch(fragment, /<svg\b(?![^>]*aria-hidden="true")/, path);
+  for (const [i, [, item]] of items.entries()) {
+    assert.match(text(item).replaceAll('&amp;', '&'), steps[i], path);
+    assert.match(item, /<svg\b[^>]*class="(?:diagram|care)-icon"/, path);
+  }
+}
+
+for (const [slug, en, es] of [
+  ['ai-for-quotes',
+    [/Paste a request.*Paint two rooms/i, /AI spots gaps.*Ceilings too/i, /Set your price.*Confirm scope and cost/i, /Review & send.*AI drafts your quote/i],
+    [/Pega la solicitud.*Pintar dos cuartos/i, /La IA pregunta.*Y los techos/i, /Fija el precio.*Confirma qué incluye/i, /Revisa y envía.*La IA redacta la cotización/i]],
+  ['business-ai-assessment',
+    [/task.*weekly report/i, /draft.*dates/i, /time.*review/i, /plan.*worth/i],
+    [/tarea.*informe semanal/i, /IA.*fechas/i, /tiempos.*revisión/i, /plan.*vale la pena/i]],
+  ['ai-implementation',
+    [/email.*quote/i, /AI.*details/i, /record.*lead.*CRM/i, /team.*sales/i],
+    [/correo.*cotiza/i, /IA.*detalles/i, /CRM.*solicitud/i, /equipo.*ventas/i]],
+  ['backups',
+    [/files.*protect/i, /Backblaze.*copy/i, /Keegoid.*backups/i, /restore.*test file/i],
+    [/archivos.*proteger/i, /Backblaze.*copia/i, /Keegoid.*falla/i, /prueba.*archivo/i]],
+]) {
+  test(`${slug} shows its four steps between the headline and introduction in both languages`, async () => {
+    const route = `/services/${slug}/`;
+    for (const [path, steps] of [[route, en], [spanish[route], es]]) {
+      const page = main(await html(path));
+      const lists = [...page.matchAll(/<ol\b[^>]*class="service-steps"[^>]*>[\s\S]*?<\/ol>/g)];
+      assert.equal(lists.length, 1, path);
+      const [list] = lists;
+      assert(list[0].includes(`data-service="${slug}"`), path);
+      assert(page.includes('</h1>') && page.indexOf('</h1>') < list.index, path);
+      assert(list.index + list[0].length < page.indexOf('class="hero-intro"'), path);
+      checkDiagram(path, list[0], steps);
+    }
+  });
+}
+
+test('Monthly care and recovery options stay on their own service pages in both languages', async () => {
+  for (const es of [false, true]) {
+    const route = slug => es ? spanish[`/services/${slug}/`] : `/services/${slug}/`;
+    const care = main(await html(route('guilt-free-it')));
+    const backups = main(await html(route('backups')));
+    assert.doesNotMatch(care, /class="(?:service-steps|recovery-options)"/);
+    assert.doesNotMatch(backups, /class="care-cycle"/);
+    const cycle = care.match(/<section class="care-cycle"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.match(text(cycle), es ? /Cada mes/i : /Every month/i);
+    checkDiagram(route('guilt-free-it'), cycle, es
+      ? [/Revisión.*problemas/i, /Mantenimiento.*actualizaciones/i, /Soporte.*permiso/i, /Informe.*correo/i]
+      : [/Monitor.*computer/i, /Maintain.*updates/i, /Support.*permission/i, /Report.*email/i]);
+
+    const options = backups.match(/<dl class="recovery-options"[\s\S]*?<\/dl>/)?.[0] ?? '';
+    const items = [...options.matchAll(/<dt>([\s\S]*?)<\/dd>/g)].map(match => match[1]);
+    assert.equal(items.length, 2);
+    for (const item of items) assert.match(item, /<svg\b[^>]*aria-hidden="true"/);
+    assert.match(text(items[0]), es ? /Archivos y fotos.*reinstalan aparte/i : /Files and photos.*reinstall/i);
+    assert.match(text(items[1]), es ? /Sistema completo.*Windows.*cotiza aparte/i : /Full system.*Windows.*quoted separately/i);
   }
 });
 

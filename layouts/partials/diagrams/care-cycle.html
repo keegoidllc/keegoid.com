@@ -1,0 +1,24 @@
+<section class="care-cycle" aria-labelledby="care-heading">
+  <h2 id="care-heading">{{ i18n "careCycle" }}</h2>
+  <svg class="care-arrows" viewBox="-180 -180 360 360" aria-hidden="true" fill="none" stroke="#627c77" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    {{ range slice 0 90 180 270 }}
+      <g transform="rotate({{ . }})">
+        <path d="M-47 -145A152.7 152.7 0 0 1 47 -145" stroke-dasharray="2 7"/>
+        <path d="M39 -156L48 -145L35 -140"/>
+      </g>
+    {{ end }}
+  </svg>
+  <ol role="list">
+    {{ range $step := slice "Monitor" "Maintain" "Support" "Report" }}
+      <li>
+        <svg class="care-icon" viewBox="-80 -80 160 160" width="160" height="160" aria-hidden="true">
+          {{ partial (printf "diagrams/icons/care-%s.html" (lower $step)) . }}
+        </svg>
+        <div>
+          <strong>{{ i18n (printf "care%s" $step) }}</strong>
+          {{ i18n (printf "care%sDetail" $step) }}
+        </div>
+      </li>
+    {{ end }}
+  </ol>
+</section>

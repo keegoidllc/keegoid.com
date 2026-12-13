@@ -24,6 +24,7 @@ label = "Evaluación inicial"
 amount = "$250"
 [[price_tiers]]
 label = "Implementación y capacitación (opcional)"
+id = "implementation"
 amount = "$500"
 [[benefits]]
 title = "Elige un proceso"

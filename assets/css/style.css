@@ -594,14 +594,14 @@ html { overflow-x:clip; }
 @media (max-width:768px) { .sketch-divider { margin:2.5rem auto 2rem; } }
 @media print { .sketch-divider { display:none; } }
 
-/* AI for Quotes. Let the heading and diagram span both columns above the offer. */
-.quote-hero { padding-top:2.3rem; row-gap:2.3rem; }
-.quote-hero > div { display:contents; }
-.quote-hero .service-heading { grid-column:1/-1; }
-.quote-hero .eyebrow { display:inline-block; margin-right:1.3rem; }
-.quote-hero .service-name { display:inline-block; margin-bottom:.75rem; }
-.quote-hero h1 { font-size:clamp(2.3rem,4.1vw,3.1rem); text-wrap:balance; margin:0; }
-.quote-steps {
+/* Let the heading and diagram span both columns above the offer. */
+.process-hero { padding-top:2.3rem; row-gap:2.3rem; }
+.process-hero > div { display:contents; }
+.process-hero .service-heading { grid-column:1/-1; }
+.process-hero .eyebrow { display:inline-block; margin-right:1.3rem; }
+.process-hero .service-name { display:inline-block; margin-bottom:.75rem; }
+.process-hero h1 { font-size:clamp(2.3rem,4.1vw,3.1rem); text-wrap:balance; margin:0; }
+.service-steps {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   row-gap:1.4rem;
@@ -617,10 +617,11 @@ html { overflow-x:clip; }
   overflow-wrap:anywhere;
   text-wrap:balance;
 }
-.quote-steps li { position:relative; }
-.quote-icon { display:block; width:64%; height:auto; margin:auto; }
-.quote-arrow { position:absolute; left:86%; width:28%; height:auto; top:0; margin-top:28%; }
-.quote-steps strong {
+.service-steps li { position:relative; }
+/* The adjoining icons span 64% of their columns. Center the arrow in the gap. */
+.service-steps .diagram-icon { display:block; width:64%; height:auto; margin:auto; }
+.step-arrow { position:absolute; left:86%; width:28%; height:auto; top:0; margin-top:28%; }
+.service-steps strong {
   display:block;
   color:#192c28;
   font-size:clamp(1.18rem,2.5vw,1.54rem);
@@ -629,9 +630,29 @@ html { overflow-x:clip; }
   margin:.8em 0 .28em;
 }
 @media (max-width:800px) {
-  .quote-hero { padding-top:1.5rem; row-gap:1.35rem; }
-  .quote-hero .eyebrow { display:block; margin:0 0 .5rem; }
-  .quote-steps { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:31rem; margin-inline:auto; padding:.5rem 0 1.6rem; }
-  .quote-steps li:nth-child(even) .quote-arrow { display:none; }
-  .quote-steps strong { font-size:clamp(1rem,4.5vw,1.4rem); }
+  .process-hero { padding-top:1.5rem; row-gap:1.35rem; }
+  .process-hero .eyebrow { display:block; margin:0 0 .5rem; }
+  .service-steps { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:31rem; margin-inline:auto; padding:.5rem 0 1.6rem; }
+  .service-steps li:nth-child(even) .step-arrow { display:none; }
+  .service-steps strong { font-size:clamp(1rem,4.5vw,1.4rem); }
+}
+
+.recovery-options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  padding-block:1.3rem;
+  border-block:1px solid var(--rule);
+  color:#192c28;
+  text-align:center;
+}
+.recovery-options > div { padding-inline:1rem; }
+.recovery-options > div + div { border-left:1px solid var(--rule); }
+.recovery-options .diagram-icon { display:block; width:6rem; height:auto; margin:0 auto .5rem; }
+.recovery-options dt { font-size:1.28rem; font-weight:750; line-height:1.2; }
+.recovery-options dd { margin:.6rem 0 0; font-size:1rem; color:#415653; line-height:1.45; text-wrap:pretty; }
+@media (max-width:540px) {
+  .recovery-options { display:block; text-align:left; }
+  .recovery-options > div { position:relative; padding:0 0 0 5rem; }
+  .recovery-options .diagram-icon { width:4.4rem; position:absolute; left:0; }
+  .recovery-options > div + div { border:0; margin-top:1.4rem; }
 }
