@@ -1,6 +1,7 @@
 +++
 content_offer = "reserved"
 title = "Why Keegoid: Helping People Work and Create with AI"
+legacy_home_anchor = "more-possible-together"
 linkTitle = "Why I started Keegoid"
 description = "Why I'm exploring human and AI collaboration, and how practical help with technology fits that dream."
 date = 2026-10-12T00:00:00Z

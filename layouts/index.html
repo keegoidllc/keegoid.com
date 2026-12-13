@@ -43,11 +43,11 @@
     <div>
       <div class="rows">
         {{ range $paginator.Pages }}
-          <a id="{{ .File.TranslationBaseName }}" href="{{ .RelPermalink }}"><small>{{ .Date.Format "Jan 2006" }}</small>{{ .LinkTitle }} <span aria-hidden="true">→</span></a>
+          <a {{ with .Params.legacy_home_anchor }}id="{{ . }}" {{ end }}href="{{ .RelPermalink }}"><small>{{ .Date.Format "Jan 2006" }}</small>{{ .LinkTitle }} <span aria-hidden="true">→</span></a>
         {{ end }}
         {{/* Keep the About link after the dated notes on every archive page. */}}
         {{ range $selectedPin }}
-          <a id="{{ .File.TranslationBaseName }}" href="{{ .RelPermalink }}"><small>About me</small>{{ .LinkTitle }} <span aria-hidden="true">→</span></a>
+          <a {{ with .Params.legacy_home_anchor }}id="{{ . }}" {{ end }}href="{{ .RelPermalink }}"><small>About me</small>{{ .LinkTitle }} <span aria-hidden="true">→</span></a>
         {{ end }}
         {{ if not $posts }}<p>New posts will appear here as I publish them.</p>{{ end }}
       </div>

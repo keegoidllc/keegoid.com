@@ -1,11 +1,15 @@
 {{- $src := resources.Get (printf "images/olympic/%s.jpg" .name) -}}
 {{- if not $src }}{{ errorf "Missing Olympic illustration %q" .name }}{{ end -}}
-{{- $small := $src.Resize "640x webp q78" -}}
-{{- $medium := $src.Resize "1280x webp q78" -}}
-{{- $large := $src.Resize "1920x webp q74" -}}
+{{- $medium := $src.Resize (printf "%dx webp q78" (int (math.Min $src.Width 1280))) -}}
+{{- $candidates := slice -}}
+{{- range slice 640 1280 1920 -}}
+  {{- $width := int (math.Min $src.Width .) -}}
+  {{- $image := $src.Resize (printf "%dx webp q78" $width) -}}
+  {{- $candidates = $candidates | append (printf "%s %dw" $image.RelPermalink $image.Width) -}}
+  {{- if eq $width $src.Width }}{{ break }}{{ end -}}
+{{- end -}}
 <img{{ with .class }} class="{{ . }}"{{ end }}
-     src="{{ $medium.RelPermalink }}"
-     srcset="{{ $small.RelPermalink }} 640w, {{ $medium.RelPermalink }} 1280w, {{ $large.RelPermalink }} 1920w"
+     src="{{ $medium.RelPermalink }}" srcset="{{ delimit $candidates ", " }}"
      sizes="{{ .sizes | default "(max-width: 720px) 100vw, 55vw" }}"
      width="{{ $medium.Width }}" height="{{ $medium.Height }}" alt="{{ .alt }}"
      {{ if .lazy }}loading="lazy" decoding="async"{{ else if .hero }}fetchpriority="high"{{ end }}>

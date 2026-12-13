@@ -1,1 +1,1 @@
-{{- "images/brand/keegoid-logo.svg" | relURL -}}?v={{- readFile "static/images/brand/keegoid-logo.svg" | sha256 | truncate 12 -}}
+{{- "images/brand/keegoid-logo.svg" | relURL -}}?v={{- readFile "static/images/brand/keegoid-logo.svg" | sha256 | printf "%.12s" -}}

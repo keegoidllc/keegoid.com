@@ -1,6 +1,7 @@
 +++
 content_offer = "reserved"
 title = "One quick tip: Try a passkey"
+legacy_home_anchor = "try-a-passkey"
 linkTitle = "One quick tip · Try a passkey"
 description = "Set up a passkey on one account you use often and make it harder for fake sign-in pages to trick you."
 date = 2026-12-06
