@@ -44,32 +44,30 @@
   </section>
   {{ end }}
 
-  {{ if eq .Language.Lang "en" }}
   {{ $posts := (where (where .Site.RegularPages "Section" "posts") "Params.demo" "ne" true).ByDate.Reverse }}
   {{ $selectedPin := first 1 (where $posts "Params.pinned" true) }}
   {{ $paginator := .Paginate (complement $selectedPin $posts) }}
   <section class="wrap notes" id="notes" aria-labelledby="notes-heading">
-    <div><p class="kicker">From Keegan Mullaney</p><h2 id="notes-heading">Notes</h2></div>
+    <div><p class="kicker">{{ i18n "notesBy" }}</p><h2 id="notes-heading">{{ i18n "notes" }}</h2></div>
     <div>
       <div class="rows">
         {{ range $paginator.Pages }}
-          <a {{ with .Params.legacy_home_anchor }}id="{{ . }}" {{ end }}href="{{ .RelPermalink }}"><small>{{ .Date.Format "Jan 2006" }}</small>{{ .LinkTitle }} <span aria-hidden="true">→</span></a>
+          <a {{ with .Params.legacy_home_anchor }}id="{{ . }}" {{ end }}href="{{ .RelPermalink }}"><small>{{ time.Format "Jan 2006" .Date }}</small>{{ .LinkTitle }} <span aria-hidden="true">→</span></a>
         {{ end }}
         {{/* Keep the About link after the dated notes on every archive page. */}}
         {{ range $selectedPin }}
-          <a {{ with .Params.legacy_home_anchor }}id="{{ . }}" {{ end }}href="{{ .RelPermalink }}"><small>About me</small>{{ .LinkTitle }} <span aria-hidden="true">→</span></a>
+          <a {{ with .Params.legacy_home_anchor }}id="{{ . }}" {{ end }}href="{{ .RelPermalink }}"><small>{{ i18n "notesAbout" }}</small>{{ .LinkTitle }} <span aria-hidden="true">→</span></a>
         {{ end }}
-        {{ if not $posts }}<p>New posts will appear here as I publish them.</p>{{ end }}
+        {{ if not $posts }}<p>{{ i18n "notesEmpty" }}</p>{{ end }}
       </div>
       {{ if gt $paginator.TotalPages 1 }}
-        <nav class="blog-pagination" aria-label="More posts">
-          {{ with $paginator.Prev }}<a href="{{ .URL }}#notes">← Newer posts</a>{{ end }}
-          <span>Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
-          {{ with $paginator.Next }}<a href="{{ .URL }}#notes">Older posts →</a>{{ end }}
+        <nav class="blog-pagination" aria-label="{{ i18n "notesMore" }}">
+          {{ with $paginator.Prev }}<a href="{{ .URL }}#notes">← {{ i18n "notesNewer" }}</a>{{ end }}
+          <span>{{ i18n "notesPage" $paginator }}</span>
+          {{ with $paginator.Next }}<a href="{{ .URL }}#notes">{{ i18n "notesOlder" }} →</a>{{ end }}
         </nav>
       {{ end }}
     </div>
   </section>
-  {{ end }}
 </main>
 {{ end }}

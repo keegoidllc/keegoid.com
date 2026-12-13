@@ -15,7 +15,7 @@ outputs = ["HTML"]
 
 **$250 USD plus applicable tax, prepaid.** Includes intake, a 90-minute virtual assessment of one costly or repetitive business process, a demonstration of relevant AI potential, and a short plan with a practical recommendation and an honest benefit estimate. Benefits are estimates; measurable savings are not guaranteed.
 
-The initial assessment is a separate purchase. The implementation follow-up below is optional.
+The initial assessment is a separate purchase. Workflow implementation and training are optional.
 
 [Explore the Business AI Assessment](/services/business-ai-assessment/).
 
@@ -25,7 +25,7 @@ The initial assessment is a separate purchase. The implementation follow-up belo
 
 You need a chat that accepts pasted instructions and text. You cover any app fees. You paste each request without personal or confidential details. AI checks the request against your list and drafts questions and a quote in English or Spanish. You set the price, check the work and send the messages. This setup does not connect to your inbox or send messages automatically.
 
-You can use the setup on its own. A custom workflow build is optional and sold separately.
+You can use the setup on its own. Workflow implementation and training are optional and sold separately.
 
 [Explore AI for Quotes](/services/ai-for-quotes/).
 
@@ -41,11 +41,13 @@ For personal and business AI assessments and the AI for Quotes setup, contact [s
 
 [Explore the optional personal implementation](/services/personal-ai-session/#optional-implementation).
 
-### Business implementation follow-up
+### Business AI — Workflow Implementation & Training {#business-implementation-follow-up}
 
-**$500 USD plus applicable tax, purchased separately.** This optional follow-up after either the Business AI Assessment or AI for Quotes covers one agreed small custom workflow and training. For example, a quote tracking sheet can flag unanswered quotes that need a follow-up. Agree the written scope, deliverables, acceptance criteria, timing, and cancellation/refund terms before purchase. Acceptance is confirmed in writing against those criteria. Larger integrations and work outside the agreed scope require a separate quote and your approval.
+**$500 USD plus applicable tax, purchased separately.** This optional service is available after either the Business AI Assessment or AI for Quotes. Keegoid builds and configures **one agreed workflow**, tests it with you and teaches you how to run it. For example, a quote tracking sheet can flag unanswered quotes that need a follow-up.
 
-See the optional follow-up for [Business AI Assessment](/services/business-ai-assessment/#optional-implementation) or [AI for Quotes](/services/ai-for-quotes/#optional-implementation).
+Before purchase, agree on the written scope, deliverables, acceptance criteria, timing, and cancellation/refund terms. Acceptance is confirmed in writing against those criteria. Larger integrations and work outside the agreed scope require a separate quote and your approval.
+
+See implementation and training for [Business AI Assessment](/services/business-ai-assessment/#optional-implementation) or [AI for Quotes](/services/ai-for-quotes/#optional-implementation).
 
 ### Larger implementation projects
 

@@ -12,15 +12,13 @@
       {{ else }}
       {{ range slice (dict "page" "/ai" "label" "consulting") (dict "page" "/services/guilt-free-it" "label" "help") (dict "page" "/services" "label" "services") }}
       {{ $url := relref $ .page }}
-      <a href="{{ $url }}"{{ if eq $.RelPermalink $url }} aria-current="page"{{ end }}>{{ i18n .label }}</a>
+      <a href="{{ $url }}"{{ if eq $.RelPermalink $url }} aria-current="page"{{ end }}>{{ if eq .label "consulting" }}<span class="topic-full">{{ i18n .label }}</span><span class="topic-short">{{ i18n "consultingShort" }}</span>{{ else }}{{ i18n .label }}{{ end }}</a>
       {{ end }}
       {{ end }}
       <a href="{{ "longevity/" | relLangURL }}"{{ if eq .RelPermalink ("longevity/" | relLangURL) }} aria-current="page"{{ end }}>{{ i18n "series" }}</a>
-      {{ if eq .Language.Lang "en" }}
-      <a href="{{ "" | relURL }}#notes">{{ i18n "notes" }}</a>
-      {{ end }}
+      <a href="{{ .Site.Home.RelPermalink }}#notes">{{ i18n "notes" }}</a>
     </div>
-    <a class="account" href="{{ "account/" | relURL }}" hreflang="en"{{ if eq .Layout "account" }} aria-current="page"{{ end }}>
+    <a class="account" href="{{ relref . "/account" }}"{{ if eq .Layout "account" }} aria-current="page"{{ end }}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 7 0 0 1 16 0v2Z"/></svg>
       {{ i18n "account" }}
     </a>

@@ -291,6 +291,17 @@
     grid-template-columns: minmax(0, 1fr) auto auto auto;
   }
 }
+.bar .topic-short {
+  display: none;
+}
+@media (max-width: 480px) {
+  .bar .topic-full {
+    display: none;
+  }
+  .bar .topic-short {
+    display: inline;
+  }
+}
 @media (max-width: 560px) {
   .bar {
     column-gap: 10px;

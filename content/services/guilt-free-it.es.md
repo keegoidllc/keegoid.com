@@ -55,3 +55,5 @@ Cada mes recibirás un correo breve con lo que revisé o corregí, qué problema
 El plan se paga por adelantado y se renueva automáticamente cada mes o cada año. Puedes cancelar la renovación antes del próximo cobro. El servicio continúa hasta que termine el período pagado. No se reembolsa el tiempo sin usar, salvo cuando la ley lo exige. Consulta las [condiciones de Guilt-Free IT](/es/condiciones/soporte-informatico/). Si ya eres cliente, conservas las condiciones que acordaste.
 
 Usamos Level para el soporte remoto y la administración de dispositivos. Lee cómo se gestiona el [acceso remoto y la conservación de datos](/es/condiciones/soporte-informatico/#remote-management-and-data-retention), con enlaces a las políticas y la documentación de Level.
+
+[Prueba una clave de acceso](/es/notas/prueba-una-clave-de-acceso/).

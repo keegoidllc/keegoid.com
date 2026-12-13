@@ -7,6 +7,6 @@
     {{ with .scope_subject }}<p><a href="{{ printf "mailto:support@keegoid.com?subject=%s" (replace (. | urlquery) "+" "%20") | safeURL }}">Agree the scope with Keegoid</a> before paying.</p>{{ end }}
     <a class="button" href="{{ .url | safeURL }}">{{ .label }} <span aria-hidden="true">↗</span></a>
     <p class="cta-note">{{ .note }}</p>
-    <a class="terms-link" href="{{ .terms_url | relURL }}">Read follow-up scope & terms</a>
+    <a class="terms-link" href="{{ .terms_url | relURL }}">{{ .terms_label | default "Read follow-up scope & terms" }}</a>
   </div>
 {{ else }}{{ errorf "Missing follow-up purchase for %s" .Page.File.TranslationBaseName }}{{ end }}

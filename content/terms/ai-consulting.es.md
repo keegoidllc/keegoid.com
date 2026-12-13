@@ -6,7 +6,7 @@ description = "Qué incluye la consultoría de inteligencia artificial de Keegoi
 outputs = ["HTML"]
 +++
 
-Esta página es una traducción de las condiciones originales en inglés. Puedes leerlas con el enlace «English» al principio de la página. El pago y la facturación se gestionan en inglés.
+Esta página es una traducción de las condiciones originales en inglés. Puedes leerlas con el enlace «English» al principio de la página. Algunos textos de pago y facturación pueden aparecer en inglés.
 
 ## Evaluación de IA para uso personal {#personal-ai-session}
 
@@ -18,7 +18,7 @@ Esta página es una traducción de las condiciones originales en inglés. Puedes
 
 **$250 USD más los impuestos aplicables, con pago por adelantado.** Incluye la recopilación de información inicial, una evaluación virtual de 90 minutos sobre un proceso costoso o repetitivo de tu negocio y una demostración de cómo podría ayudarte la IA. Recibes un plan breve con una recomendación práctica y una estimación realista de los posibles beneficios. No se garantizan ahorros medibles.
 
-La evaluación inicial se compra por separado. La implementación que se describe más adelante es opcional.
+La evaluación inicial se compra por separado. La implementación y la capacitación son opcionales.
 
 [Ver la evaluación de IA para empresas](/es/servicios/evaluacion-ia-empresas/).
 
@@ -28,7 +28,7 @@ La evaluación inicial se compra por separado. La implementación que se describ
 
 Necesitas un chat en el que puedas pegar texto e instrucciones. Tú cubres cualquier costo de la aplicación. Pegas cada solicitud sin datos personales ni información confidencial. La IA revisa la solicitud con tu lista y redacta preguntas y una cotización en español o inglés. Tú fijas el precio, verificas los datos y envías los mensajes. Esta configuración no accede a tu correo ni envía mensajes automáticamente.
 
-Puedes usar la configuración por tu cuenta. La implementación de un flujo de trabajo a medida es opcional y se compra aparte.
+Puedes usar la configuración por tu cuenta. La implementación y la capacitación son opcionales y se compran aparte.
 
 [Ver IA para cotizaciones](/es/servicios/ia-para-cotizaciones/).
 
@@ -44,11 +44,13 @@ Para cancelar o reprogramar una evaluación personal o empresarial o la sesión 
 
 [Ver la implementación opcional para uso personal](/es/servicios/evaluacion-ia-personal/#optional-implementation).
 
-### Implementación después de la evaluación empresarial {#business-implementation-follow-up}
+### IA para empresas — Implementación del flujo de trabajo y capacitación {#business-implementation-follow-up}
 
-**$500 USD más los impuestos aplicables, por separado.** Después de la evaluación de IA para empresas o de la sesión de IA para cotizaciones, puedes contratar la implementación de un solo flujo de trabajo sencillo que acordemos contigo. Por ejemplo, podemos configurar una hoja de cálculo para que marque las cotizaciones que necesitan seguimiento. También te enseñaremos a usar el flujo. Antes de comprar, acordaremos por escrito el alcance, lo que te entregaremos, los criterios de aceptación, los plazos y las condiciones de cancelación y reembolso. La aceptación se confirma por escrito según esos criterios. Las integraciones de mayor alcance y cualquier trabajo fuera de lo acordado requieren una cotización aparte y tu aprobación.
+**$500 USD más los impuestos aplicables, por separado.** Puedes contratar este servicio opcional después de la evaluación de IA para empresas o de la sesión de IA para cotizaciones. Keegoid crea y configura **un solo flujo de trabajo** según lo acordado, lo prueba contigo y te enseña a usarlo. Por ejemplo, podemos configurar una hoja de cálculo para que marque las cotizaciones que necesitan seguimiento.
 
-Consulta la implementación opcional para [Evaluación de IA para empresas](/es/servicios/evaluacion-ia-empresas/#optional-implementation) o [IA para cotizaciones](/es/servicios/ia-para-cotizaciones/#optional-implementation).
+Antes de comprar, acordaremos por escrito el alcance, lo que te entregaremos, los criterios de aceptación, los plazos y las condiciones de cancelación y reembolso. La aceptación se confirma por escrito según esos criterios. Las integraciones de mayor alcance y cualquier trabajo fuera de lo acordado requieren una cotización aparte y tu aprobación.
+
+Consulta los detalles de implementación y capacitación para [Evaluación de IA para empresas](/es/servicios/evaluacion-ia-empresas/#optional-implementation) o [IA para cotizaciones](/es/servicios/ia-para-cotizaciones/#optional-implementation).
 
 ### Proyectos de implementación de mayor alcance {#larger-implementation-projects}
 

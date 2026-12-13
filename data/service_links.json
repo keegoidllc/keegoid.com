@@ -23,9 +23,10 @@
       "url": "https://buy.stripe.com/4gM5kD4lufcfeTgcsd9Zm03",
       "product_id": "prod_VRAQQhZYFH2YDD",
       "price_id": "price_1UQI5ODyALpXcTEqnRsSmSCi",
-      "label": "Pay for the agreed follow-up",
-      "note": "Stripe lists this as “Business AI — Small Workflow Follow-up”. Optional $500 USD + applicable tax. Purchase only after written scope is agreed. Larger integrations require a separate quote.",
-      "scope_subject": "Agree scope: Business AI small-workflow follow-up",
+      "label": "Pay for implementation & training",
+      "note": "Stripe lists this as “Business AI — Workflow Implementation & Training”. Optional $500 USD + applicable tax. Purchase only after written scope is agreed. Larger integrations require a separate quote.",
+      "scope_subject": "Agree scope: Business AI workflow implementation and training",
+      "terms_label": "Read implementation scope & terms",
       "terms_url": "/terms/ai-consulting/#business-implementation-follow-up"
     }
   },

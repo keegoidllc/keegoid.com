@@ -6,12 +6,12 @@ title = "Business AI Assessment"
 weight = 20
 eyebrow = "For a clearer business decision"
 headline = "Find a useful place to start with AI."
-intro = "Start with one costly or repetitive process. See what AI could do, weigh the likely benefit, and get a practical recommendation. If it makes sense, choose a separate follow-up to put one small workflow into use."
+intro = "Start with one costly or repetitive process. See what AI could do, weigh the likely benefit, and get a practical recommendation. If you decide to put the plan into practice, you can add implementation and training."
 price = "$250"
 price_detail = "USD + applicable tax · separate one-time purchases"
 format = "Intake + 90-minute virtual assessment + short plan"
 summary = "Bring one recurring business task, such as preparing a weekly report. See a demonstration and get a short plan to decide whether AI is worth using."
-description = "A $250 business AI assessment focused on one process, with an optional $500 small-workflow implementation and training follow-up, plus applicable tax."
+description = "Assess one business process in 90 minutes for $250. Optional workflow implementation and training cost $500. Applicable tax is extra."
 cta_label = "Pay for the initial assessment"
 cta_subject = "Business AI Assessment"
 cta_note = "Email Keegoid to arrange your assessment."
@@ -20,7 +20,7 @@ terms_url = "/terms/ai-consulting/#business-ai-assessment"
 label = "Initial assessment"
 amount = "$250"
 [[price_tiers]]
-label = "Optional implementation"
+label = "Implementation & training (optional)"
 amount = "$500"
 [[benefits]]
 title = "Focus on one process"
@@ -49,9 +49,11 @@ For a setup that checks requests against your checklist and drafts estimates in 
 
 The initial assessment is $250 USD plus applicable tax, prepaid. You can stop after the assessment and use the recommendation to decide what comes next. Actual savings will depend on your process.
 
-## Optional implementation
+## Workflow implementation & training {#optional-implementation}
 
-For a separate $500 USD plus applicable tax, a follow-up implements **one agreed small workflow** and teaches you how to use it. Before purchasing, agree the written scope with Keegoid, including deliverables, acceptance criteria, and cancellation/refund terms. Timing is agreed in that scope.
+For a separate **$500 USD plus applicable tax**, I build and configure **one agreed workflow** for your business. We test it together, and I teach you how to run it. For example, we can turn weekly project notes into a draft report that flags conflicting dates for your review.
+
+Before purchasing, agree the written scope with Keegoid, including deliverables, acceptance criteria, timing and cancellation or refund terms.
 
 {{< service-follow-up >}}
 

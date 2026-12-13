@@ -20,7 +20,6 @@
   {{- $ogImage := $ogDefault -}}{{- with .Params.background_image }}{{ $ogImage = absURL (string .) }}{{ end -}}
   {{ if eq .Layout "account" }}
     <meta name="referrer" content="no-referrer">
-    <link rel="canonical" href="{{ .Permalink }}">
   {{ end }}
   {{ if .IsTranslated }}
     <link rel="canonical" href="{{ .Permalink }}">

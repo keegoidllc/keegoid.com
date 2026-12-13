@@ -527,6 +527,7 @@ code {
 .billing-access { margin:1.1rem 0 0; font-size:1rem; }
 .billing-access a { font-weight:700; }
 .billing-account { grid-template-columns:minmax(0,1fr); gap:1.75rem; font-size:1rem; overflow-wrap:anywhere; }
+.billing-account h1 { text-wrap:balance; }
 .billing-account .hero-intro { max-width:none; }
 .billing-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
 @media (max-width:760px) {

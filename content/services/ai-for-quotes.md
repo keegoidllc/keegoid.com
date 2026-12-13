@@ -12,7 +12,7 @@ price = "$125"
 price_detail = "USD + applicable tax · separate one-time purchases"
 format = "45-minute virtual setup in English · Use your existing AI chat."
 summary = "I set up your AI app for one type of job. Paste a request to get a draft reply asking for missing details, then a quote using your template and the price you set."
-description = "For $125, get a 45-minute setup in your AI app with a tailored checklist, draft replies and a reusable quote template. Optional workflow build $500. Applicable tax is extra."
+description = "Get a 45-minute quote setup in your AI app for $125. Optional workflow implementation and training cost $500. Applicable tax is extra."
 cta_label = "Pay for my quote setup"
 cta_subject = "AI for Quotes setup"
 cta_note = "Email Keegoid to schedule your setup."
@@ -21,7 +21,7 @@ terms_url = "/terms/ai-consulting/#ai-for-quotes"
 label = "Quote setup"
 amount = "$125"
 [[price_tiers]]
-label = "Optional workflow build"
+label = "Implementation & training (optional)"
 amount = "$500"
 [[benefits]]
 title = "Your checklist"
@@ -66,9 +66,9 @@ Bring an AI chat that accepts pasted instructions and text. We use fictional req
 
 The setup is **$125 USD plus applicable tax**, prepaid. For help deciding where AI fits elsewhere in your business, see the [Business AI Assessment](/services/business-ai-assessment/).
 
-## Optional workflow build {#optional-implementation}
+## Workflow implementation & training {#optional-implementation}
 
-The $125 setup already handles drafting in your chat. For a separate **$500 USD plus applicable tax**, I build one small custom workflow in a tool you use and show you how to run it. For example, I can set up a spreadsheet that flags unanswered quotes when it’s time to follow up.
+The $125 setup already handles drafting in your chat. For a separate **$500 USD plus applicable tax**, I build and configure **one agreed workflow** in a tool you use. For example, I can set up a spreadsheet that flags unanswered quotes when it’s time to follow up. We test it together, and I teach you how to run it.
 
 Before purchasing, agree the written scope with Keegoid, including deliverables, acceptance criteria, timing and cancellation or refund terms.
 

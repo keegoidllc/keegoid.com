@@ -1,6 +1,6 @@
 {{ define "main" }}
 <main class="page blog-home" id="main-content" tabindex="-1">
   {{ partial "blog-post.html" (dict "page" . "level" 1 "pinned" false) }}
-  <p><a href="{{ "" | relURL }}#notes">← Back to Notes</a></p>
+  <p><a href="{{ .Site.Home.RelPermalink }}#notes">← {{ i18n "notesBack" }}</a></p>
 </main>
 {{ end }}

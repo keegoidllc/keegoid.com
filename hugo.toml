@@ -13,6 +13,7 @@ enableGitInfo = true
   locale = 'es'
   weight = 2
   [languages.es.permalinks.page]
+    posts = '/notas/:slug/'
     services = '/servicios/:slug/'
     terms = '/condiciones/:slug/'
   [languages.es.permalinks.section]

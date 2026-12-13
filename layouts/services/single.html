@@ -12,7 +12,7 @@
         <p class="service-name">{{ .Title }}</p>
         <h1>{{ .Params.headline }}</h1>
         <p class="hero-intro">{{ .Params.intro }}</p>
-        {{ if $carePreview }}<p class="billing-access">{{ i18n "existing" }} <a href="{{ "account/" | relURL }}">{{ i18n "billing" }}</a></p>{{ end }}
+        {{ if $carePreview }}<p class="billing-access">{{ i18n "existing" }} <a href="{{ relref . "/account" }}">{{ i18n "billing" }}</a></p>{{ end }}
       </div>
       {{ if $carePreview }}{{ partial "gfit-plan-preview.html" . }}{{ else }}
       <aside class="price-panel" aria-label="{{ i18n "pricing" }}">{{ partial "service-price.html" (dict "page" . "variant" "panel") }}<p class="service-format">{{ .Params.format }}</p>{{ partial "service-cta.html" . }}</aside>
