@@ -508,6 +508,35 @@ test('Spanish pages lead with AI for Quotes and preserve local links, including 
   }
 });
 
+test('Only AI for Quotes shows the four localized steps between the headline and introduction', async () => {
+  const quote = '/services/ai-for-quotes/';
+  const business = '/services/business-ai-assessment/';
+  for (const [path, other, steps] of [
+    [quote, business, [
+      /Paste a request.*Paint two rooms/i, /AI spots gaps.*Ceilings too/i,
+      /Set your price.*Confirm scope and cost/i, /Review & send.*AI drafts your quote/i,
+    ]],
+    [spanish[quote], spanish[business], [
+      /Pega la solicitud.*Pintar dos cuartos/i, /La IA pregunta.*Y los techos/i,
+      /Fija el precio.*Confirma qué incluye/i, /Revisa y envía.*La IA redacta la cotización/i,
+    ]],
+  ]) {
+    const page = main(await html(path));
+    const lists = [...page.matchAll(/<ol\b[^>]*class="quote-steps"[^>]*>([\s\S]*?)<\/ol>/g)];
+    assert.equal(lists.length, 1, path);
+    const [list] = lists;
+    assert(page.includes('</h1>') && page.indexOf('</h1>') < list.index, path);
+    assert(list.index + list[0].length < page.indexOf('class="hero-intro"'), path);
+    const items = [...list[1].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)];
+    assert.equal(items.length, steps.length, path);
+    for (const [i, [, item]] of items.entries()) {
+      assert.match(text(item).replaceAll('&amp;', '&'), steps[i], path);
+      assert.match(item, /<svg\b[^>]*aria-hidden="true"/, path);
+    }
+    assert.doesNotMatch(main(await html(other)), /class="quote-steps"/, other);
+  }
+});
+
 test('Business assessments, quote preparation and custom projects stay distinct in both languages', async () => {
   for (const [es, assessment, quoting, project] of [
     [false, 'Business AI Assessment', 'AI for Quotes', 'Custom AI Projects'],
