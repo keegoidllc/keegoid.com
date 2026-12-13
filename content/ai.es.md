@@ -1,17 +1,23 @@
 +++
 title = "Consultoría de IA"
 slug = "ia"
-description = "Compara IA para cotizaciones, proyectos de IA a medida y sesiones personales con Keegan Mullaney."
+description = "Compara IA para cotizaciones, la evaluación de IA para empresas, los proyectos de IA a medida y las sesiones personales con Keegan Mullaney."
 layout = "ai"
 landing = true
 outputs = ["HTML"]
 content_offer = "reserved"
-intro = "¿Recibes solicitudes de cotización en inglés y en español? Podemos probar cómo detectar los datos que faltan y preparar una respuesta en el idioma de cada cliente."
+intro = "¿Quieres preparar cotizaciones en dos idiomas, evaluar otra tarea de tu negocio o conectar las herramientas de tu equipo? Elige según lo que quieras lograr."
+
+[[choices]]
+service = "/services/ai-for-quotes"
+heading = "Quiero preparar cotizaciones más rápido"
+summary = "En 90 minutos practicamos cómo preparar una cotización en español o inglés. Tú fijas y apruebas el precio. Recibes una plantilla reutilizable e instrucciones de seguimiento."
+action = "Ver la sesión de $125 USD más impuestos"
 
 [[choices]]
 service = "/services/business-ai-assessment"
-heading = "Quiero preparar cotizaciones más rápido"
-summary = "En 90 minutos vemos cómo pedir los datos que faltan y redactar una cotización en español o inglés. Tú fijas el precio. Recibes una demostración y un plan breve."
+heading = "Quiero evaluar otra tarea de mi negocio"
+summary = "En 90 minutos analizamos un proceso costoso o repetitivo, como preparar un informe semanal. Verás una demostración y recibirás un plan breve para decidir si vale la pena usar IA."
 action = "Ver la evaluación de $250 USD más impuestos"
 
 [[choices]]

@@ -14,17 +14,25 @@ Esta página es una traducción de las condiciones originales en inglés. Puedes
 
 [Ver la evaluación para uso personal](/es/servicios/evaluacion-ia-personal/).
 
-## IA para cotizaciones · Evaluación de IA para empresas {#business-ai-assessment}
+## Evaluación de IA para empresas {#business-ai-assessment}
 
 **$250 USD más los impuestos aplicables, con pago por adelantado.** Incluye la recopilación de información inicial, una evaluación virtual de 90 minutos sobre un proceso costoso o repetitivo de tu negocio y una demostración de cómo podría ayudarte la IA. Recibes un plan breve con una recomendación práctica y una estimación realista de los posibles beneficios. No se garantizan ahorros medibles.
 
 La evaluación inicial se compra por separado. La implementación que se describe más adelante es opcional.
 
-[Ver IA para cotizaciones](/es/servicios/evaluacion-ia-empresas/).
+[Ver la evaluación de IA para empresas](/es/servicios/evaluacion-ia-empresas/).
+
+## IA para cotizaciones {#ai-for-quotes}
+
+**$125 USD más los impuestos aplicables, con pago por adelantado.** Esta evaluación virtual de 90 minutos se centra en preparar cotizaciones para tus clientes. Incluye una consulta inicial, una demostración con una solicitud de ejemplo, una plantilla reutilizable e instrucciones de seguimiento. La sesión es en inglés. Puedes redactar cotizaciones en español o inglés. Tú fijas el precio y apruebas el alcance y el texto antes de enviar la cotización.
+
+Puedes contratar esta sesión por separado. La implementación para empresas es opcional y se paga aparte.
+
+[Ver IA para cotizaciones](/es/servicios/ia-para-cotizaciones/).
 
 ## Cancelación y cambio de fecha {#cancellation-and-rescheduling}
 
-Para cancelar o reprogramar una evaluación personal o empresarial, escribe a [support@keegoid.com](mailto:support@keegoid.com?subject=%5BES%5D%20Cancelar%20o%20reprogramar%20una%20sesi%C3%B3n%20de%20IA). Si cancelas antes de que comience la sesión o evaluación programada, recibirás un reembolso completo. Si Keegoid cancela y no aceptas otro horario, te devolveremos el pago.
+Para cancelar o reprogramar una evaluación personal o empresarial, incluida la sesión de IA para cotizaciones, escribe a [support@keegoid.com](mailto:support@keegoid.com?subject=%5BES%5D%20Cancelar%20o%20reprogramar%20una%20sesi%C3%B3n%20de%20IA). Si cancelas antes de que comience la sesión o evaluación programada, recibirás un reembolso completo. Si Keegoid cancela y no aceptas otro horario, te devolveremos el pago.
 
 ## Implementación de IA {#ai-implementation}
 
@@ -36,9 +44,9 @@ Para cancelar o reprogramar una evaluación personal o empresarial, escribe a [s
 
 ### Implementación después de la evaluación empresarial {#business-implementation-follow-up}
 
-**$500 USD más los impuestos aplicables, por separado.** Después de la evaluación empresarial, puedes contratar la implementación de un solo flujo de trabajo sencillo que acordemos contigo. También te enseñaremos a usarlo. Antes de comprar, acordaremos por escrito el alcance, lo que te entregaremos, los criterios de aceptación, los plazos y las condiciones de cancelación y reembolso. La aceptación se confirma por escrito según esos criterios. Las integraciones de mayor alcance y cualquier trabajo fuera de lo acordado requieren una cotización aparte y tu aprobación.
+**$500 USD más los impuestos aplicables, por separado.** Después de la evaluación de IA para empresas o de la sesión de IA para cotizaciones, puedes contratar la implementación de un solo flujo de trabajo sencillo que acordemos contigo. También te enseñaremos a usarlo. Antes de comprar, acordaremos por escrito el alcance, lo que te entregaremos, los criterios de aceptación, los plazos y las condiciones de cancelación y reembolso. La aceptación se confirma por escrito según esos criterios. Las integraciones de mayor alcance y cualquier trabajo fuera de lo acordado requieren una cotización aparte y tu aprobación.
 
-[Ver la implementación opcional para empresas](/es/servicios/evaluacion-ia-empresas/#optional-implementation).
+Consulta la implementación opcional para [Evaluación de IA para empresas](/es/servicios/evaluacion-ia-empresas/#optional-implementation) o [IA para cotizaciones](/es/servicios/ia-para-cotizaciones/#optional-implementation).
 
 ### Proyectos de implementación de mayor alcance {#larger-implementation-projects}
 

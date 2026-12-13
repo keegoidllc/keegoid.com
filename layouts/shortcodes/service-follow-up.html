@@ -1,6 +1,7 @@
 {{ if ne .Page.Language.Lang "en" }}{{ errorf "Checkout requires an English service page: %s" .Page.RelPermalink }}{{ end }}
 {{ $entry := index hugo.Data.service_links .Page.File.TranslationBaseName }}
-{{ with $entry.follow_up }}
+{{ $source := index hugo.Data.service_links ($entry.follow_up_service | default .Page.File.TranslationBaseName) }}
+{{ with $source.follow_up }}
   {{ if not (findRE `^https://buy\.stripe\.com/[A-Za-z0-9]+$` .url) }}{{ errorf "Invalid follow-up checkout URL for %s" $.Page.File.TranslationBaseName }}{{ end }}
   <div class="get-started follow-up-purchase">
     {{ with .scope_subject }}<p><a href="{{ printf "mailto:support@keegoid.com?subject=%s" (replace (. | urlquery) "+" "%20") | safeURL }}">Agree the scope with Keegoid</a> before paying.</p>{{ end }}

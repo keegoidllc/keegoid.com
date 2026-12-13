@@ -11,17 +11,25 @@ outputs = ["HTML"]
 
 [Explore the personal AI assessment](/services/personal-ai-session/).
 
-## AI for Quotes · Business AI assessment {#business-ai-assessment}
+## Business AI Assessment {#business-ai-assessment}
 
 **$250 USD plus applicable tax, prepaid.** Includes intake, a 90-minute virtual assessment of one costly or repetitive business process, a demonstration of relevant AI potential, and a short plan with a practical recommendation and an honest benefit estimate. Benefits are estimates; measurable savings are not guaranteed.
 
 The initial assessment is a separate purchase. The implementation follow-up below is optional.
 
-[Explore AI for Quotes](/services/business-ai-assessment/).
+[Explore the Business AI Assessment](/services/business-ai-assessment/).
+
+## AI for Quotes {#ai-for-quotes}
+
+**$125 USD plus applicable tax, prepaid.** This separate 90-minute virtual assessment focuses on preparing customer quotes. It includes intake, a demonstration using a sample request, a reusable quote template and follow-up instructions. The session is in English. You can draft quotes in English or Spanish. You set the price and approve the scope and wording before sending a quote.
+
+You can book this session on its own. The business implementation follow-up is optional and sold separately.
+
+[Explore AI for Quotes](/services/ai-for-quotes/).
 
 ## Cancellation and rescheduling
 
-For personal and business AI assessments, contact [support@keegoid.com](mailto:support@keegoid.com?subject=AI%20session%20cancellation%20or%20rescheduling) to request cancellation or rescheduling. Cancel before the scheduled session or assessment begins for a full refund. If Keegoid cancels and you do not agree to a replacement time, your payment is refunded.
+For personal and business AI assessments, including AI for Quotes, contact [support@keegoid.com](mailto:support@keegoid.com?subject=AI%20session%20cancellation%20or%20rescheduling) to request cancellation or rescheduling. Cancel before the scheduled session or assessment begins for a full refund. If Keegoid cancels and you do not agree to a replacement time, your payment is refunded.
 
 ## AI implementation
 
@@ -33,9 +41,9 @@ For personal and business AI assessments, contact [support@keegoid.com](mailto:s
 
 ### Business implementation follow-up
 
-**$500 USD plus applicable tax, purchased separately.** This optional follow-up after a business assessment implements one agreed small workflow and teaches you how to use it. Agree the written scope, deliverables, acceptance criteria, timing, and cancellation/refund terms before purchase. Acceptance is confirmed in writing against those criteria. Larger integrations and work outside the agreed scope require a separate quote and your approval.
+**$500 USD plus applicable tax, purchased separately.** This optional follow-up after either the Business AI Assessment or AI for Quotes implements one agreed small workflow and teaches you how to use it. Agree the written scope, deliverables, acceptance criteria, timing, and cancellation/refund terms before purchase. Acceptance is confirmed in writing against those criteria. Larger integrations and work outside the agreed scope require a separate quote and your approval.
 
-[Explore the optional business follow-up](/services/business-ai-assessment/#optional-implementation).
+See the optional follow-up for [Business AI Assessment](/services/business-ai-assessment/#optional-implementation) or [AI for Quotes](/services/ai-for-quotes/#optional-implementation).
 
 ### Larger implementation projects
 

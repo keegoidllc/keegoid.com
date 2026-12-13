@@ -3,20 +3,20 @@ content_offer = "reserved"
 landscape_art = "hood-canal-shore"
 outputs = ["HTML"]
 slug = "evaluacion-ia-empresas"
-title = "IA para cotizaciones"
-linkTitle = "IA para cotizaciones"
-weight = 5
-eyebrow = "Evaluación de 90 minutos · Negocios bilingües"
-headline = "¿Qué falta para dar un precio?"
-intro = "Aprende a detectar los datos que faltan en una solicitud y a redactar una respuesta en español o inglés. Tú decides el precio y revisas la cotización antes de enviarla."
+title = "Evaluación de IA para empresas"
+linkTitle = "IA para empresas"
+weight = 7
+eyebrow = "Una tarea de tu negocio · 90 minutos"
+headline = "¿En qué se te va el tiempo cada semana?"
+intro = "Elige un proceso costoso o repetitivo, como preparar informes o clasificar solicitudes. Probamos un ejemplo y estimamos cuánto trabajo podrías ahorrarte después de revisar el resultado."
 price = "$250"
 price_detail = "USD más impuestos aplicables · Pagos únicos por separado"
 format = "Recopilación de información, sesión virtual de 90 minutos y plan breve"
-summary = "En 90 minutos vemos cómo pedir los datos que faltan y preparar un borrador de cotización en español o inglés. Tú fijas el precio. Recibes una demostración y un plan breve."
-description = "IA para cotizaciones en español o inglés. Evaluación de 90 minutos por $250 USD e implementación opcional por $500 USD, más impuestos aplicables."
-cta_label = "Consultar sobre mis cotizaciones"
-cta_subject = "[ES] IA para cotizaciones · Evaluación de 90 minutos"
-cta_body = "Hola, Keegan. Me interesa la evaluación de IA para cotizaciones.\r\n\r\nAl preparar una cotización, la tarea que más tiempo me lleva es…\r\nLa hago aproximadamente… veces por semana.\r\nPara la sesión en vivo prefiero hablar en…\r\n\r\n¿Podemos confirmar el idioma antes de pagar?"
+summary = "Evalúa un proceso de tu negocio en 90 minutos. Recibe una demostración, una estimación de los posibles beneficios y un plan breve para decidir qué hacer."
+description = "Evaluación de IA para empresas. Analiza un proceso en 90 minutos por $250 USD. Implementación opcional por $500 USD. Se suman los impuestos aplicables."
+cta_label = "Consultar sobre mi negocio"
+cta_subject = "[ES] Evaluación de IA para empresas · 90 minutos"
+cta_body = "Hola, Keegan. Me interesa la evaluación de IA para empresas.\r\n\r\nLa tarea de mi negocio que quiero evaluar es…\r\nLa hago aproximadamente… veces por semana.\r\nPara la sesión en vivo prefiero hablar en…\r\n\r\n¿Podemos confirmar el idioma antes de pagar?"
 cta_note = "Escribe en español sin incluir datos de clientes ni información confidencial. La sesión es en inglés. Confirmaremos el idioma antes de que pagues."
 terms_url = "/es/condiciones/consultoria-ia/#business-ai-assessment"
 [[price_tiers]]
@@ -26,45 +26,29 @@ amount = "$250"
 label = "Implementación opcional"
 amount = "$500"
 [[benefits]]
-title = "Empieza con una solicitud"
-text = "Usa un ejemplo sin datos de clientes para mostrarnos cómo preparas una cotización y qué parte te lleva más tiempo."
+title = "Elige un proceso"
+text = "Cuéntanos cómo lo haces hoy, qué parte te cuesta más y qué decisiones deben quedar en manos de tu equipo."
 [[benefits]]
 title = "Ve una demostración"
-text = "Probamos un ejemplo parecido al tuyo y estimamos el posible beneficio. El ahorro depende de tu situación y no está garantizado."
+text = "Usamos un ejemplo parecido al tuyo para mostrarte qué podría hacer la IA y dónde tendrías que revisar su trabajo."
 [[benefits]]
 title = "Decide con un plan"
-text = "Recibes una recomendación concreta y un plan breve. Puedes ponerlo a prueba por tu cuenta."
+text = "Recibes una recomendación y un plan breve. Puedes probarlo por tu cuenta o dejar el proceso como está."
 +++
 
-## Del primer mensaje a una respuesta útil
+## Un ejemplo de tu semana
 
-Imagina que te llega esta solicitud en inglés.
+Imagina que cada viernes reúnes las notas de tu equipo para preparar un informe. Hay tareas terminadas, entregas pendientes y fechas que cambiaron durante la semana.
 
-{{< example-message lang="en" >}}
-Could you give me a quote to paint two rooms next month?
-{{< /example-message >}}
+Con notas de ejemplo, vemos cómo pedirle a la IA que prepare un borrador y señale las fechas contradictorias. Después, comparamos el tiempo que hoy dedicas al informe con el que llevaría preparar las notas y verificar el borrador.
 
-El cliente quiere pintar dos habitaciones el próximo mes. Ya sabes cuántas son, pero faltan las medidas y un detalle que cambia el precio. ¿Hay que pintar también los techos?
-
-La IA podría preparar este borrador para que lo revises.
-
-{{< example-message lang="en" >}}
-Thanks for reaching out! Could you send me the approximate dimensions of each room and let me know whether you'd like the ceilings painted too?
-{{< /example-message >}}
-
-Si la solicitud llega en español, el borrador podría decir lo siguiente.
-
-> ¡Gracias por escribirnos! ¿Me puedes dar las medidas aproximadas de cada habitación y decirme si también quieres pintar los techos?
-
-Cuando tengas los datos y hayas fijado el precio, la IA puede redactar la cotización. Por ejemplo, si acordaron pintar solo las paredes, el borrador podría quedar así.
-
-> Pintar las paredes de las dos habitaciones cuesta [tu precio], con mano de obra y materiales incluidos. El precio no incluye los techos ni las molduras.
-
-Tú revisas el trabajo incluido, los materiales y el precio antes de enviar la cotización.
+Si lo que buscas es preparar presupuestos para tus clientes, [IA para cotizaciones](/es/servicios/ia-para-cotizaciones/) incluye una plantilla reutilizable e instrucciones de seguimiento.
 
 ## Qué incluye la evaluación
 
-Antes de reunirnos, identificamos qué parte de la cotización te lleva más tiempo. En la **sesión virtual de 90 minutos** vemos una demostración y comparamos lo que haces hoy con lo que tendrías que revisar si usaras IA. Recibes un plan breve con una recomendación y una estimación del posible beneficio.
+- Antes de la sesión, recopilamos la información necesaria para entender un proceso costoso o repetitivo de tu negocio.
+- Durante la **sesión virtual de 90 minutos**, vemos una demostración centrada en ese proceso.
+- Recibes un plan breve con una recomendación práctica y una estimación de los posibles beneficios. El ahorro depende de tu situación y no está garantizado.
 
 La evaluación cuesta **$250 USD más los impuestos aplicables** y se paga por adelantado. No tienes que contratar ningún otro servicio.
 

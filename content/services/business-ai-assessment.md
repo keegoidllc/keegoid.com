@@ -2,19 +2,18 @@
 content_offer = "reserved"
 landscape_art = "hood-canal-shore"
 outputs = ["HTML"]
-title = "AI for Quotes"
-linkTitle = "AI for Quotes"
+title = "Business AI Assessment"
 weight = 20
-eyebrow = "90-minute business AI assessment"
-headline = "What do you need before you can quote a job?"
-intro = "See how AI can spot missing details, draft follow-up questions and prepare a quote in English or Spanish. You set the price and review the draft before sending it."
+eyebrow = "For a clearer business decision"
+headline = "Find a useful place to start with AI."
+intro = "Start with one costly or repetitive process. See what AI could do, weigh the likely benefit, and get a practical recommendation. If it makes sense, choose a separate follow-up to put one small workflow into use."
 price = "$250"
 price_detail = "USD + applicable tax · separate one-time purchases"
 format = "Intake + 90-minute virtual assessment + short plan"
-summary = "See how to turn a customer request into a draft quote in English or Spanish. You set the price. The 90-minute assessment includes a demonstration and a short plan."
-description = "AI for Quotes is a $250 assessment of how you prepare job quotes in English or Spanish. Optional implementation and training cost $500. Applicable tax is extra."
+summary = "Bring one recurring business task, such as preparing a weekly report. See a demonstration and get a short plan to decide whether AI is worth using."
+description = "A $250 business AI assessment focused on one process, with an optional $500 small-workflow implementation and training follow-up, plus applicable tax."
 cta_label = "Pay for the initial assessment"
-cta_subject = "AI for Quotes assessment"
+cta_subject = "Business AI Assessment"
 cta_note = "Email Keegoid to arrange your assessment."
 terms_url = "/terms/ai-consulting/#business-ai-assessment"
 [[price_tiers]]
@@ -24,41 +23,31 @@ amount = "$250"
 label = "Optional implementation"
 amount = "$500"
 [[benefits]]
-title = "Start with a quote request"
-text = "Walk through how you price a job using a sample request with no customer information."
+title = "Focus on one process"
+text = "Bring a costly or repetitive task, the way you handle it today, and the constraints that matter."
 [[benefits]]
-title = "Review a draft"
-text = "See how AI can flag missing details and draft a reply. Check the scope, price and wording yourself."
+title = "Explore where AI could fit"
+text = "See a relevant demonstration and an honest estimate of possible benefits. Results depend on your situation; savings are not guaranteed."
 [[benefits]]
 title = "Leave with a short plan"
 text = "Get a practical recommendation and a short plan to support your next decision. Implementation is optional."
 +++
 
-## From a customer message to a draft quote
+## A good fit when
 
-Imagine a customer writes to your painting business.
+You spend hours each week on the same task and want to know whether AI could help. For example, we can look at how your team turns project updates into a weekly report, try a sample draft and estimate how much time it would take to check.
 
-> Could you give me a quote to paint two rooms next month?
-
-You need to know how big the rooms are and whether the customer wants the ceilings painted. AI can draft a reply for you to review.
-
-> Thanks for reaching out! Could you send the approximate dimensions of each room and let me know whether you’d like the ceilings painted too?
-
-Once you have the details and set your price, AI can draft the quote in the customer’s language. For example, if you agreed on walls only, your draft might read like this.
-
-> Painting the walls of both rooms will cost [your price], including labor and materials. Ceilings and trim are excluded.
-
-You confirm the work, materials and price before you send anything.
+If you want a reusable template for customer estimates and instructions for following up, choose [AI for Quotes](/services/ai-for-quotes/).
 
 ## What is included
 
-- Intake to identify where you spend the most time preparing quotes.
-- A 90-minute virtual assessment with a demonstration using a sample quote request.
+- Intake to frame one costly or repetitive process.
+- A 90-minute virtual assessment, including a demonstration of relevant AI potential.
 - A short plan with a practical recommendation and an honest benefit estimate.
 
 ## From an idea to a decision
 
-The initial assessment is $250 USD plus applicable tax, prepaid. You can stop after the assessment and use the recommendation to decide what comes next. The estimate is a basis for discussion, not a promise of measurable savings.
+The initial assessment is $250 USD plus applicable tax, prepaid. You can stop after the assessment and use the recommendation to decide what comes next. Actual savings will depend on your process.
 
 ## Optional implementation
 
