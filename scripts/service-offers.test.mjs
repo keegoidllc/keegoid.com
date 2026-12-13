@@ -17,7 +17,7 @@ const anchors = fragment => [...fragment.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]
 const offers = [
   { slug: 'personal-ai-session', title: 'Personal AI assessment', initial: '$100', implementation: '$150', minutes: 60 },
   { slug: 'business-ai-assessment', title: 'Business AI Assessment', initial: '$250', implementation: '$500', minutes: 90 },
-  { slug: 'ai-for-quotes', title: 'AI for Quotes', initial: '$125', implementation: '$500', minutes: 90 },
+  { slug: 'ai-for-quotes', title: 'AI for Quotes', initial: '$125', implementation: '$500', minutes: 45 },
 ];
 
 test('AI for Quotes has a separate initial purchase and shares only the business follow-up', () => {
@@ -464,10 +464,16 @@ test('Business assessments, quote preparation and custom projects stay distinct 
     const featured = anchors(main(await html(route('/'))))[0];
     assert.equal(featured.href, quotePath);
     assert(featured.label.includes(quoting));
-    for (const [slug, path, price] of [['business-ai-assessment', businessPath, '$250'], ['ai-for-quotes', quotePath, '$125']]) {
+    for (const [slug, path, detail] of [['business-ai-assessment', businessPath, business], ['ai-for-quotes', quotePath, quote]]) {
+      const { initial, minutes } = offers.find(offer => offer.slug === slug);
       const section = terms.split('id="' + slug + '"')[1]?.split('<h2')[0] ?? '';
-      assert(section.includes(price) && anchors(section).some(a => a.href === path), path);
-      assert(anchors(guide).some(a => a.href === path && a.label.includes(price)), path);
+      const choice = anchors(guide).find(a => a.href === path)?.label ?? '';
+      assert(section.includes(initial) && anchors(section).some(a => a.href === path), path);
+      assert(choice.includes(initial), path);
+      for (const [source, copy] of [['page', text(detail)], ['guide', choice], ['terms', text(section)]]) {
+        const durations = [...copy.matchAll(/\b(45|90)[ -](?:minutes?|minutos)\b/gi)].map(match => Number(match[1]));
+        assert.deepEqual([...new Set(durations)], [minutes], `${path} ${source} session length`);
+      }
     }
     const headline = page => text(page.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '');
     assert(headline(business) && headline(quote));
@@ -512,7 +518,7 @@ test('Spanish inquiries distinguish quote preparation from general business task
     assert.equal(buttons.length, 2, path);
     for (const [, href] of buttons) {
       const params = new URL(href.replaceAll('&amp;', '&')).searchParams;
-      assert.match(params.get('subject'), quoting ? /^\[ES\] IA para cotizaciones/ : /^\[ES\] Evaluación de IA para empresas/);
+      assert.match(params.get('subject'), quoting ? /^\[ES\] IA para cotizaciones.*45 minutos$/ : /^\[ES\] Evaluación de IA para empresas.*90 minutos$/);
       const prompt = params.get('body');
       assert.match(prompt, /tarea.*veces por semana.*prefiero hablar.*antes de pagar/s);
       assert.equal(/cotiza/i.test(prompt), quoting, path);

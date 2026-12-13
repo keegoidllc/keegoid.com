@@ -11,7 +11,7 @@ intro = "¿Quieres preparar cotizaciones en dos idiomas, evaluar otra tarea de t
 [[choices]]
 service = "/services/ai-for-quotes"
 heading = "Quiero preparar cotizaciones más rápido"
-summary = "En 90 minutos practicamos cómo preparar una cotización en español o inglés. Tú fijas y apruebas el precio. Recibes una plantilla reutilizable e instrucciones de seguimiento."
+summary = "En 45 minutos practicamos cómo preparar una cotización en español o inglés. Tú fijas y apruebas el precio. Recibes una plantilla reutilizable e instrucciones de seguimiento."
 action = "Ver la sesión de $125 USD más impuestos"
 
 [[choices]]

@@ -5,14 +5,14 @@ outputs = ["HTML"]
 title = "AI for Quotes"
 linkTitle = "AI for Quotes"
 weight = 25
-eyebrow = "90-minute quote preparation session"
+eyebrow = "45-minute quote preparation session"
 headline = "What do you need before you can quote a job?"
 intro = "See how AI can spot missing details, draft follow-up questions and prepare a quote in English or Spanish. You set the price and review the draft before sending it."
 price = "$125"
 price_detail = "USD + applicable tax · separate one-time purchases"
-format = "90-minute virtual assessment + reusable quote template + follow-up instructions"
+format = "45-minute virtual assessment + reusable quote template + follow-up instructions"
 summary = "See how to turn a customer request into a draft quote in English or Spanish. You set the price. Take home a reusable quote template and follow-up instructions."
-description = "AI for Quotes includes a 90-minute assessment, a reusable quote template and follow-up instructions for $125. Optional implementation is $500. Applicable tax is extra."
+description = "AI for Quotes includes a 45-minute assessment, a reusable quote template and follow-up instructions for $125. Optional implementation is $500. Applicable tax is extra."
 cta_label = "Pay for the initial assessment"
 cta_subject = "AI for Quotes assessment"
 cta_note = "Email Keegoid to arrange your assessment."
@@ -55,9 +55,9 @@ You confirm the work, materials and price before you send anything. If you haven
 ## What is included
 
 - Intake to identify where you spend the most time preparing quotes.
-- A 90-minute virtual assessment with a demonstration using a sample quote request.
-- A reusable quote template with room for the work, materials, exclusions and the price you set.
-- Follow-up instructions for checking in with a customer after you send a quote.
+- A 45-minute virtual assessment with a demonstration using one sample request. We’ll draft questions about missing details, then prepare a quote using the price you set.
+- A reusable quote template we adapt together to cover the work, materials, exclusions and price.
+- A practice message and follow-up instructions for checking in after you send the quote.
 
 ## What you pay
 

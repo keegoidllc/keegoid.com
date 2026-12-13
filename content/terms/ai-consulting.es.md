@@ -24,7 +24,7 @@ La evaluación inicial se compra por separado. La implementación que se describ
 
 ## IA para cotizaciones {#ai-for-quotes}
 
-**$125 USD más los impuestos aplicables, con pago por adelantado.** Esta evaluación virtual de 90 minutos se centra en preparar cotizaciones para tus clientes. Incluye una consulta inicial, una demostración con una solicitud de ejemplo, una plantilla reutilizable e instrucciones de seguimiento. La sesión es en inglés. Puedes redactar cotizaciones en español o inglés. Tú fijas el precio y apruebas el alcance y el texto antes de enviar la cotización.
+**$125 USD más los impuestos aplicables, con pago por adelantado.** Esta evaluación virtual de 45 minutos se centra en preparar cotizaciones para tus clientes. Incluye una consulta inicial, una demostración con una sola solicitud de ejemplo, una plantilla reutilizable e instrucciones de seguimiento. La sesión es en inglés. Puedes redactar cotizaciones en español o inglés. Tú fijas el precio y apruebas el alcance y el texto antes de enviar la cotización.
 
 Puedes contratar esta sesión por separado. La implementación para empresas es opcional y se paga aparte.
 
