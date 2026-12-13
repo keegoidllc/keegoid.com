@@ -79,6 +79,12 @@ test('Homepage leads to computer help, AI consulting, the series and the blog', 
     assert(destinations.includes(route), `Missing homepage path to ${route}`);
   }
   assert.match(home, /id="notes"/);
+  assert(destinations.includes('/longevity/#tuesday'));
+  assert.match(main(await html('/longevity/')), /id="tuesday"/);
+  const inquiry = 'mailto:support@keegoid.com?subject=Help%20choosing%20a%20Keegoid%20service';
+  for (const route of ['/', '/services/']) {
+    assert(anchors(await html(route)).some(a => a.href === inquiry), route);
+  }
   assert(destinations.includes('/posts/more-possible-together/'), 'Keep the pinned introduction');
   const posts = destinations.filter(href => href.startsWith('/posts/'));
   assert(posts.some(href => href !== '/posts/more-possible-together/'), 'Link to recent notes');
@@ -99,6 +105,9 @@ test('AI guide leads to both assessments and scoped implementation, series to fr
 test('Landing pages distinguish both GitHub profiles and leave purchases on service pages', async () => {
   for (const route of ['/', '/ai/', '/longevity/']) {
     const page = await html(route);
+    const priority = [...main(page).matchAll(/<img\b[^>]*fetchpriority="high"[^>]*>/g)];
+    assert.equal(priority.length, 1, route);
+    assert.equal(priority[0].index, main(page).indexOf('<img'), 'Prioritize only the hero');
     assert.doesNotMatch(page, /buy\.stripe\.com|checkout\.stripe\.com|<form\b/i, route);
     const footer = anchors(page.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '');
     for (const [role, account] of [['Personal', 'keegoid'], ['Business', 'keegoidllc']]) {

@@ -7,22 +7,22 @@
       <p class="lead">{{ .Params.intro }}</p>
     </div>
     <figure>
-      {{ partial "home-scene.html" (dict "name" "hurricane-ridge" "alt" "A pencil sketch of wildflowers and mountains at Hurricane Ridge") }}
+      {{ partial "home-scene.html" (dict "hero" true "name" "hurricane-ridge" "alt" "A pencil sketch of wildflowers and mountains at Hurricane Ridge") }}
       <figcaption>Hurricane Ridge, Washington</figcaption>
     </figure>
   </section>
   <section class="wrap compare" aria-label="AI consulting options">
-    {{ range .Params.choices }}
+    {{ range $i, $choice := .Params.choices }}
       {{ $service := $.Site.GetPage .service }}
       {{ if not $service }}{{ errorf "Unknown AI service %q" .service }}{{ end }}
-      <a class="choice" href="{{ $service.RelPermalink }}">
+      <a class="choice" aria-labelledby="choice-{{ $i }} choice-action-{{ $i }}" href="{{ $service.RelPermalink }}">
         <div>
           <p class="kicker">{{ $service.Title }}</p>
-          <h2>{{ .heading }}</h2>
+          <h2 id="choice-{{ $i }}">{{ .heading }}</h2>
         </div>
         <div>
           <p>{{ .summary }}</p>
-          <strong>{{ .action }} <span aria-hidden="true">→</span></strong>
+          <strong id="choice-action-{{ $i }}">{{ .action }} <span aria-hidden="true">→</span></strong>
         </div>
       </a>
     {{ end }}

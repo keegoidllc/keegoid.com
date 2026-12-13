@@ -8,4 +8,4 @@
      srcset="{{ $small.RelPermalink }} 640w, {{ $medium.RelPermalink }} 1280w, {{ $large.RelPermalink }} 1920w"
      sizes="{{ .sizes | default "(max-width: 720px) 100vw, 55vw" }}"
      width="{{ $medium.Width }}" height="{{ $medium.Height }}" alt="{{ .alt }}"
-     {{ if .lazy }}loading="lazy" decoding="async"{{ else if .alt }}fetchpriority="high"{{ end }}>
+     {{ if .lazy }}loading="lazy" decoding="async"{{ else if .hero }}fetchpriority="high"{{ end }}>

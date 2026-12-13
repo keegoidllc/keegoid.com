@@ -7,17 +7,17 @@
       <p class="lead">I help people with their computers, put AI to work on everyday tasks, and make short films about the science of living well for longer.</p>
     </div>
     <figure>
-      {{ partial "home-scene.html" (dict "name" "hood-canal-olympics" "alt" "A pencil drawing of mist in the Olympic Mountains above Hood Canal" "sizes" "(max-width: 720px) 100vw, (max-width: 1360px) 64vw, 850px") }}
+      {{ partial "home-scene.html" (dict "hero" true "name" "hood-canal-olympics" "alt" "A pencil drawing of mist in the Olympic Mountains above Hood Canal" "sizes" "(max-width: 720px) 100vw, (max-width: 1360px) 64vw, 850px") }}
       <figcaption>Hood Canal &amp; the Olympics</figcaption>
     </figure>
   </section>
   <section class="wrap paths" id="home-services" aria-label="Explore Keegoid">
-    {{ range hugo.Data.home.routes }}
-      <a class="route" href="{{ relref $ .destination }}">
+    {{ range $i, $route := hugo.Data.home.routes }}
+      <a class="route" aria-labelledby="route-{{ $i }} route-action-{{ $i }}" href="{{ relref $ .destination }}">
         {{ partial "home-scene.html" (dict "name" .image "alt" "" "sizes" "(max-width: 720px) 190px, (max-width: 1360px) 26vw, 360px") }}
-        <h2>{{ .title }}</h2>
+        <h2 id="route-{{ $i }}">{{ .title }}</h2>
         <p>{{ .summary }}</p>
-        <strong>{{ .action }} <span aria-hidden="true">→</span></strong>
+        <strong id="route-action-{{ $i }}">{{ .action }} <span aria-hidden="true">→</span></strong>
       </a>
     {{ end }}
   </section>
@@ -45,6 +45,7 @@
         {{ range $paginator.Pages }}
           <a id="{{ .File.TranslationBaseName }}" href="{{ .RelPermalink }}"><small>{{ .Date.Format "Jan 2006" }}</small>{{ .LinkTitle }} <span aria-hidden="true">→</span></a>
         {{ end }}
+        {{/* Keep the About link after the dated notes on every archive page. */}}
         {{ range $selectedPin }}
           <a id="{{ .File.TranslationBaseName }}" href="{{ .RelPermalink }}"><small>About me</small>{{ .LinkTitle }} <span aria-hidden="true">→</span></a>
         {{ end }}

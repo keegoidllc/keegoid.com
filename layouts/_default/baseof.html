@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale }}">
 {{ partial "head.html" . }}
-<body{{ if .IsHome }} class="home"{{ else if .Params.landing }} class="{{ .File.ContentBaseName }}"{{ end }}>
+<body{{ if .IsHome }} class="home"{{ else if .Params.landing }} class="{{ .Layout }}"{{ end }}>
   <!-- Header Section -->
   {{ partial "header.html" . }}
 

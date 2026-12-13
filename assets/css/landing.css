@@ -188,7 +188,7 @@ h2 {
   line-height: 1.5;
   max-width: 37ch;
 }
-strong,
+:is(.route, .choice) strong,
 .action,
 .button {
   font-size: 17px;
@@ -199,7 +199,7 @@ strong,
   gap: 10px;
   color: var(--brand);
 }
-strong {
+.route strong {
   margin-top: auto;
 }
 a span[aria-hidden] {
@@ -211,7 +211,7 @@ a span[aria-hidden] {
 a:hover span[aria-hidden] {
   transform: translateX(4px);
 }
-a:hover strong,
+:is(.route, .choice):hover strong,
 .action:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -367,7 +367,7 @@ a:hover strong,
     font-size: 26px;
   }
   .route p,
-  strong,
+  :is(.route, .choice) strong,
   .action {
     font-size: 16px;
   }
