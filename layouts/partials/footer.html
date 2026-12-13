@@ -1,10 +1,22 @@
 {{ $offer := .Params.content_offer }}
 {{ if not (in (slice "reserved" "historical-only") $offer) }}{{ errorf "Set an explicit content_offer for %s" .RelPermalink }}{{ end }}
-<footer class="site-footer">
-  <div class="page">
-    <p>© {{ now.Year }} <a href="{{ "/" | relURL }}">Keegoid LLC</a>.</p>
-    <nav class="footer-nav" aria-label="Footer navigation"><a href="{{ "/services/" | relURL }}">Services</a><a href="{{ "/terms/" | relURL }}">Scope & terms</a><a href="mailto:support@keegoid.com">support@keegoid.com</a></nav>
-    <p>Code: <a href="https://github.com/keegoidllc/keegoid.com/blob/main/LICENSE">MIT</a> · <a href="{{ "/terms/licensing/" | relURL }}">Content licensing</a></p>
-    <p><a href="https://github.com/keegoidllc/keegoid.com/">Source on GitHub</a></p>
+<footer class="site-bottom">
+  <nav class="wrap projects" id="github" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Projects on GitHub</h2>
+    <a href="https://github.com/keegoid">Personal <span>@keegoid <span aria-hidden="true">↗</span></span></a>
+    <a href="https://github.com/keegoidllc">Business <span>@keegoidllc <span aria-hidden="true">↗</span></span></a>
+  </nav>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="{{ "/" | relURL }}"><img src="{{ partial "logo-url.html" . }}" width="133" height="29" alt="Keegoid home"></a>
+      <p>© {{ now.Year }} Keegoid LLC</p>
+      <p class="source"><a href="https://github.com/keegoidllc/keegoid.com/">Source on GitHub</a> · <a href="https://github.com/keegoidllc/keegoid.com/blob/main/LICENSE">MIT</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="{{ "/services/" | relURL }}">All services</a>
+      <a href="{{ "/terms/" | relURL }}">Scope &amp; terms</a>
+      <a href="{{ "/terms/licensing/" | relURL }}">Licensing</a>
+      <a href="mailto:support@keegoid.com">support@keegoid.com</a>
+    </nav>
   </div>
 </footer>

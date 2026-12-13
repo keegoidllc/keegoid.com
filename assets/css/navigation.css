@@ -1,0 +1,262 @@
+/* Shared navigation on landing pages, service pages, terms and posts. */
+.site-top,
+.site-bottom {
+  --ink: #192c28;
+  --body: #3d504d;
+  --rule: #d8e0d9;
+  --brand: #2b00a6;
+  color: var(--ink);
+  font:
+    450 17px/1.52 Figtree,
+    system-ui,
+    sans-serif;
+}
+.site-bottom p,
+.projects h2 {
+  margin: 0;
+}
+.site-top img,
+.site-bottom img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.site-top a,
+.site-bottom a {
+  color: inherit;
+  text-decoration: none;
+}
+.site-top a:hover,
+.site-bottom a:hover {
+  color: var(--brand);
+}
+.site-bottom .foot p {
+  color: #53635d;
+  font-size: 15px;
+  font-weight: 460;
+}
+.site-bottom .foot .source {
+  font-size: 14px;
+}
+.foot .source a {
+  text-decoration: underline;
+}
+.site-bottom .projects h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.13;
+}
+.projects span[aria-hidden] {
+  font-size: 1.26em;
+  line-height: 1;
+}
+.olympic-band + .site-bottom {
+  margin-top: 3rem;
+}
+.wrap {
+  width: min(88%, 1192px);
+  margin-inline: auto;
+}
+.skip {
+  position: absolute;
+  left: 5%;
+  top: -20rem;
+  background: white;
+  z-index: 3;
+  padding: 10px 18px;
+}
+.skip:focus {
+  top: 10px;
+}
+.site-top {
+  border-bottom: 1px solid var(--rule);
+  background: white;
+}
+.bar,
+.foot,
+.bar nav,
+.foot nav,
+.mail {
+  display: flex;
+  align-items: center;
+}
+.bar,
+.foot {
+  justify-content: space-between;
+}
+.bar {
+  min-height: 82px;
+  gap: 46px;
+}
+.bar nav {
+  gap: clamp(24px, 3vw, 46px);
+  margin-left: auto;
+}
+.bar nav a,
+.mail {
+  font-size: 16px;
+  font-weight: 640;
+}
+.bar nav a {
+  padding-block: 14px;
+}
+:is(.site-top, .site-bottom) nav a:hover,
+.site-top nav a[aria-current] {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  text-decoration-thickness: 1.5px;
+}
+.mail {
+  gap: 9px;
+  line-height: 1.2;
+  padding: 11px 17px;
+  border: 1px solid #8fa09a;
+  border-radius: 7px;
+}
+.mail:hover {
+  border-color: currentColor;
+}
+.site-bottom {
+  border-top: 1px solid var(--rule);
+  padding-bottom: 43px;
+}
+.projects {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+  padding-block: 20px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 34px;
+}
+.projects h2 {
+  font-size: 26px;
+  letter-spacing: -0.035em;
+  margin-right: auto;
+}
+.projects a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--body);
+  font-size: 16px;
+}
+.projects a > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--brand);
+}
+.projects a:hover {
+  text-decoration: none;
+}
+.projects a:hover > span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 800px) {
+  .projects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+    padding-block: 25px;
+    margin-bottom: 28px;
+  }
+  .projects h2 {
+    grid-column: 1/-1;
+  }
+  .projects a {
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    padding-block: 5px;
+  }
+}
+@media (max-width: 500px) {
+  .projects a {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.foot,
+.foot nav {
+  gap: 28px;
+  flex-wrap: wrap;
+  font-weight: 550;
+  font-size: 15px;
+}
+.foot p {
+  margin-top: 8px;
+}
+@media (max-width: 1050px) {
+  .wrap {
+    width: 90%;
+  }
+  .bar {
+    gap: 28px;
+  }
+  .bar nav {
+    gap: 21px;
+  }
+  .bar nav a,
+  .mail {
+    font-size: 15px;
+  }
+  .brand img {
+    max-width: 148px;
+  }
+}
+@media (max-width: 860px) {
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+    padding-top: 15px;
+  }
+  .bar nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    margin: 2px 0 0;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .mail {
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 720px) {
+  .wrap {
+    width: 89%;
+  }
+  .bar .brand img {
+    width: 131px;
+  }
+  .bar nav a,
+  .mail {
+    font-size: 14px;
+  }
+  .mail {
+    gap: 7px;
+  }
+  .bar nav a {
+    padding-block: 13px;
+  }
+  .foot nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 20px;
+    width: 100%;
+  }
+  .foot nav a:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 370px) {
+  .bar nav a {
+    font-size: 13px;
+  }
+  .bar .brand img {
+    width: 117px;
+  }
+}
