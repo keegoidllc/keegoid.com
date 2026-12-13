@@ -1,8 +1,7 @@
 {{ $entry := index hugo.Data.service_links .File.TranslationBaseName }}
-{{ $subject := replace (.Params.cta_subject | urlquery) "+" "%20" }}
-{{ $url := printf "mailto:support@keegoid.com?subject=%s" $subject }}
+{{ $url := partial "inquiry-url.html" (dict "subject" .Params.cta_subject "body" .Params.cta_body) }}
 {{ $note := .Params.cta_note }}
-{{ if and $entry $entry.url }}
+{{ if and (eq .Language.Lang "en") (not .Params.inquiry_only) $entry $entry.url }}
   {{ if not (findRE `^https://buy\.stripe\.com/[A-Za-z0-9]+$` $entry.url) }}{{ errorf "Invalid Stripe checkout URL for %s" .File.TranslationBaseName }}{{ end }}
   {{ $url = $entry.url }}
   {{ $note = $entry.note | default "Continue to Stripe to prepay for this service. After payment, contact support@keegoid.com for next steps." }}
@@ -10,5 +9,5 @@
 <div class="get-started">
   <a class="button" href="{{ $url | safeURL }}">{{ .Params.cta_label | default "Get started" }} <span aria-hidden="true">↗</span></a>
   <p class="cta-note">{{ $note }}</p>
-  <a class="terms-link" href="{{ .Params.terms_url | relURL }}">Read scope & terms</a>
+  <a class="terms-link" href="{{ .Params.terms_url | relURL }}">{{ i18n "scope" }}</a>
 </div>

@@ -12,8 +12,12 @@ enableGitInfo = true
   label = 'Español'
   locale = 'es'
   weight = 2
-  # Only the series and its terms have Spanish editions.
-  disableKinds = ['home', 'section']
+  [languages.es.permalinks.page]
+    services = '/servicios/:slug/'
+    terms = '/condiciones/:slug/'
+  [languages.es.permalinks.section]
+    services = '/servicios/'
+    terms = '/condiciones/'
 
 [params]
   mainSections = ["posts"]

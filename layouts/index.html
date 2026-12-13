@@ -1,18 +1,27 @@
 {{ define "main" }}
+{{ $home := hugo.Data.home }}
+{{ if eq .Language.Lang "es" }}{{ $home = .Params }}{{ end }}
 <main id="main-content" tabindex="-1">
   <section class="wrap hero" aria-labelledby="title">
     <div class="hero-copy">
-      <p class="kicker"><svg width="15" height="17" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 8c0 5-7 11.5-7 11.5S2 13 2 8a7 7 0 0 1 14 0Z"/><circle cx="9" cy="8" r="2.6"/></svg>Pacific Northwest</p>
+      <p class="kicker"><svg width="15" height="17" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 8c0 5-7 11.5-7 11.5S2 13 2 8a7 7 0 0 1 14 0Z"/><circle cx="9" cy="8" r="2.6"/></svg>{{ i18n "region" }}</p>
+      {{ if eq .Language.Lang "es" }}
+      <h1 id="title">{{ .Params.heading }} <em>{{ .Params.emphasis }}</em></h1>
+      <p class="lead">{{ .Params.intro }}</p>
+      <a class="button" href="{{ relref . .Params.destination }}">{{ .Params.action }} <span aria-hidden="true">→</span></a>
+      <p class="quiet">{{ i18n "sessionLanguage" }}</p>
+      {{ else }}
       <h1 id="title">Hi, I’m <em>Keegan.</em></h1>
       <p class="lead">I help people with their computers, put AI to work on everyday tasks, and make short films about the science of living well for longer.</p>
+      {{ end }}
     </div>
     <figure>
-      {{ partial "home-scene.html" (dict "hero" true "name" "hood-canal-olympics" "alt" "A pencil drawing of mist in the Olympic Mountains above Hood Canal" "sizes" "(max-width: 720px) 100vw, (max-width: 1360px) 64vw, 850px") }}
-      <figcaption>Hood Canal &amp; the Olympics</figcaption>
+      {{ partial "home-scene.html" (dict "hero" true "name" "hood-canal-olympics" "alt" (i18n "mountainAlt") "sizes" "(max-width: 720px) 100vw, (max-width: 1360px) 64vw, 850px") }}
+      <figcaption>{{ i18n "mountainCaption" }}</figcaption>
     </figure>
   </section>
-  <section class="wrap paths" id="home-services" aria-label="Explore Keegoid">
-    {{ range $i, $route := hugo.Data.home.routes }}
+  <section class="wrap paths" id="home-services" aria-label="{{ i18n "exploreKeegoid" }}">
+    {{ range $i, $route := $home.routes }}
       <a class="route" aria-labelledby="route-{{ $i }} route-action-{{ $i }}" href="{{ relref $ .destination }}">
         {{ partial "home-scene.html" (dict "name" .image "alt" "" "sizes" "(max-width: 720px) 190px, (max-width: 1360px) 26vw, 360px") }}
         <h2 id="route-{{ $i }}">{{ .title }}</h2>
@@ -21,7 +30,7 @@
       </a>
     {{ end }}
   </section>
-  {{ with hugo.Data.home.feature }}
+  {{ with $home.feature }}
   <section class="feature">
     <div class="wrap pair">
       <div class="story">
@@ -35,6 +44,7 @@
   </section>
   {{ end }}
 
+  {{ if eq .Language.Lang "en" }}
   {{ $posts := (where (where .Site.RegularPages "Section" "posts") "Params.demo" "ne" true).ByDate.Reverse }}
   {{ $selectedPin := first 1 (where $posts "Params.pinned" true) }}
   {{ $paginator := .Paginate (complement $selectedPin $posts) }}
@@ -60,5 +70,6 @@
       {{ end }}
     </div>
   </section>
+  {{ end }}
 </main>
 {{ end }}

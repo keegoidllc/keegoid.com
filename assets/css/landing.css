@@ -275,6 +275,10 @@ a:hover span[aria-hidden] {
 .rows a span {
   color: var(--brand);
 }
+.ai .hero .quiet {
+  margin-top: 14px;
+  max-width: 440px;
+}
 .longevity .quiet a {
   display: block;
   width: fit-content;

@@ -480,6 +480,8 @@ code {
   .benefit-grid { grid-template-columns:1fr; padding:1.75rem 0; gap:1.5rem; }
   .price-panel { padding:1.5rem; }
   .service-nav { gap:.15rem 1rem; }
+  /* The Spanish header already links the full service list on small screens. */
+  .service-nav:lang(es) { display:none; }
   .service-nav a { font-size:.8rem; }
   .section-intro { padding-top:2.5rem; }
   .closing-cta { padding:1.4rem; }
@@ -545,6 +547,7 @@ code {
 .gfit-preview fieldset { border:0; margin:0; padding:0; min-width:0; }
 .gfit-preview legend { padding:0; margin-bottom:.35rem; font-weight:650; }
 .gfit-plan-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+.gfit-plan-options:lang(es) { grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr)); }
 .gfit-plan-option { display:flex; align-items:flex-start; gap:.42rem; padding:.6rem .45rem; border:1px solid #aca0d0; border-radius:.4rem; background:#fff; line-height:1.35; cursor:pointer; }
 .gfit-plan-option input { flex:none; margin:.2rem 0 0; accent-color:var(--accent); }
 .gfit-plan-option:has(input:checked) { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }

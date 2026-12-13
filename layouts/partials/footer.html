@@ -8,13 +8,13 @@
   </nav>
   <div class="wrap foot">
     <div>
-      <a class="brand" href="{{ "" | relURL }}"><img src="{{ partial "logo-url.html" . }}" width="133" height="29" alt="{{ i18n "home" }}"></a>
+      <a class="brand" href="{{ .Site.Home.RelPermalink }}"><img src="{{ partial "logo-url.html" . }}" width="133" height="29" alt="{{ i18n "home" }}"></a>
       <p>© {{ now.Year }} Keegoid LLC</p>
       <p class="source"><a href="https://github.com/keegoidllc/keegoid.com/">{{ i18n "source" }}</a> · <a href="https://github.com/keegoidllc/keegoid.com/blob/main/LICENSE">MIT</a></p>
     </div>
     <nav aria-label="{{ i18n "footer" }}">
-      <a href="{{ "services/" | relURL }}">{{ i18n "services" }}</a>
-      <a href="{{ "terms/" | relURL }}">{{ i18n "terms" }}</a>
+      <a href="{{ relref . "/services" }}">{{ i18n "services" }}</a>
+      <a href="{{ relref . "/terms" }}">{{ i18n "terms" }}</a>
       <a href="{{ "terms/licensing/" | relURL }}">{{ i18n "licensing" }}</a>
       <a href="mailto:support@keegoid.com">support@keegoid.com</a>
     </nav>

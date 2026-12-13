@@ -3,15 +3,16 @@
   <section class="wrap hero" aria-labelledby="title">
     <div class="hero-copy">
       <p class="kicker">{{ .Title }}</p>
-      <h1 id="title">Start with <br><em>one task.</em></h1>
+      <h1 id="title">{{ i18n "aiHeading" }} <br><em>{{ i18n "aiEmphasis" }}</em></h1>
       <p class="lead">{{ .Params.intro }}</p>
+      {{ if eq .Language.Lang "es" }}<p class="quiet">{{ i18n "sessionLanguage" }}</p>{{ end }}
     </div>
     <figure>
-      {{ partial "home-scene.html" (dict "hero" true "name" "hurricane-ridge" "alt" "A pencil sketch of wildflowers and mountains at Hurricane Ridge") }}
+      {{ partial "home-scene.html" (dict "hero" true "name" "hurricane-ridge" "alt" (i18n "ridgeAlt")) }}
       <figcaption>Hurricane Ridge, Washington</figcaption>
     </figure>
   </section>
-  <section class="wrap compare" aria-label="AI consulting options">
+  <section class="wrap compare" aria-label="{{ i18n "aiOptions" }}">
     {{ range $i, $choice := .Params.choices }}
       {{ $service := $.Site.GetPage .service }}
       {{ if not $service }}{{ errorf "Unknown AI service %q" .service }}{{ end }}
@@ -27,6 +28,6 @@
       </a>
     {{ end }}
   </section>
-  <div class="wrap assist">Unsure where to start? <a class="action" href="mailto:support@keegoid.com?subject=Choosing%20an%20AI%20session">Tell me about the task <span aria-hidden="true">↗</span></a></div>
+  <div class="wrap assist">{{ i18n "unsure" }} <a class="action" href="{{ partial "inquiry-url.html" (dict "subject" (i18n "aiSubject")) }}">{{ i18n "tellTask" }} <span aria-hidden="true">↗</span></a></div>
 </main>
 {{ end }}

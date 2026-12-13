@@ -1,16 +1,16 @@
 <aside class="price-panel gfit-preview" aria-labelledby="gfit-preview-title">
-  <h2 id="gfit-preview-title">Choose your coverage</h2>
+  <h2 id="gfit-preview-title">{{ i18n "coverage" }}</h2>
   <fieldset id="gfit-choices" data-annual-months="{{ .Params.annual_paid_months }}" hidden>
-    <legend>Computer use</legend>
+    <legend>{{ i18n "computerUse" }}</legend>
     <div class="gfit-plan-options">
       {{ range $index, $tier := .Params.price_tiers }}
       <label class="gfit-plan-option">
         <input type="radio" name="gfit-plan" value="{{ $tier.label }}" data-amount="{{ strings.TrimPrefix "$" $tier.amount }}"{{ if eq $index 0 }} checked{{ end }}>
-        <span><strong>{{ $tier.label }}</strong><br>{{ $tier.amount }} / month</span>
+        <span><strong>{{ $tier.label }}</strong><br>{{ $tier.amount }} / {{ i18n "perMonth" }}</span>
       </label>
       {{ end }}
     </div>
-    <label class="gfit-quantity" for="gfit-computers">Computers
+    <label class="gfit-quantity" for="gfit-computers">{{ i18n "computers" }}
       <select id="gfit-computers" name="gfit-computers">
         {{ range seq 1 20 }}<option value="{{ . }}">{{ . }}</option>{{ end }}
       </select>
@@ -18,26 +18,27 @@
   </fieldset>
   <div id="gfit-fallback">
     <dl class="gfit-static-prices">{{ range .Params.price_tiers }}
-      <dt>{{ .label }}</dt><dd>{{ .amount }}/month or ${{ mul (int (strings.TrimPrefix "$" .amount)) $.Params.annual_paid_months }}/year</dd>
+      <dt>{{ .label }}</dt><dd>{{ .amount }}/{{ i18n "perMonth" }} {{ i18n "or" }} ${{ mul (int (strings.TrimPrefix "$" .amount)) $.Params.annual_paid_months }}/{{ i18n "perYear" }}</dd>
     {{ end }}</dl>
-    <p class="gfit-tax">Per computer, plus applicable sales tax. Pay for {{ .Params.annual_paid_months }} months, get 12.</p>
+    <p class="gfit-tax">{{ i18n "perComputer" }} {{ i18n "annualSavings" .Params.annual_paid_months }}</p>
   </div>
   <div class="gfit-total" id="gfit-estimate" hidden>
     <div class="gfit-total-row">
       <output id="gfit-monthly" for="gfit-computers" aria-live="polite"></output>
       <span class="gfit-info">
-        <button type="button" class="gfit-info-toggle" aria-label="About this estimate" aria-describedby="gfit-estimate-detail" aria-expanded="false">i</button>
-        <span class="gfit-info-tip" id="gfit-estimate-detail" role="tooltip">Annual care is paid up front: pay for {{ .Params.annual_paid_months }} months, get 12. Both estimates cover the computers selected. Nothing is charged here.</span>
+        <button type="button" class="gfit-info-toggle" aria-label="{{ i18n "aboutEstimate" }}" aria-describedby="gfit-estimate-detail" aria-expanded="false">i</button>
+        <span class="gfit-info-tip" id="gfit-estimate-detail" role="tooltip">{{ i18n "estimateInfo" .Params.annual_paid_months }}</span>
       </span>
     </div>
     <output id="gfit-yearly" class="gfit-yearly" for="gfit-computers" aria-live="polite"></output>
   </div>
   <div class="get-started">
-    <p class="gfit-tax" id="gfit-tax" hidden>USD, plus applicable sales tax</p>
-    <p class="gfit-tax">New plans renew automatically each month or year. Cancel anytime to stop the next charge. Care continues through the paid period. We don’t refund unused time unless required by law.</p>
-    <a class="button" id="gfit-contact" href="mailto:support@keegoid.com?subject=Guilt-Free%20IT%20setup">Contact me to get started <span aria-hidden="true">↗</span></a>
-    <p class="cta-note"><a href="mailto:support@keegoid.com?subject=Help%20with%20my%20Guilt-Free%20IT%20plan">Get help with your plan</a>.</p>
-    <a class="terms-link" href="{{ .Params.terms_url | relURL }}">Read scope &amp; terms</a>
+    <p class="gfit-tax" id="gfit-tax" hidden>{{ i18n "tax" }}</p>
+    <p class="gfit-tax">{{ i18n "renewal" }}</p>
+    {{ if eq .Language.Lang "es" }}<p class="gfit-tax">{{ .Params.cta_note }}</p>{{ end }}
+    <a class="button" id="gfit-contact" href="{{ partial "inquiry-url.html" (dict "subject" .Params.cta_subject) }}">{{ .Params.cta_label }} <span aria-hidden="true">↗</span></a>
+    <p class="cta-note"><a href="{{ partial "inquiry-url.html" (dict "subject" (i18n "planSubject")) }}">{{ i18n "planHelp" }}</a>.</p>
+    <a class="terms-link" href="{{ .Params.terms_url | relURL }}">{{ i18n "scope" }}</a>
   </div>
 </aside>
 {{ $script := resources.Get "js/gfit-plan-preview.js" | minify | fingerprint }}

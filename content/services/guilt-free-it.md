@@ -12,8 +12,8 @@ annual_paid_months = 10
 format = "Computer care plan · Remote support + routine maintenance"
 summary = "Everyday remote computer help and routine maintenance. Covered support has no hourly fee."
 description = "Remote computer support for $30 USD per computer per month for personal use or $50 for business use, plus applicable sales tax. Covered support has no hourly fee."
-cta_label = "Contact me"
-cta_subject = "Get started: Guilt-Free IT for Computers"
+cta_label = "Contact me to get started"
+cta_subject = "Guilt-Free IT setup"
 cta_note = "Email Keegoid to arrange personal or business computer support."
 terms_url = "/terms/guilt-free-it/"
 [[price_tiers]]
