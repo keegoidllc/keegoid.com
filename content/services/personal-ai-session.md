@@ -55,6 +55,6 @@ For a separate $150 USD plus applicable tax, get help putting an agreed personal
 
 {{< service-follow-up >}}
 
-For help preparing customer estimates, explore [AI for Quotes](/services/business-ai-assessment/). To connect the tools your team uses, see [Custom AI Projects](/services/ai-implementation/).
+To evaluate a process at work, explore the [Business AI Assessment](/services/business-ai-assessment/). For help preparing customer estimates, see [AI for Quotes](/services/ai-for-quotes/). To connect the tools your team uses, see [Custom AI Projects](/services/ai-implementation/).
 
 {{< practical-experience >}}

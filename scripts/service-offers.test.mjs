@@ -15,21 +15,40 @@ const main = page => page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
 const anchors = fragment => [...fragment.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
   .map(([, href, label]) => ({ href, label: text(label) }));
 const offers = [
-  { slug: 'personal-ai-session', title: 'Personal AI assessment', initial: '$100', implementation: '$150', minutes: 60, anchor: 'personal-ai-session' },
-  { slug: 'business-ai-assessment', title: 'AI for Quotes', initial: '$250', implementation: '$500', minutes: 90, anchor: 'business-ai-assessment' },
+  { slug: 'personal-ai-session', title: 'Personal AI assessment', initial: '$100', implementation: '$150', minutes: 60 },
+  { slug: 'business-ai-assessment', title: 'Business AI Assessment', initial: '$250', implementation: '$500', minutes: 90 },
+  { slug: 'ai-for-quotes', title: 'AI for Quotes', initial: '$125', implementation: '$500', minutes: 90 },
 ];
+
+test('AI for Quotes has a separate initial purchase and shares only the business follow-up', () => {
+  const quote = links['ai-for-quotes'];
+  assert.equal(quote.follow_up_service, 'business-ai-assessment');
+  assert(!Object.hasOwn(quote, 'follow_up'), 'Keep one source for the business implementation checkout');
+  for (const key of ['url', 'price_id', 'product_id']) {
+    const values = offers.map(({ slug }) => links[slug][key]);
+    assert.equal(new Set(values).size, offers.length, 'Each assessment needs a distinct ' + key);
+  }
+});
 
 for (const offer of offers) {
   test(`${offer.title}: standalone assessment and optional implementation`, async () => {
     const page = await html(`/services/${offer.slug}/`);
     const copy = text(page);
     const entry = links[offer.slug];
+    const followUp = links[entry.follow_up_service ?? offer.slug].follow_up;
     assert.match(entry.url, /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/);
-    assert.match(entry.follow_up.url, /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/);
-    assert.notEqual(entry.url, entry.follow_up.url);
-    assert.notEqual(entry.price_id, entry.follow_up.price_id);
-    assert.equal(page.split(`href="${entry.url}"`).length - 1, 2, 'Both primary CTAs buy only the initial assessment');
-    assert.equal(page.split(`href="${entry.follow_up.url}"`).length - 1, 1, 'Implementation has its own purchase path');
+    assert.match(entry.product_id, /^prod_[A-Za-z0-9]+$/);
+    assert.match(entry.price_id, /^price_[A-Za-z0-9]+$/);
+    assert.match(followUp.url, /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/);
+    for (const key of ['url', 'price_id', 'product_id']) assert.notEqual(entry[key], followUp[key], key);
+    const purchase = page.match(/<div class="get-started follow-up-purchase">[\s\S]*?<\/div>/)?.[0];
+    assert(purchase, 'Missing implementation checkout');
+    const checkoutLinks = block => anchors(block).map(a => a.href).filter(url => url.startsWith('https://buy.stripe.com/'));
+    assert.deepEqual(checkoutLinks(page.replace(purchase, '')), [entry.url, entry.url], 'Both primary CTAs buy only the initial assessment');
+    assert.deepEqual(checkoutLinks(purchase), [followUp.url], 'Implementation has its own purchase path');
+    assert(anchors(purchase).some(a => a.href === followUp.terms_url));
+    assert.match(text(purchase), /scope.*before paying/i);
+    assert.match(copy, /one-time/i);
     assert(copy.includes(`Pay for the initial assessment`));
     assert(copy.includes(`${offer.minutes}-minute virtual assessment`) || copy.includes(`${offer.minutes}-minute virtual personal AI assessment`));
     assert.match(copy, /You can stop after the assessment/);
@@ -52,14 +71,15 @@ for (const offer of offers) {
       assert(text(block).includes('applicable tax'), `${route}: tax disclosure`);
     }
     const terms = await html('/terms/ai-consulting/');
-    const section = terms.split(`id="${offer.anchor}"`)[1]?.split('<h2')[0];
+    assert(anchors(page).some(a => a.href === '/terms/ai-consulting/#' + offer.slug));
+    const section = terms.split(`id="${offer.slug}"`)[1]?.split('<h2')[0];
     assert(section?.includes(offer.initial), 'Assessment terms agree with marketing');
     assert.match(text(section), /optional/);
   });
 }
 
 test('superseded prices and checkouts are absent from public offer pages', async () => {
-  for (const route of ['/', '/services/', '/services/personal-ai-session/', '/services/business-ai-assessment/', '/terms/ai-consulting/']) {
+  for (const route of ['/', '/services/', ...offers.map(o => `/services/${o.slug}/`), '/terms/ai-consulting/']) {
     const rendered = await html(route);
     assert(!rendered.includes('https://buy.stripe.com/14A28r3hqaVZ5iGeAl9Zm00'), route);
     assert(!rendered.includes('https://buy.stripe.com/8x23cv7xGc03h1ogIt9Zm01'), route);
@@ -76,7 +96,7 @@ test('Homepage leads to computer help, AI consulting, the series and the blog', 
   assert.match(await html('/'), /<title>Keegoid<\/title>/);
   const home = main(await html('/'));
   const destinations = anchors(home).map(link => link.href);
-  for (const route of ['/services/guilt-free-it/', '/ai/', '/longevity/']) {
+  for (const route of ['/services/guilt-free-it/', '/ai/', '/services/ai-for-quotes/', '/longevity/']) {
     assert(destinations.includes(route), `Missing homepage path to ${route}`);
   }
   assert.match(home, /id="notes"/);
@@ -93,7 +113,7 @@ test('Homepage leads to computer help, AI consulting, the series and the blog', 
   for (const post of posts) assert(main(await html(post)).includes('href="/#notes"'), post);
 });
 
-test('AI guide leads to both assessments and scoped implementation, series to free signup', async () => {
+test('AI guide leads to all assessments and scoped implementation, series to free signup', async () => {
   const guide = anchors(main(await html('/ai/')));
   for (const slug of [...offers.map(offer => offer.slug), 'ai-implementation']) {
     assert(guide.some(link => link.href === `/services/${slug}/`), slug);
@@ -143,6 +163,7 @@ test('Computer care and backups precede the AI services on the Services listing'
     '/services/backups/',
     '/services/personal-ai-session/',
     '/services/business-ai-assessment/',
+    '/services/ai-for-quotes/',
     '/services/ai-implementation/',
   ];
   const page = await html('/services/');
@@ -306,6 +327,7 @@ const spanish = {
   '/ai/': '/es/ia/',
   '/services/': '/es/servicios/',
   '/services/business-ai-assessment/': '/es/servicios/evaluacion-ia-empresas/',
+  '/services/ai-for-quotes/': '/es/servicios/ia-para-cotizaciones/',
   '/services/personal-ai-session/': '/es/servicios/evaluacion-ia-personal/',
   '/services/ai-implementation/': '/es/servicios/implementacion-ia/',
   '/services/guilt-free-it/': '/es/servicios/soporte-informatico/',
@@ -353,7 +375,7 @@ test('All translations link both ways in HTML and both sitemaps', async () => {
   }
 });
 
-test('Spanish pages lead with business AI and preserve local links, including terms and fragments', async () => {
+test('Spanish pages lead with AI for Quotes and preserve local links, including terms and fragments', async () => {
   for (const path of Object.values(spanish)) {
     const page = await html(path);
     assert.doesNotMatch(page, /buy\.stripe\.com|checkout\.stripe\.com|<form\b/i, path);
@@ -364,7 +386,7 @@ test('Spanish pages lead with business AI and preserve local links, including te
     for (const href of destinations) assert(!Object.hasOwn(spanish, href), path + ' should link to ' + spanish[href]);
     if (['/es/', '/es/ia/', '/es/servicios/'].includes(path)) {
       const first = destinations.find(href => href.startsWith('/es/servicios/'));
-      assert.equal(first, spanish['/services/business-ai-assessment/'], path);
+      assert.equal(first, spanish['/services/ai-for-quotes/'], path);
     }
     for (const { href } of anchors(page)) {
       if (!href.startsWith('/') && !href.startsWith('#')) continue;
@@ -375,31 +397,58 @@ test('Spanish pages lead with business AI and preserve local links, including te
   }
 });
 
-test('AI for Quotes and Custom AI Projects stay distinct across both customer journeys', async () => {
-  for (const [es, assessment, project] of [
-    [false, 'AI for Quotes', 'Custom AI Projects'],
-    [true, 'IA para cotizaciones', 'Proyectos de IA a medida'],
+test('Business assessments, quote preparation and custom projects stay distinct in both languages', async () => {
+  for (const [es, assessment, quoting, project] of [
+    [false, 'Business AI Assessment', 'AI for Quotes', 'Custom AI Projects'],
+    [true, 'Evaluación de IA para empresas', 'IA para cotizaciones', 'Proyectos de IA a medida'],
   ]) {
     const route = path => es ? spanish[path] : path;
-    const quotePath = route('/services/business-ai-assessment/');
+    const businessPath = route('/services/business-ai-assessment/');
+    const quotePath = route('/services/ai-for-quotes/');
     const projectPath = route('/services/ai-implementation/');
+    const business = main(await html(businessPath));
     const quote = main(await html(quotePath));
     const build = main(await html(projectPath));
     const guide = main(await html(route('/ai/')));
     const catalog = main(await html(route('/services/')));
-    for (const [path, label, detail] of [[quotePath, assessment, quote], [projectPath, project, build]]) {
+    const terms = main(await html(route('/terms/ai-consulting/')));
+    const services = [
+      [businessPath, assessment, business, es ? 'IA para empresas' : assessment],
+      [quotePath, quoting, quote],
+      [projectPath, project, build],
+    ];
+    for (const [path, label, detail, shortLabel = label] of services) {
       assert(detail.includes('<p class="service-name">' + label + '</p>'), path);
-      for (const section of [guide, catalog, quote, build]) {
+      for (const section of [guide, catalog]) {
         assert(anchors(section).some(a => a.href === path && a.label.includes(label)), path);
       }
+      for (const page of [business, quote, build]) {
+        const nav = page.match(/<nav class="service-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+        assert(anchors(nav).some(a => a.href === path && a.label === shortLabel), path);
+      }
     }
+    const featured = anchors(main(await html(route('/'))))[0];
+    assert.equal(featured.href, quotePath);
+    assert(featured.label.includes(quoting));
+    for (const [slug, path, price] of [['business-ai-assessment', businessPath, '$250'], ['ai-for-quotes', quotePath, '$125']]) {
+      const section = terms.split('id="' + slug + '"')[1]?.split('<h2')[0] ?? '';
+      assert(section.includes(price) && anchors(section).some(a => a.href === path), path);
+      assert(anchors(guide).some(a => a.href === path && a.label.includes(price)), path);
+    }
+    const headline = page => text(page.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '');
+    assert(headline(business) && headline(quote));
+    assert.notEqual(headline(business), headline(quote));
+    assert(!text(quote).includes('$250') && !text(business).includes('$125'));
+    assert.match(text(business), es ? /plan breve/i : /short plan/i);
+    assert.match(text(quote), es ? /plantilla reutilizable/i : /reusable quote template/i);
+    assert.match(text(quote), es ? /instrucciones de seguimiento/i : /follow-up instructions/i);
     assert.match(text(quote), es ? /Tú fijas el precio|Tú decides el precio/ : /You set the price/);
     assert.match(text(quote), es ? /\[tu precio\]/ : /\[your price\]/);
     assert.doesNotMatch(build, /buy\.stripe\.com/);
     assert.match(text(build), /\$2,500–\$5,000/);
     if (!es) {
-      assert.match(text(quote), /Business AI Assessment — Initial/);
-      assert.match(text(quote), /Business AI — Small Workflow Follow-up/);
+      assert.doesNotMatch(text(quote), /Business AI Assessment — Initial/);
+      for (const page of [business, quote]) assert.match(text(page), /Business AI — Small Workflow Follow-up/);
     }
   }
 });
@@ -419,13 +468,21 @@ test('Spanish service terms preserve the cancellation, refund and renewal condit
   assert.match(text(panel), /se renuevan automáticamente.*cancelar en cualquier momento.*período pagado.*No reembolsamos.*exige la ley/);
 });
 
-test('Business inquiries ask about the task and live language without sending customer data', async () => {
-  const page = main(await html(spanish['/services/business-ai-assessment/']));
-  assert.equal([...page.matchAll(/<blockquote lang="en">/g)].length, 2);
-  assert.match(text(page), /sin incluir datos de clientes/);
-  for (const [, href] of page.matchAll(/<a class="button" href="([^"]+)"/g)) {
-    const prompt = new URL(href.replaceAll('&amp;', '&')).searchParams.get('body');
-    assert.match(prompt, /tarea.*veces por semana.*prefiero hablar.*antes de pagar/s);
+test('Spanish inquiries distinguish quote preparation from general business tasks before payment', async () => {
+  for (const path of ['/services/ai-for-quotes/', '/services/business-ai-assessment/']) {
+    const page = main(await html(spanish[path]));
+    const quoting = path === '/services/ai-for-quotes/';
+    if (quoting) assert.equal([...page.matchAll(/<blockquote lang="en">/g)].length, 2);
+    assert.match(text(page), /sin incluir datos de clientes/);
+    const buttons = [...page.matchAll(/<a class="button" href="([^"]+)"/g)];
+    assert.equal(buttons.length, 2, path);
+    for (const [, href] of buttons) {
+      const params = new URL(href.replaceAll('&amp;', '&')).searchParams;
+      assert.match(params.get('subject'), quoting ? /^\[ES\] IA para cotizaciones/ : /^\[ES\] Evaluación de IA para empresas/);
+      const prompt = params.get('body');
+      assert.match(prompt, /tarea.*veces por semana.*prefiero hablar.*antes de pagar/s);
+      assert.equal(/cotiza/i.test(prompt), quoting, path);
+    }
   }
 });
 

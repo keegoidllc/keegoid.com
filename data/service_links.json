@@ -18,7 +18,7 @@
     "url": "https://buy.stripe.com/4gM14n5py8NReTgeAl9Zm02",
     "product_id": "prod_VRAPXPnghGZexF",
     "price_id": "price_1UQI4wDyALpXcTEqLSkCtxuH",
-    "note": "Stripe lists AI for Quotes as “Business AI Assessment — Initial”. This pays for the assessment only. Email support@keegoid.com after payment to schedule. Implementation is optional and sold separately.",
+    "note": "Stripe lists this session as “Business AI Assessment — Initial”. Email support@keegoid.com after payment to schedule. Implementation is optional and sold separately.",
     "follow_up": {
       "url": "https://buy.stripe.com/4gM5kD4lufcfeTgcsd9Zm03",
       "product_id": "prod_VRAQQhZYFH2YDD",
@@ -38,5 +38,12 @@
     "url": "",
     "product_id": "prod_VFWaA9aTYEGtBv",
     "price_id": "price_1UF1XjDyALpXcTEqY9iXAhDX"
+  },
+  "ai-for-quotes": {
+    "url": "https://buy.stripe.com/6oU14nf08d478uScsd9Zm07",
+    "product_id": "prod_VnweGDCZLul3g7",
+    "price_id": "price_1UmKpdDyALpXcTEqrPHQfWS7",
+    "note": "This payment covers AI for Quotes only. Email support@keegoid.com after payment to schedule your session in English. Implementation is optional and sold separately.",
+    "follow_up_service": "business-ai-assessment"
   }
 }

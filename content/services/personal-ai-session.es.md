@@ -45,4 +45,4 @@ La evaluación cuesta **$100 USD más los impuestos aplicables** y se paga por a
 
 Por **$150 USD más los impuestos aplicables**, en una compra aparte, te ayudamos a poner en práctica el uso personal de IA que acordemos. Antes de pagar, definimos por escrito el alcance, qué te entregaremos, los criterios de aceptación, los plazos y las condiciones de cancelación y reembolso.
 
-Para preparar presupuestos para tus clientes, consulta [IA para cotizaciones](/es/servicios/evaluacion-ia-empresas/). Si quieres conectar las herramientas de tu equipo, explora [Proyectos de IA a medida](/es/servicios/implementacion-ia/).
+Para preparar presupuestos para tus clientes, consulta [IA para cotizaciones](/es/servicios/ia-para-cotizaciones/). Para evaluar otra tarea de tu negocio, elige [IA para empresas](/es/servicios/evaluacion-ia-empresas/). Si quieres conectar las herramientas de tu equipo, explora [Proyectos de IA a medida](/es/servicios/implementacion-ia/).

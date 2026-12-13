@@ -1,3 +1,6 @@
+destination = "/services/ai-for-quotes"
+action = "Explore AI for Quotes"
+
 [[routes]]
 title = "Get computer help"
 summary = "Remote support and regular maintenance for home or work. Ask the small questions, too."
@@ -7,7 +10,7 @@ image = "hood-canal-shore"
 
 [[routes]]
 title = "Put AI to work"
-summary = "Bring one task you’re tired of repeating. We’ll figure out where AI can save you time."
+summary = "Compare a personal session, a business assessment, help preparing quotes and a custom build."
 action = "Compare AI sessions"
 destination = "/ai"
 image = "hurricane-ridge"

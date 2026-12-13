@@ -18,8 +18,8 @@
       {{ if not $service }}{{ errorf "Unknown AI service %q" .service }}{{ end }}
       <a class="choice" aria-labelledby="choice-{{ $i }} choice-action-{{ $i }}" href="{{ $service.RelPermalink }}">
         <div>
-          <p class="kicker">{{ $service.Title }}</p>
-          <h2 id="choice-{{ $i }}">{{ .heading }}</h2>
+          <p class="kicker">{{ .heading }}</p>
+          <h2 id="choice-{{ $i }}">{{ $service.Title }}</h2>
         </div>
         <div>
           <p>{{ .summary }}</p>
