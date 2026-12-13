@@ -3,7 +3,7 @@
 <main class="page" id="main-content" tabindex="-1">
   <nav class="service-nav" aria-label="{{ i18n "serviceNavigation" }}">
     {{ $current := . }}
-    {{ range (where .Site.RegularPages "Section" "services").ByWeight }}<a href="{{ .RelPermalink }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}
+    {{ range (where .Site.RegularPages "Section" "services").ByWeight }}<a href="{{ .RelPermalink }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>{{ end }}
   </nav>
   <article>
     <header class="service-hero">

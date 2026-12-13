@@ -4,6 +4,7 @@ landscape_art = "hood-canal-shore"
 outputs = ["HTML"]
 slug = "evaluacion-ia-empresas"
 title = "Evaluación de IA para empresas"
+linkTitle = "IA para empresas"
 weight = 5
 eyebrow = "Para pequeños negocios bilingües"
 headline = "¿Te piden cotizaciones en dos idiomas?"

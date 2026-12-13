@@ -6,6 +6,8 @@ description = "Qué incluye la consultoría de inteligencia artificial de Keegoi
 outputs = ["HTML"]
 +++
 
+Esta página es una traducción de las condiciones originales en inglés. Puedes leerlas con el enlace «English» al principio de la página. El pago y la facturación se gestionan en inglés.
+
 ## Evaluación de IA para uso personal {#personal-ai-session}
 
 **$100 USD más los impuestos aplicables, con pago por adelantado.** Incluye la preparación, una evaluación virtual de 60 minutos, una demostración de cómo podrías usar la IA para alcanzar tus objetivos y una guía de consulta. Puedes contratar solo la evaluación. La implementación es opcional y se compra por separado.

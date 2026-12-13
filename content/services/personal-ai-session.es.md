@@ -4,6 +4,7 @@ landscape_art = "hurricane-ridge"
 outputs = ["HTML"]
 slug = "evaluacion-ia-personal"
 title = "Evaluación personal de IA"
+linkTitle = "IA personal"
 weight = 15
 eyebrow = "Para tu día a día"
 headline = "Prueba la IA con una tarea tuya."

@@ -4,6 +4,7 @@ landscape_art = "sol-duc-river"
 outputs = ["HTML"]
 slug = "implementacion-ia"
 title = "Implementación de IA"
+linkTitle = "Proyectos de IA"
 weight = 10
 eyebrow = "Proyectos a medida"
 headline = "Integra la IA en tu negocio."

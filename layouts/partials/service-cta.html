@@ -1,7 +1,7 @@
 {{ $entry := index hugo.Data.service_links .File.TranslationBaseName }}
 {{ $url := partial "inquiry-url.html" (dict "subject" .Params.cta_subject "body" .Params.cta_body) }}
 {{ $note := .Params.cta_note }}
-{{ if and (eq .Language.Lang "en") (not .Params.inquiry_only) $entry $entry.url }}
+{{ if and (eq .Language.Lang "en") $entry $entry.url }}
   {{ if not (findRE `^https://buy\.stripe\.com/[A-Za-z0-9]+$` $entry.url) }}{{ errorf "Invalid Stripe checkout URL for %s" .File.TranslationBaseName }}{{ end }}
   {{ $url = $entry.url }}
   {{ $note = $entry.note | default "Continue to Stripe to prepay for this service. After payment, contact support@keegoid.com for next steps." }}

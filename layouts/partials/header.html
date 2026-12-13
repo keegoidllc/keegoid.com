@@ -20,12 +20,7 @@
       <a href="{{ "" | relURL }}#notes">{{ i18n "notes" }}</a>
       {{ end }}
     </nav>
-    {{ $email := "mailto:support@keegoid.com" }}
-    {{ if or .IsHome (and (eq .Language.Lang "es") (or (eq .Section "services") (eq .Layout "ai"))) }}
-      {{ $subject := .Params.cta_subject | default (i18n "helpSubject") }}
-      {{ $email = partial "inquiry-url.html" (dict "subject" $subject "body" .Params.cta_body) }}
-    {{ end }}
-    <a class="mail" aria-label="{{ i18n "contact" }}" href="{{ $email }}">
+    <a class="mail" aria-label="{{ i18n "contact" }}" href="{{ partial "contact-url.html" . }}">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
       <span>{{ i18n "contact" }}</span>
     </a>

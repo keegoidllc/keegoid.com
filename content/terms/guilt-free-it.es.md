@@ -6,6 +6,8 @@ description = "Qué cubre Guilt-Free IT y cómo funcionan la facturación mensua
 outputs = ["HTML"]
 +++
 
+Esta página es una traducción de las condiciones originales en inglés. Puedes leerlas con el enlace «English» al principio de la página. El pago y la facturación se gestionan en inglés.
+
 Estas condiciones se aplican a las suscripciones nuevas de Guilt-Free IT. Si ya eres cliente, se mantienen las condiciones que acordaste.
 
 Keegoid LLC ofrece soporte remoto para resolver problemas cotidianos, responder preguntas y hacer el mantenimiento habitual de computadoras con Windows, macOS o Linux. El soporte incluido en el plan no tiene tarifa por hora.

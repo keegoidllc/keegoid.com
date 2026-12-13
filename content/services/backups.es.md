@@ -3,6 +3,7 @@ content_offer = "reserved"
 outputs = ["HTML"]
 slug = "copias-de-seguridad"
 title = "Copias de seguridad"
+linkTitle = "Copias de seguridad"
 weight = 25
 eyebrow = "Servicio opcional de Guilt-Free IT"
 headline = "Aprende a recuperar tus archivos antes de perderlos."

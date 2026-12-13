@@ -73,6 +73,7 @@ test('superseded prices and checkouts are absent from public offer pages', async
 });
 
 test('Homepage leads to computer help, AI consulting, the series and the blog', async () => {
+  assert.match(await html('/'), /<title>Keegoid<\/title>/);
   const home = main(await html('/'));
   const destinations = anchors(home).map(link => link.href);
   for (const route of ['/services/guilt-free-it/', '/ai/', '/longevity/']) {
@@ -341,6 +342,9 @@ test('Spanish pages lead with business AI and preserve local links, including te
   for (const path of Object.values(spanish)) {
     const page = await html(path);
     assert.doesNotMatch(page, /buy\.stripe\.com|checkout\.stripe\.com|<form\b/i, path);
+    for (const { href } of anchors(page.replace(/<main\b[\s\S]*?<\/main>/, ''))) {
+      if (href.startsWith('mailto:')) assert.match(new URL(href).searchParams.get('subject') ?? '', /^\[ES\] .+/, path);
+    }
     const destinations = anchors(main(page)).map(a => a.href.split('#')[0]);
     for (const href of destinations) assert(!Object.hasOwn(spanish, href), path + ' should link to ' + spanish[href]);
     if (['/es/', '/es/ia/', '/es/servicios/'].includes(path)) {
@@ -354,6 +358,21 @@ test('Spanish pages lead with business AI and preserve local links, including te
       if (id) assert(target.includes(`id="${decodeURIComponent(id)}"`), `${path} → ${href}`);
     }
   }
+});
+
+test('Spanish service terms preserve the cancellation, refund and renewal conditions', async () => {
+  const ai = text(main(await html(spanish['/terms/ai-consulting/'])));
+  const care = text(main(await html(spanish['/terms/guilt-free-it/'])));
+  for (const copy of [ai, care]) assert.match(copy, /condiciones originales en inglés.*facturación se gestionan en inglés/);
+  assert.match(ai, /Si cancelas antes de que comience.*reembolso completo/);
+  assert.match(ai, /Si Keegoid cancela y no aceptas otro horario.*devolveremos el pago/);
+  assert.match(ai, /oferta anterior.*se mantienen el alcance y las condiciones/);
+  assert.match(care, /se renueva automáticamente.*hasta que lo canceles/);
+  assert.match(care, /cancelar la renovación automática en cualquier momento.*antes del próximo cobro/);
+  assert.match(care, /continúa hasta el final del mes o del año que pagaste/);
+  assert.match(care, /no ofrecemos reembolsos parciales.*reembolsos que exige la ley/i);
+  const panel = main(await html(spanish['/services/guilt-free-it/'])).split('id="gfit-contact"')[0];
+  assert.match(text(panel), /se renuevan automáticamente.*cancelar en cualquier momento.*período pagado.*No reembolsamos.*exige la ley/);
 });
 
 test('Business inquiries ask about the task and live language without sending customer data', async () => {
