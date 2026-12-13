@@ -21,7 +21,7 @@ The initial assessment is a separate purchase. The implementation follow-up belo
 
 ## AI for Quotes {#ai-for-quotes}
 
-**$125 USD plus applicable tax, prepaid.** This separate 90-minute virtual assessment focuses on preparing customer quotes. It includes intake, a demonstration using a sample request, a reusable quote template and follow-up instructions. The session is in English. You can draft quotes in English or Spanish. You set the price and approve the scope and wording before sending a quote.
+**$125 USD plus applicable tax, prepaid.** This separate 45-minute virtual assessment focuses on preparing customer quotes. It includes intake, a demonstration using one sample request, a reusable quote template and follow-up instructions. The session is in English. You can draft quotes in English or Spanish. You set the price and approve the scope and wording before sending a quote.
 
 You can book this session on its own. The business implementation follow-up is optional and sold separately.
 

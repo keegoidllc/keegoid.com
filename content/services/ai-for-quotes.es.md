@@ -6,16 +6,16 @@ slug = "ia-para-cotizaciones"
 title = "IA para cotizaciones"
 linkTitle = "IA para cotizaciones"
 weight = 5
-eyebrow = "Evaluación de 90 minutos · Negocios bilingües"
+eyebrow = "Evaluación de 45 minutos · Negocios bilingües"
 headline = "¿Qué falta para dar un precio?"
 intro = "Aprende a detectar los datos que faltan en una solicitud y a redactar una cotización en español o inglés. Tú fijas el precio y apruebas la cotización antes de enviarla."
 price = "$125"
 price_detail = "USD más impuestos aplicables · Pagos únicos por separado"
-format = "Sesión virtual de 90 minutos, plantilla reutilizable e instrucciones de seguimiento"
-summary = "Prepara cotizaciones en español o inglés. En 90 minutos practicamos con una solicitud de ejemplo. Te llevas una plantilla reutilizable e instrucciones de seguimiento."
-description = "IA para cotizaciones en español o inglés. Evaluación de 90 minutos por $125 USD e implementación opcional por $500 USD, más impuestos aplicables."
+format = "Sesión virtual de 45 minutos, plantilla reutilizable e instrucciones de seguimiento"
+summary = "Prepara cotizaciones en español o inglés. En 45 minutos practicamos con una solicitud de ejemplo. Te llevas una plantilla reutilizable e instrucciones de seguimiento."
+description = "IA para cotizaciones en español o inglés. Evaluación de 45 minutos por $125 USD e implementación opcional por $500 USD, más impuestos aplicables."
 cta_label = "Consultar sobre mis cotizaciones"
-cta_subject = "[ES] IA para cotizaciones · Evaluación de 90 minutos"
+cta_subject = "[ES] IA para cotizaciones · Evaluación de 45 minutos"
 cta_body = "Hola, Keegan. Me interesa la evaluación de IA para cotizaciones.\r\n\r\nAl preparar una cotización, la tarea que más tiempo me lleva es…\r\nLa hago aproximadamente… veces por semana.\r\nPara la sesión en vivo prefiero hablar en…\r\n\r\n¿Podemos confirmar el idioma antes de pagar?"
 cta_note = "Escribe en español sin incluir datos de clientes ni información confidencial. La sesión es en inglés. Confirmaremos el idioma antes de que pagues."
 terms_url = "/es/condiciones/consultoria-ia/#ai-for-quotes"
@@ -64,7 +64,7 @@ Tú revisas el trabajo incluido, los materiales y el precio. Solo tú apruebas l
 
 ## Qué incluye la evaluación
 
-Antes de reunirnos, identificamos qué parte de la cotización te lleva más tiempo. En la **sesión virtual de 90 minutos** vemos una demostración y comparamos lo que haces hoy con lo que tendrías que revisar si usaras IA.
+Antes de reunirnos, identificamos qué parte de la cotización te lleva más tiempo. En la **sesión virtual de 45 minutos** trabajamos con una sola solicitud de ejemplo. Te mostramos cómo usar la IA para pedir los datos que faltan y preparar un borrador. Luego adaptamos la plantilla a tu negocio y practicamos cómo dar seguimiento a la cotización.
 
 Recibes una **plantilla reutilizable de cotización** con espacio para detallar el trabajo, los materiales, las exclusiones y el precio que tú fijas. También recibes **instrucciones de seguimiento** para responder preguntas o volver a contactar al cliente. Por ejemplo, si ya le enviaste la cotización y aún no te responde, puedes adaptar este mensaje.
 
