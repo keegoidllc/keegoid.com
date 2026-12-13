@@ -276,6 +276,9 @@ a:hover span[aria-hidden] {
   color: var(--brand);
 }
 .longevity .quiet a {
+  display: block;
+  width: fit-content;
+  margin-top: 0.35rem;
   color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 0.18em;
