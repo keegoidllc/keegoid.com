@@ -10,18 +10,18 @@ action = "Ver IA para cotizaciones"
 destination = "/services/ai-for-quotes"
 
 [[routes]]
-title = "Consultoría de IA"
-summary = "Compara las sesiones personales, la evaluación para empresas, la preparación de cotizaciones y los proyectos a medida."
-action = "Comparar opciones de IA"
-destination = "/ai"
-image = "hurricane-ridge"
-
-[[routes]]
 title = "Soporte informático"
 summary = "Ayuda a distancia y mantenimiento para las computadoras de tu casa o negocio. También puedes añadir copias de seguridad."
 action = "Conocer Guilt-Free IT"
 destination = "/services/guilt-free-it"
 image = "hood-canal-shore"
+
+[[routes]]
+title = "Consultoría de IA"
+summary = "Compara las sesiones personales, la evaluación para empresas, la preparación de cotizaciones y los proyectos a medida."
+action = "Comparar opciones de IA"
+destination = "/ai"
+image = "hurricane-ridge"
 
 [[routes]]
 title = "Ciencia y longevidad"

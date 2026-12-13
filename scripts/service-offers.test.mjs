@@ -165,22 +165,23 @@ test('Landing pages distinguish both GitHub profiles and leave purchases on serv
   }
 });
 
+const serviceOrder = [
+  '/services/guilt-free-it/',
+  '/services/backups/',
+  '/services/personal-ai-session/',
+  '/services/business-ai-assessment/',
+  '/services/ai-for-quotes/',
+  '/services/ai-implementation/',
+];
+
 test('Computer care and backups precede the AI services on the Services listing', async () => {
-  const expected = [
-    '/services/guilt-free-it/',
-    '/services/backups/',
-    '/services/personal-ai-session/',
-    '/services/business-ai-assessment/',
-    '/services/ai-for-quotes/',
-    '/services/ai-implementation/',
-  ];
   const page = await html('/services/');
   const cards = [...page.matchAll(/<article class="service-card">[\s\S]*?<h3><a href="([^"]+)"/g)];
-  assert.deepEqual(cards.map(match => match[1]), expected);
+  assert.deepEqual(cards.map(match => match[1]), serviceOrder);
   // A missing front matter summary would turn into an automatic excerpt in Hugo.
   // Check the generated cards against the authored summaries on both build versions.
   const summaries = [...page.matchAll(/<article class="service-card">[\s\S]*?<p class="card-summary">([^<]*)<\/p>/g)];
-  for (const [index, path] of expected.entries()) {
+  for (const [index, path] of serviceOrder.entries()) {
     const source = await readFile(resolve(root, 'content', path.slice(1, -1) + '.md'), 'utf8');
     const summary = source.match(/^summary = "(.+)"$/m)?.[1];
     assert(summary, path + ' needs an explicit summary');
@@ -388,6 +389,36 @@ const spanish = {
   '/longevity/': '/es/longevity/',
   '/terms/longevity/': '/es/terms/longevity/',
 };
+
+test('Main navigation and homepage shortcuts keep the same order in both languages', async () => {
+  const pairs = { ...spanish, '/account/': '/es/cuenta/' };
+  for (const es of [false, true]) {
+    const local = path => es ? pairs[path] : path;
+    const topics = ['/services/guilt-free-it/', '/ai/', '/services/', '/longevity/'].map(local);
+    const account = local('/account/');
+    for (const [enPath, esPath] of Object.entries(pairs)) {
+      const [path, alternate] = es ? [esPath, enPath] : [enPath, esPath];
+      const header = (await html(path)).match(/<header class="site-top">[\s\S]*?<\/header>/)?.[0] ?? '';
+      const links = anchors(header).map(a => a.href);
+      assert.deepEqual(links.slice(0, -1), [local('/'), alternate, ...topics, local('/') + '#notes', account], path);
+      assert(links.at(-1).startsWith('mailto:'), path);
+      const current = anchors((header.match(/<a\b[^>]*aria-current="page"[^>]*>[\s\S]*?<\/a>/g) ?? []).join(''));
+      assert.deepEqual(current.map(a => a.href), [...topics, account].filter(href => href === path), path);
+    }
+    const shortcuts = main(await html(local('/'))).match(/<section[^>]*id="home-services"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.deepEqual(anchors(shortcuts).map(a => a.href.split('#')[0]), topics.filter(path => path !== local('/services/')));
+  }
+});
+
+test('All service menus keep the same order regardless of catalog promotions', async () => {
+  for (const paths of [serviceOrder, serviceOrder.map(path => spanish[path])]) {
+    for (const path of paths) {
+      const nav = main(await html(path)).match(/<nav class="service-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+      assert.deepEqual(anchors(nav).map(a => a.href), paths, path);
+      assert(nav.includes('href="' + path + '" aria-current="page"'), path);
+    }
+  }
+});
 
 test('All translations link both ways in HTML and both sitemaps', async () => {
   const origin = 'https://keegoid.com';
