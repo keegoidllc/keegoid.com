@@ -275,6 +275,11 @@ a:hover span[aria-hidden] {
 .rows a span {
   color: var(--brand);
 }
+.longevity .quiet a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 .button {
   background: var(--brand);
   color: white;

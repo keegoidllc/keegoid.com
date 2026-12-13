@@ -102,6 +102,25 @@ test('AI guide leads to both assessments and scoped implementation, series to fr
   assert(series.some(link => link.href === signup && /\bfree\b/i.test(link.label)), 'Free Substack signup');
 });
 
+test('Free newsletter signup leads to publication terms and reader privacy', async () => {
+  const route = '/terms/longevity/';
+  const series = anchors(main(await html('/longevity/')));
+  const signup = 'https://longevityreconsidered.substack.com/subscribe';
+  const subscriptionLinks = series.map(link => link.href).filter(href => href === signup || href === route);
+  assert.deepEqual(subscriptionLinks, [signup, route, signup, route]);
+  assert(anchors(main(await html('/terms/'))).some(link => link.href === route));
+
+  const terms = main(await html(route));
+  const links = anchors(terms).map(link => link.href);
+  assert.match(terms, /id="privacy"/);
+  for (const href of ['#privacy', 'mailto:support@keegoid.com', 'https://substack.com/tos', 'https://substack.com/privacy']) {
+    assert(links.includes(href), href);
+  }
+  assert.match(text(terms), /Subscribing is free/);
+  assert.match(text(terms), /first three issues.*will remain free/i);
+  assert.doesNotMatch(terms, /buy\.stripe\.com|checkout\.stripe\.com|<form\b|\$\d/i);
+});
+
 test('Landing pages distinguish both GitHub profiles and leave purchases on service pages', async () => {
   for (const route of ['/', '/ai/', '/longevity/']) {
     const page = await html(route);

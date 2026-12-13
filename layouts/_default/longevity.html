@@ -6,7 +6,7 @@
       <h1 id="title">Longevity,<br><em>Reconsidered</em></h1>
       <p class="lead">{{ .Params.intro }}</p>
       <a class="button" href="{{ .Params.subscribe_url }}">Subscribe free on Substack <span aria-hidden="true">↗</span></a>
-      <p class="quiet">{{ .Params.status }}</p>
+      <p class="quiet">{{ .Params.status }} <a href="{{ relref . "/terms/longevity" }}">Subscription terms &amp; privacy</a></p>
     </div>
     <figure>
       {{ partial "home-scene.html" (dict "hero" true "name" "lake-crescent-ferns" "alt" "A pencil illustration of Lake Crescent through a stand of evergreens") }}
@@ -38,7 +38,7 @@
     <div class="copy">
       {{ .Content }}
       <a class="action" href="{{ .Params.subscribe_url }}">Get the free newsletter <span aria-hidden="true">↗</span></a>
-      <p class="quiet">An AI-assisted educational series by Keegan Mullaney. For research and discussion only. For medical advice, consult your clinician.</p>
+      <p class="quiet">An AI-assisted educational series by Keegan Mullaney. For research and discussion only. For medical advice, consult your clinician. <a href="{{ relref . "/terms/longevity" }}">Subscription terms &amp; privacy</a></p>
     </div>
   </section>
 </main>

@@ -1,12 +1,13 @@
 +++
 content_offer = "reserved"
 title = "Scope & terms"
-description = "Service scope, prices, and terms for Keegoid LLC services."
+description = "What Keegoid LLC services and publications include, how payments work, and how we handle newsletter subscriber information."
 outputs = ["HTML"]
 +++
 
-Choose the service you are considering to read its scope and payment details.
+Find out what’s included in our services and publications, how payments work, and what you can expect from us.
 
 - [AI consulting: sessions, assessments, and implementations](/terms/ai-consulting/)
 - [Guilt-Free IT for Computers: existing service terms](/terms/guilt-free-it/)
+- [Longevity, Reconsidered — subscription, editorial standards and privacy](/terms/longevity/)
 - [Website code and content licensing](/terms/licensing/)
