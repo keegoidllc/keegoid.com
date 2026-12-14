@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -417,6 +418,57 @@ test('All service menus keep the same order regardless of catalog promotions', a
       assert.deepEqual(anchors(nav).map(a => a.href), paths, path);
       assert(nav.includes('href="' + path + '" aria-current="page"'), path);
     }
+  }
+});
+
+test('Service benefits fill the column beside pricing and stack below it on phones', {
+  skip: process.env.KEEGOID_VERIFY_LAYOUT !== '1',
+}, async () => {
+  const { chromium } = createRequire(import.meta.url)('playwright');
+  const browser = await chromium.launch({ channel: 'chrome' });
+  try {
+    const page = await browser.newPage();
+    const origin = 'https://keegoid.com';
+    // Render the built HTML, fonts, CSS and calculator without network access.
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== origin) return route.abort();
+      const file = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
+      return route.fulfill({ path: resolve(output, '.' + file) });
+    });
+    for (const path of serviceOrder.flatMap(en => [en, spanish[en]])) {
+      await page.goto(origin + path);
+      for (const width of [320, 390, 800, 801, 820, 1280]) {
+        const context = path + ' at ' + width;
+        await page.setViewportSize({ width, height: 900 });
+        const layout = await page.evaluate(async () => {
+          await document.fonts.ready;
+          const box = selector => document.querySelector(selector)?.getBoundingClientRect().toJSON();
+          return {
+            intro: box('.hero-intro'), price: box('.price-panel'),
+            benefits: box('.benefit-grid'), last: box('.benefit-grid > :last-child'),
+            cycle: box('.care-cycle'), estimate: box('#gfit-estimate'),
+            overflow: document.documentElement.scrollWidth > innerWidth,
+          };
+        });
+        const { intro, price, benefits, last, cycle, estimate, overflow } = layout;
+        assert(!overflow, context);
+        if (cycle) {
+          assert(estimate?.height > 0, context);
+          assert(cycle.top >= price.bottom, context);
+        }
+        if (width <= 800) {
+          assert(price.top >= intro.bottom && benefits.top >= (cycle ?? price).bottom, context);
+        } else {
+          assert(benefits.right <= price.left && benefits.top < price.bottom, context);
+          // A large empty tail under the final benefit was most visible on Spanish IT.
+          assert(price.bottom - last.bottom < 150, context);
+          if (cycle) assert(cycle.top >= benefits.bottom, context);
+        }
+      }
+    }
+  } finally {
+    await browser.close();
   }
 });
 
