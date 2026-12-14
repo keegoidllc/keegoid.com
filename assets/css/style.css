@@ -460,6 +460,9 @@ code {
   .wide-heading { grid-template-rows:auto auto 1fr; }
   .wide-heading .price-panel { grid-row:2 / span 2; }
   .benefit-grid { align-self:stretch; align-content:space-evenly; }
+  /* Leave room for both calculator options in Spanish. The cycle spans the full row below. */
+  .service-overview:has(.gfit-preview) { grid-template-columns:minmax(0,1.3fr) minmax(min(22.5rem,50%),1fr); padding-bottom:0; }
+  .service-overview .care-cycle { grid-column:1/-1; order:1; }
 }
 .service-copy { max-width:46rem; margin-inline:auto; font-size:1.125rem; }
 .service-copy > h2:first-child { margin-top:2rem; }

@@ -103,6 +103,8 @@ The Notes section at `/#notes` links to dated posts and a pinned introduction. M
 
 Build with `hugo`, then run `node --test scripts/*.test.mjs`. Set `KEEGOID_PUBLIC_DIR` for a custom Hugo destination.
 
+For service layout changes, run `KEEGOID_VERIFY_LAYOUT=1 node --test scripts/service-offers.test.mjs` with Chrome and the `playwright` Node module available. This optional check renders local Hugo output at phone, tablet and desktop widths in both languages. It checks for gaps beside prices, overlapping sections and horizontal overflow.
+
 The Red Rising affiliate destination and existing tag are recorded in `data/affiliate_links.toml`. The tag was verified from the prior site's short-link redirect; no Amazon account settings changed. A disclosure appears near the beginning of the post and the footnote labels the Amazon link “paid link.” Qualifying purchases may earn commission; clicks alone do not. [Amazon's official disclosure guidance](https://affiliate-program.amazon.com/help/node/topic/GHQNZAU6669EZS98) and [Operating Agreement](https://affiliate-program.amazon.com/help/operating/agreement) provide the source requirements. Add the `amazon-disclosure` shortcode whenever using the `amazon-book` shortcode.
 
 The colored-pencil Olympic Peninsula drawings are original generated assets in `assets/images/olympic/`. Hugo serves responsive WebP derivatives; the source JPEGs are not loaded by the browser. A service page picks its scene with `landscape_art = "<name>"` in front matter (the file name without `.jpg`). The landing pages use the home-scene partial for responsive illustrations. Other pages retain the Lake Crescent footer band. The social card in `layouts/partials/head.html` combines the Hood Canal drawing and the Keegoid logo.

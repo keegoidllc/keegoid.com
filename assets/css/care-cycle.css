@@ -1,9 +1,3 @@
-/* Leave room for both plan options in the calculator, including Spanish. */
-@media (width > 800px) {
-  .service-overview { grid-template-columns:minmax(0,1.3fr) minmax(min(22.5rem,50%),1fr); padding-bottom:0; }
-  .service-overview .care-cycle { grid-column:1/-1; order:1; }
-}
-
 /* Clockwise from top left. The icons sit at (+/-108, +/-108) on the 360-unit ring. */
 .care-cycle {
   --ring:min(22rem,86vw);
