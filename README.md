@@ -91,7 +91,7 @@ The homepage leads to computer support, the AI guide and Longevity, Reconsidered
 
 Both homepages feature AI for Quotes, at `/services/ai-for-quotes/` and `/es/servicios/ia-para-cotizaciones/`. AI for Quotes ($125) and the Business AI Assessment ($250) have distinct Stripe products, prices and payment links in `data/service_links.json`. Only the optional $500 Workflow Implementation & Training service uses a shared checkout via `follow_up_service`.
 
-The Spanish homepage is at `/es/`. Edit its routes and featured example in `content/_index.es.md`. Hugo pairs translations by source filename. Spanish slugs and section permalinks produce `/es/ia/`, `/es/servicios/` and `/es/condiciones/`. Keep English and Spanish scope, prices, terms and `i18n/` strings in sync. Publish a matching translation for every indexable page and register both paths in the sitemap test. Notes are at `/es/#notes` and licensing at `/es/condiciones/licencias/`.
+The Spanish homepage is at `/es/`. Edit its routes and featured example in `content/_index.es.md`. Hugo pairs translations by source filename. Spanish slugs and section permalinks produce `/es/ia/`, `/es/servicios/` and `/es/condiciones/`. Keep English and Spanish scope, prices, terms and `i18n/` strings in sync. Publish a matching translation for every indexable page and register both paths in the sitemap test. Posts are at `/es/#posts` and licensing at `/es/condiciones/licencias/`.
 
 The account pages at `/account/` and `/es/cuenta/` are excluded from search and use one public Stripe login. Keep the privacy headers in sync. Computer care and autopay are served separately on exact paths without a trailing slash. Spanish links set `#es` in the browser. The original reports, authorization text and some Stripe content can remain in English. Do not embed customer records or session URLs in Hugo.
 
@@ -99,7 +99,7 @@ Spanish service inquiries open email with an `[ES]` subject. Confirm the live se
 
 Preserve `/es/longevity/` and the original `/es/terms/longevity/` address. Newsletter email defaults to English. Keep the complete free samples and the same correction and privacy commitments in both languages. Keep private drafts, member material and review exports out of this public repository.
 
-The Notes section at `/#notes` links to dated posts and a pinned introduction. Mark one post `pinned = true`. Any additional pinned posts stay in the feed. Demo posts are excluded before pagination. Use `draft = true` for unpublished writing. Give each new editorial post a permanent HTML route with `outputs = ["HTML"]`. Keep its title and slug stable. Set `linkTitle` for a shorter title in Notes and set `content_offer` according to the licensing policy. Keep disclosures with the full article.
+The Posts section at `/#posts` links to dated posts and a pinned introduction. Mark one post `pinned = true`. Any additional pinned posts stay in the feed. Demo posts are excluded before pagination. Use `draft = true` for unpublished writing. Give each new editorial post a permanent HTML route with `outputs = ["HTML"]`. Keep its title and slug stable. Set `linkTitle` for a shorter title in Posts and set `content_offer` according to the licensing policy. Keep disclosures with the full article.
 
 Build with `hugo`, then run `node --test scripts/*.test.mjs`. Set `KEEGOID_PUBLIC_DIR` for a custom Hugo destination.
 

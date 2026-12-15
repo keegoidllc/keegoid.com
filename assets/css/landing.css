@@ -220,7 +220,7 @@ a:hover span[aria-hidden] {
   border-block: 1px solid var(--rule);
 }
 .pair,
-.notes {
+.posts {
   display: grid;
   align-items: center;
   grid-template-columns: 42fr 53fr;
@@ -229,7 +229,7 @@ a:hover span[aria-hidden] {
 }
 .story h2,
 .lower h2,
-.notes h2 {
+.posts h2 {
   margin-top: 13px;
 }
 .story p:not(.kicker),
@@ -399,7 +399,7 @@ a:hover span[aria-hidden] {
     grid-template-columns: 51fr 46fr;
   }
   .pair,
-  .notes {
+  .posts {
     gap: 4%;
   }
   .rows a {
@@ -497,7 +497,7 @@ a:hover span[aria-hidden] {
     grid-column: 1/-1;
   }
   .pair,
-  .notes {
+  .posts {
     grid-template-columns: 1fr;
     gap: 26px;
     padding-block: 36px;
@@ -541,7 +541,7 @@ a:hover span[aria-hidden] {
   }
 }
 
-.notes .blog-pagination {
+.posts .blog-pagination {
   display: flex;
   justify-content: space-between;
   margin-top: 1rem;
