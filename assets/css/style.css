@@ -716,3 +716,4 @@ html { overflow-x:clip; }
   .lesson::after, .lesson:nth-child(n)::after { inset: -.5rem auto 0 -1.1rem; top: -.5rem; height: auto; border: none; border-left: var(--branch); }
   .lesson-review::after { display: none; }
 }
+.lesson-script { display: block; font-size: 1.05rem; color: var(--ink); }

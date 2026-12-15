@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 // Check the approved offer contract against Hugo output. Stripe amounts are
@@ -875,28 +876,105 @@ test('The Language page has Hiligaynon and Mandarin sections and the old Hiligay
   assert.match(redirects, /^\/es\/hiligaynon\/ \/es\/idiomas\/ 301$/m);
 });
 
-test('The Hiligaynon lessons are linked from the Language page and their audio is present', async () => {
-  for (const path of ['/language/', '/es/idiomas/']) {
-    const links = anchors(main(await html(path))).map(a => a.href);
-    for (const n of [1, 2, 3, 4]) assert(links.includes(`/language/hiligaynon/lesson-${n}/`), `${path} → lesson ${n}`);
-    const tree = (await html(path)).match(/<nav class="lesson-tree"[\s\S]*?<\/nav>/)?.[0] ?? '';
-    assert.equal((tree.match(/<a class="lesson" href="\/language\/hiligaynon\/lesson-\d\/"/g) || []).length, 4, `${path} draws four lesson branches`);
-    assert.equal((tree.match(/<svg class="diagram-icon"/g) || []).length, 4, `${path} gives each lesson an icon`);
-    assert.match(tree, /<div class="lesson-review">[\s\S]*?href="\/language\/hiligaynon\/flashcards\/"/, `${path} joins the lessons at the flashcards`);
-  }
-  for (const n of [1, 2, 3, 4]) {
-    const page = await html(`/language/hiligaynon/lesson-${n}/`);
-    assert.match(page, /src="audio\.mp3"/, `lesson ${n}`);
-    await readFile(new URL(`../static/language/hiligaynon/lesson-${n}/audio.mp3`, import.meta.url));
-  }
-});
+for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], ['mandarin', 'Mandarin', 'Bund']]) {
+  test(`The ${name} lessons are linked from the Language page and their audio is present`, async () => {
+    for (const path of ['/language/', '/es/idiomas/']) {
+      const page = await html(path);
+      const links = anchors(main(page)).map(a => a.href);
+      for (const n of [1, 2, 3, 4]) assert(links.includes(`/language/${lang}/lesson-${n}/`), `${path} → ${lang} lesson ${n}`);
+      const tree = [...page.matchAll(/<nav class="lesson-tree"[\s\S]*?<\/nav>/g)].map(m => m[0]).find(t => t.includes(`/language/${lang}/`)) ?? '';
+      assert.equal((tree.match(new RegExp(`<a class="lesson" href="/language/${lang}/lesson-\\d/"`, 'g')) || []).length, 4, `${path} draws four ${lang} lesson branches`);
+      assert.equal((tree.match(/<svg class="diagram-icon"/g) || []).length, 4, `${path} gives each ${lang} lesson an icon`);
+      assert.match(tree, new RegExp(`<div class="lesson-review">[\\s\\S]*?href="/language/${lang}/flashcards/"`), `${path} joins the ${lang} lessons at the flashcards`);
+      assert.match(page, new RegExp(`<figure class="beside-art">\\s*<img[^>]*alt="[^"]*${drawing}`), `${path} shows the ${lang} drawing`);
+    }
+    for (const n of [1, 2, 3, 4]) {
+      const page = await html(`/language/${lang}/lesson-${n}/`);
+      assert.match(page, /src="audio\.mp3"/, `${lang} lesson ${n}`);
+      assert.match(page, new RegExp(`href="/language/#${lang}"`), `${lang} lesson ${n} links back`);
+      assert.match(page, /addEventListener\('timeupdate'/, `${lang} lesson ${n} stops clips in background tabs`);
+      await readFile(new URL(`../static/language/${lang}/lesson-${n}/audio.mp3`, import.meta.url));
+    }
+  });
 
-test('The Hiligaynon flashcards are linked from the Language page and play audio from the lesson folders', async () => {
-  for (const path of ['/language/', '/es/idiomas/']) {
-    assert(anchors(main(await html(path))).map(a => a.href).includes('/language/hiligaynon/flashcards/'), `${path} → flashcards`);
-  }
-  const page = await html('/language/hiligaynon/flashcards/');
-  assert.match(page, /'\.\.\/lesson-'\+cur\.l\.n\+'\/audio\.mp3'/);
-  assert.match(page, /navigator\.locks/);
-  assert.match(page, /All Hiligaynon lessons/);
-});
+  test(`The ${name} flashcards play audio from the lesson folders, one tab at a time`, async () => {
+    const page = await html(`/language/${lang}/flashcards/`);
+    assert.match(page, /'\.\.\/lesson-'\+cur\.l\.n\+'\/audio\.mp3'/);
+    assert.match(page, /navigator\.locks/);
+    assert.match(page, new RegExp(`All ${name} lessons`));
+    assert.match(page, /setTimeout\(\(\)=>\{if\(!document\.hidden\)show\(true\)\}/, 'the finished screen wakes quietly when the next card is due');
+    assert.match(page, /\$\('play'\)\.hidden=false;if\(quiet!==true\)play\(\)/, 'a quiet wake does not start audio');
+    assert.match(page, /else start\(\)/, 'without Web Locks, the deck still opens');
+    const deck = JSON.parse(page.match(/\[\{"n": 1[\s\S]*?\}\](?=\s*[;,)])/)[0]);
+    assert.deepEqual(deck.map(l => l.n), [1, 2, 3, 4]);
+    for (const l of deck) {
+      const lesson = JSON.parse((await html(`/language/${lang}/lesson-${l.n}/`)).match(/const L=(\[\[[\s\S]*?\]\]);const N/)[1]);
+      assert.equal(l.L.length, lesson.length, `${lang} lesson ${l.n} line count`);
+      // Same words, meanings, characters and clip times; the lesson's last clip may run to the end (99).
+      const key = (L, i) => [L[i][0], L[i][1], L[i][2], L[i][4], i === L.length - 1 ? null : L[i][3]];
+      l.L.forEach((_, i) => assert.deepEqual(key(l.L, i), key(lesson, i), `${lang} lesson ${l.n} line ${i + 1}`));
+    }
+  });
+
+  test(`${name} flashcards merge grades from two tabs`, async () => {
+    // Runs the page's own load, save and storage sync in simulated tabs that share one localStorage, as without Web Locks.
+    const page = await html(`/language/${lang}/flashcards/`);
+    const src = ['function today\\(\\)\\{[^}]*\\}', 'function load\\(\\)\\{[\\s\\S]*?return v\\}', "function save\\(\\)\\{[\\s\\S]*?\\$\\('warn'\\)\\.hidden=false\\}\\}", 'function synced\\(\\)\\{[^\\n]*\\}']
+      .map(re => page.match(new RegExp(re))[0]).join('\n');
+    const KEY = page.match(/KEY='([^']+)'/)[1];
+    const store = new Map();
+    const tabs = [];
+    const tab = () => {
+      // stale: a snapshot this tab reads instead of storage, to interleave two tabs' read and write.
+      const ctx = { KEY, $: () => ({}), stale: null };
+      ctx.localStorage = {
+        getItem: k => ctx.stale ?? store.get(k) ?? null,
+        setItem: (k, v) => {
+          const old = store.get(k);
+          store.set(k, String(v));
+          if (old !== String(v)) for (const t of tabs) if (t !== ctx) t.synced();
+        },
+      };
+      vm.createContext(ctx);
+      vm.runInContext(`var st;${src};st=load();
+        function grade(id,at){if(!st.c[id])st.newDay=today(),st.newN=(st.newN||0)+1;st.c[id]={at,n:today()};save()}`, ctx);
+      tabs.push(ctx);
+      return ctx;
+    };
+    const disk = () => JSON.parse(store.get(KEY));
+    const a = tab(), b = tab();
+    a.grade('1-1', 1);
+    b.grade('1-2', 2);
+    b.grade('1-1', 4);
+    a.st.c['1-1'] = { at: 3 };
+    a.st.c['1-2'] = { at: 1.5 };
+    a.localStorage.setItem(KEY, JSON.stringify(a.st));
+    assert.equal(disk().c['1-1'].at, 4, 'a stale write is repaired: the newest grade of a card wins');
+    assert.equal(disk().c['1-2'].at, 2, 'an older grade does not overwrite a newer one');
+
+    a.stale = store.get(KEY);
+    b.grade('1-3', 5);
+    a.grade('1-4', 6);
+    a.stale = null;
+    a.synced();
+    b.synced();
+    assert.deepEqual(Object.keys(disk().c).sort(), ['1-1', '1-2', '1-3', '1-4'], 'two tabs saving at once keep both grades');
+    for (const t of [a, b]) assert.equal(t.st.newN, 4, 'each tab counts every new card seen today');
+
+    // Storage events arrive late: b saves from a stale read, then a closes before b's event reaches it.
+    const real = new Map(tabs.map(t => [t, t.synced]));
+    for (const t of tabs) t.synced = () => {};
+    const snap = store.get(KEY);
+    a.grade('1-5', 7);
+    b.stale = snap;
+    b.grade('1-6', 8);
+    b.stale = null;
+    assert.ok(!disk().c['1-5'], 'b\'s stale write dropped a\'s grade');
+    a.synced = real.get(a);
+    const on = {};
+    Object.assign(a, { active: true, addEventListener: (type, fn) => { on[type] = fn; } });
+    vm.runInContext(page.match(/addEventListener\('pagehide',[^\n]*/)[0], a);
+    on.pagehide();
+    assert.ok(disk().c['1-5'] && disk().c['1-6'], 'closing the tab saves its missed grade back before it goes');
+  });
+}

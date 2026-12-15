@@ -1,7 +1,7 @@
 +++
 title = "Idiomas"
 slug = "idiomas"
-description = "Lecciones para aprender idiomas con Keegan Mullaney: lecciones con historias ilustradas y audio en hiligaynon, y pronto en mandarín."
+description = "Lecciones para aprender idiomas con Keegan Mullaney: lecciones con historias ilustradas, audio y tarjetas de repaso en hiligaynon y mandarín."
 outputs = ["HTML"]
 content_offer = "reserved"
 
@@ -32,6 +32,38 @@ icon = "lesson-money"
 title = "¿Cuánto cuesta? Números y dinero"
 line = "Tagpila ini?"
 meaning = "¿cuánto cuesta?"
+
+[[mandarin_lessons]]
+url = "/language/mandarin/lesson-1/"
+icon = "lesson-face"
+title = "Mr. Spock: las partes de la cara"
+script = "两只眼睛"
+line = "Liǎng zhī yǎnjing"
+meaning = "dos ojos"
+
+[[mandarin_lessons]]
+url = "/language/mandarin/lesson-2/"
+icon = "lesson-greet"
+title = "Saludos"
+script = "早上好！"
+line = "Zǎoshang hǎo!"
+meaning = "¡buenos días!"
+
+[[mandarin_lessons]]
+url = "/language/mandarin/lesson-3/"
+icon = "lesson-fruit"
+title = "En el puesto de frutas: sí, no, por favor"
+script = "要，我要"
+line = "Yào, wǒ yào"
+meaning = "sí, quiero uno"
+
+[[mandarin_lessons]]
+url = "/language/mandarin/lesson-4/"
+icon = "lesson-money"
+title = "¿Cuánto cuesta? Números y dinero"
+script = "多少钱？"
+line = "Duōshao qián?"
+meaning = "¿cuánto cuesta?"
 +++
 
 Lecciones que preparo mientras aprendo, con imágenes y audio que puedes repetir.
@@ -46,7 +78,7 @@ Cada lección dibuja una escena y dice una frase en cada paso. Las lecciones est
 También ayuda a la [longevidad](/es/longevity/). Hablar otro idioma se asocia con una aparición más tardía de la demencia, incluido el alzhéimer, y las nuevas amistades alargan la vida.
 {{< /beside >}}
 
-{{< lesson-tree label="Lección" aria="Lecciones" >}}
+{{< lesson-tree label="Lección" aria="Lecciones de hiligaynon" >}}
 **[Tarjetas de repaso](/language/hiligaynon/flashcards/)** con frases de las cuatro lecciones. Las tarjetas que ya sabes aparecen con menos frecuencia, y tu progreso se guarda en tu navegador.
 {{< /lesson-tree >}}
 
@@ -54,4 +86,16 @@ El audio usa voces filipinas porque todavía no hay voces en hiligaynon, así qu
 
 ## Mandarín {#mandarin}
 
-Las lecciones de mandarín llegarán más adelante.
+{{< beside dir="language" name="shanghai-bund" alt="Dibujo a lápices de colores del Bund en Shanghái: un amplio paseo de granito a la sombra de plátanos frondosos, con farolas oscuras y una baranda de piedra junto al río Huangpu, y al otro lado el perfil de Lujiazui con la Torre de la Perla Oriental de esferas rosas, el Centro Financiero Mundial de Shanghái y la Torre de Shanghái en espiral." caption="El Bund y Lujiazui, Shanghái" >}}
+Lecciones con historias ilustradas en chino mandarín, el idioma de la escuela y los negocios en [Shanghái](https://es.wikipedia.org/wiki/Shangh%C3%A1i) y en toda China. Cuentan las mismas historias que las lecciones de hiligaynon.
+
+Cada frase está escrita en [pinyin](https://es.wikipedia.org/wiki/Pinyin) con marcas de tono, con los caracteres debajo. Las lecciones están en inglés.
+
+Los locales también hablan [shanghainés](https://es.wikipedia.org/wiki/Chino_shanghain%C3%A9s), que suena muy distinto, pero el mandarín sirve en toda la ciudad.
+{{< /beside >}}
+
+{{< lesson-tree set="mandarin_lessons" lang="zh-Latn" label="Lección" aria="Lecciones de mandarín" >}}
+**[Tarjetas de repaso](/language/mandarin/flashcards/)** con frases de las cuatro lecciones. Las tarjetas que ya sabes aparecen con menos frecuencia, y tu progreso se guarda en tu navegador.
+{{< /lesson-tree >}}
+
+El audio usa voces de mandarín estándar, así que pide a un hablante nativo que revise lo que suene raro.
