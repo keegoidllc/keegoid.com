@@ -960,5 +960,21 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
     b.synced();
     assert.deepEqual(Object.keys(disk().c).sort(), ['1-1', '1-2', '1-3', '1-4'], 'two tabs saving at once keep both grades');
     for (const t of [a, b]) assert.equal(t.st.newN, 4, 'each tab counts every new card seen today');
+
+    // Storage events arrive late: b saves from a stale read, then a closes before b's event reaches it.
+    const real = new Map(tabs.map(t => [t, t.synced]));
+    for (const t of tabs) t.synced = () => {};
+    const snap = store.get(KEY);
+    a.grade('1-5', 7);
+    b.stale = snap;
+    b.grade('1-6', 8);
+    b.stale = null;
+    assert.ok(!disk().c['1-5'], 'b\'s stale write dropped a\'s grade');
+    a.synced = real.get(a);
+    const on = {};
+    Object.assign(a, { active: true, addEventListener: (type, fn) => { on[type] = fn; } });
+    vm.runInContext(page.match(/addEventListener\('pagehide',[^\n]*/)[0], a);
+    on.pagehide();
+    assert.ok(disk().c['1-5'] && disk().c['1-6'], 'closing the tab saves its missed grade back before it goes');
   });
 }

@@ -114,6 +114,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active&&!
 // Another tab saved. If its write missed a newer grade of ours (two tabs saving at once), save ours back.
 function synced(){const d=load();if(Object.keys(st.c).some(id=>!d.c[id]||(st.c[id].at||0)>(d.c[id].at||0)))save();else st=d}
 window.addEventListener('storage',e=>{if(active&&e.key===KEY){synced();chips();show(true)}});
+addEventListener('pagehide',()=>{if(active)synced()});
 function start(){st=load();active=true;chips();show()}
 function busy(){active=false;hush();clearTimeout(wake);document.querySelectorAll('.top button').forEach(b=>b.disabled=true);$('mL').parentNode.hidden=true;$('study').hidden=true;$('done').hidden=true;$('les').hidden=true;$('stats').textContent='';$('busy').hidden=false}
 // Without Web Locks every tab runs; save() merges card by card and keeps each card's newest grade.
