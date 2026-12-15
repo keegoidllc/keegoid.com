@@ -87,10 +87,11 @@ function hush(){tok++;au.pause();stopAt=null}
 au.addEventListener('play',()=>requestAnimationFrame(tick));
 au.addEventListener('timeupdate',()=>{if(stopAt!==null&&au.currentTime>=stopAt)hush()});
 function tick(){if(stopAt!==null&&au.currentTime>=stopAt)hush();if(stopAt!==null&&!au.paused)requestAnimationFrame(tick)}
-function show(){if(!active)return;hush();shown=false;stats();cur=pick();$('study').hidden=!cur;$('done').hidden=!!cur;
+let wake=null;
+function show(){if(!active)return;clearTimeout(wake);wake=null;hush();shown=false;stats();cur=pick();$('study').hidden=!cur;$('done').hidden=!!cur;
  if(!cur){const p=pool().filter(c=>st.c[c.id]);let nx=p.length?Math.min(...p.map(c=>st.c[c.id].due)):0;
   if(pool().some(c=>!st.c[c.id])){const t=new Date();t.setHours(24,0,0,0);if(!nx||t<nx)nx=+t}
-  $('next').textContent=nx?'Next card is due '+new Date(nx).toLocaleString([], nx-Date.now()>6*864e5?{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}:{weekday:'short',hour:'numeric',minute:'2-digit'})+'.':'Pick a lesson above.';return}
+  $('next').textContent=nx?'Next card is due '+new Date(nx).toLocaleString([], nx-Date.now()>6*864e5?{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}:{weekday:'short',hour:'numeric',minute:'2-digit'})+'.':'Pick a lesson above.';if(nx)wake=setTimeout(show,Math.min(Math.max(nx-Date.now(),1e3),36e5));return}
  drawPic(cur);$('grade').hidden=true;$('pre').hidden=false;$('a').textContent='';$('zh').textContent='';
  const tag='Lesson '+cur.l.n+' · '+cur.l.t+(st.c[cur.id]?'':' · new');
  if(st.mode==='L'){$('q').lang='en';$('q').textContent='🔊 Listen';$('a').textContent=tag;$('play').hidden=false;play()}
@@ -109,9 +110,15 @@ function chips(){$('les').innerHTML='';LS.forEach(l=>{const b=document.createEle
  $('mL').setAttribute('aria-pressed',st.mode==='L');$('mS').setAttribute('aria-pressed',st.mode==='S')}
 $('mL').onclick=()=>{if(!active)return;st.mode='L';save();chips();show()};$('mS').onclick=()=>{if(!active)return;st.mode='S';save();chips();show()};
 $('more').onclick=()=>{force=true;show();force=false};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active&&!cur)show()});
 window.addEventListener('storage',e=>{if(active&&e.key===KEY){st=load();chips();show()}});
 function start(){st=load();active=true;chips();show()}
 function busy(){active=false;document.querySelectorAll('.top button').forEach(b=>b.disabled=true);$('mL').parentNode.hidden=true;$('study').hidden=true;$('done').hidden=true;$('les').hidden=true;$('stats').textContent='';$('busy').hidden=false}
-if(navigator.locks)navigator.locks.request('zh-cards',{ifAvailable:true},l=>{if(!l){busy();return}start();return new Promise(()=>{})}).catch(start);
-else start();
+function lease(){const LK=KEY+'-tab',me=Math.random().toString(36).slice(2);let h=0;
+ const other=()=>{try{const o=JSON.parse(localStorage.getItem(LK)||'null');return o&&o.id!==me&&Date.now()-o.t<15e3}catch(e){return false}};
+ const beat=()=>{if(other()){clearInterval(h);busy();return false}try{localStorage.setItem(LK,JSON.stringify({id:me,t:Date.now()}))}catch(e){}return true};
+ if(!beat())return;h=setInterval(beat,2e3);
+ addEventListener('pagehide',()=>{try{const o=JSON.parse(localStorage.getItem(LK)||'null');if(o&&o.id===me)localStorage.removeItem(LK)}catch(e){}});start()}
+if(navigator.locks)navigator.locks.request('zh-cards',{ifAvailable:true},l=>{if(!l){busy();return}start();return new Promise(()=>{})}).catch(lease);
+else lease();
 </script></body></html>

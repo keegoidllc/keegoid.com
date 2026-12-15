@@ -901,5 +901,16 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
     assert.match(page, /'\.\.\/lesson-'\+cur\.l\.n\+'\/audio\.mp3'/);
     assert.match(page, /navigator\.locks/);
     assert.match(page, new RegExp(`All ${name} lessons`));
+    assert.match(page, /setTimeout\(show,/, 'the finished screen wakes when the next card is due');
+    assert.match(page, /else lease\(\)/, 'without Web Locks, one tab holds a lease');
+    const deck = JSON.parse(page.match(/\[\{"n": 1[\s\S]*?\}\](?=\s*[;,)])/)[0]);
+    assert.deepEqual(deck.map(l => l.n), [1, 2, 3, 4]);
+    for (const l of deck) {
+      const lesson = JSON.parse((await html(`/language/${lang}/lesson-${l.n}/`)).match(/const L=(\[\[[\s\S]*?\]\]);const N/)[1]);
+      assert.equal(l.L.length, lesson.length, `${lang} lesson ${l.n} line count`);
+      // Same words, meanings, characters and clip times; the lesson's last clip may run to the end (99).
+      const key = (L, i) => [L[i][0], L[i][1], L[i][2], L[i][4], i === L.length - 1 ? null : L[i][3]];
+      l.L.forEach((_, i) => assert.deepEqual(key(l.L, i), key(lesson, i), `${lang} lesson ${l.n} line ${i + 1}`));
+    }
   });
 }
