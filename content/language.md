@@ -9,7 +9,13 @@ Lessons I'm building as I learn, each with pictures and audio you can replay.
 
 ## Hiligaynon
 
-Picture-story lessons for learning Hiligaynon, built on [comprehensible input](https://en.wikipedia.org/wiki/Comprehensible_input): you learn by understanding messages just a little beyond what you already know. Hiligaynon is the language of Iloilo and Negros Occidental in the Philippines. Each lesson draws a scene step by step and plays a short spoken line for each step. Try to get the meaning from the picture before you show the English.
+{{< beside dir="language" name="iloilo-molo-church" alt="Colored-pencil drawing of Molo Church in Iloilo City, with its two spired bell towers, a leafy plaza with a gazebo and palm trees, a painted jeepney and a fruit stand of mangoes and bananas." caption="Molo Church, Iloilo City" >}}
+Picture-story lessons for learning Hiligaynon, built on [comprehensible input](https://en.wikipedia.org/wiki/Comprehensible_input): you learn by understanding messages just a little beyond what you already know. Hiligaynon is the language of [Iloilo](https://en.wikipedia.org/wiki/Iloilo) and Negros Occidental in the Philippines.
+
+Each lesson draws a scene step by step and plays a short spoken line for each step. Try to get the meaning from the picture before you show the English.
+
+Learning a language is good for [longevity](/longevity/), too. It keeps your brain building new connections, and studies link speaking more than one language with a later start of dementia, including Alzheimer's. It also opens the door to new friends, and strong social ties are one of the best predictors of a long, healthy life.
+{{< /beside >}}
 
 1. [Mr. Spock: parts of the face](/language/hiligaynon/lesson-1/)
 2. [Greetings](/language/hiligaynon/lesson-2/)

@@ -1,5 +1,5 @@
-{{- $src := resources.Get (printf "images/olympic/%s.jpg" .name) -}}
-{{- if not $src }}{{ errorf "Missing Olympic illustration %q" .name }}{{ end -}}
+{{- $src := resources.Get (printf "images/%s/%s.jpg" (.dir | default "olympic") .name) -}}
+{{- if not $src }}{{ errorf "Missing illustration %q" .name }}{{ end -}}
 {{- $medium := $src.Resize (printf "%dx webp q78" (int (math.Min $src.Width 1280))) -}}
 {{- $candidates := slice -}}
 {{- range slice 640 1280 1920 -}}

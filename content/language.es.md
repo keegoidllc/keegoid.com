@@ -10,7 +10,13 @@ Lecciones que preparo mientras aprendo, con imágenes y audio que puedes repetir
 
 ## Hiligaynon {#hiligaynon}
 
-Lecciones con historias ilustradas para aprender hiligaynon, basadas en el [input comprensible](https://es.wikipedia.org/wiki/Hip%C3%B3tesis_de_entrada): aprendes al entender mensajes apenas un poco más allá de lo que ya sabes. El hiligaynon es el idioma de Iloílo y Negros Occidental en Filipinas. Cada lección dibuja una escena paso a paso y reproduce una frase hablada en cada paso. Las lecciones están en inglés.
+{{< beside dir="language" name="iloilo-molo-church" alt="Dibujo a lápices de colores de la iglesia de Molo en la ciudad de Iloílo, con sus dos campanarios en aguja, una plaza arbolada con un quiosco y palmeras, un jeepney pintado y un puesto de mangos y plátanos." caption="Iglesia de Molo, ciudad de Iloílo" >}}
+Lecciones con historias ilustradas para aprender hiligaynon, basadas en el [input comprensible](https://es.wikipedia.org/wiki/Hip%C3%B3tesis_de_entrada): aprendes al entender mensajes apenas un poco más allá de lo que ya sabes. El hiligaynon es el idioma de [Iloílo](https://es.wikipedia.org/wiki/Provincia_de_Ilo%C3%ADlo) y Negros Occidental en Filipinas.
+
+Cada lección dibuja una escena paso a paso y reproduce una frase hablada en cada paso. Las lecciones están en inglés.
+
+Aprender un idioma también ayuda a la [longevidad](/es/longevity/). Mantiene al cerebro creando nuevas conexiones, y hay estudios que relacionan hablar más de un idioma con una aparición más tardía de la demencia, incluido el alzhéimer. Además, abre la puerta a nuevas amistades, y los lazos sociales fuertes son uno de los mejores predictores de una vida larga y sana.
+{{< /beside >}}
 
 1. [Mr. Spock: las partes de la cara](/language/hiligaynon/lesson-1/)
 2. [Saludos](/language/hiligaynon/lesson-2/)
