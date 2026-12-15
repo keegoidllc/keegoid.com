@@ -1,0 +1,10 @@
+{{- /* Text beside a colored-pencil drawing; stacks on narrow screens. */ -}}
+<div class="beside">
+  <div class="beside-copy">
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+  <figure class="beside-art">
+    {{ partial "home-scene.html" (dict "dir" (.Get "dir") "name" (.Get "name") "alt" (.Get "alt") "sizes" "(max-width: 720px) 100vw, 34rem") }}
+    {{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+</div>

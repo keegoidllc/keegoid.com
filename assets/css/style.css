@@ -669,3 +669,19 @@ html { overflow-x:clip; }
   .recovery-options .diagram-icon { width:4.4rem; position:absolute; left:0; }
   .recovery-options > div + div { border:0; margin-top:1.4rem; }
 }
+
+/* Text beside a drawing (beside shortcode) */
+.beside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 2.25rem;
+  align-items: center;
+  margin: 0 0 1.5rem;
+}
+.beside-copy > :last-child { margin-bottom: 0; }
+.beside-art { margin: 0; }
+.beside-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.beside-art figcaption { margin-top: .35rem; text-align: center; font-size: .85rem; color: var(--ink-soft); }
+@media (max-width: 720px) {
+  .beside { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}

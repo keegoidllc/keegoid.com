@@ -860,9 +860,15 @@ test('The Language page has Hiligaynon and Mandarin sections and the old Hiligay
     assert.match(page, /<h2 id="hiligaynon"/, path);
     assert.match(page, /<h2 id="mandarin"/, path);
   }
-  const wiki = { '/language/': 'https://en.wikipedia.org/wiki/Comprehensible_input', '/es/idiomas/': 'https://es.wikipedia.org/wiki/Hip%C3%B3tesis_de_entrada' };
-  for (const [path, href] of Object.entries(wiki)) {
-    assert(anchors(main(await html(path))).some(a => a.href === href), `${path} links comprehensible input on Wikipedia`);
+  const expected = {
+    '/language/': ['https://en.wikipedia.org/wiki/Comprehensible_input', 'https://en.wikipedia.org/wiki/Iloilo', '/longevity/'],
+    '/es/idiomas/': ['https://es.wikipedia.org/wiki/Hip%C3%B3tesis_de_entrada', 'https://es.wikipedia.org/wiki/Provincia_de_Ilo%C3%ADlo', '/es/longevity/'],
+  };
+  for (const [path, hrefs] of Object.entries(expected)) {
+    const page = main(await html(path));
+    const links = anchors(page).map(a => a.href);
+    for (const href of hrefs) assert(links.includes(href), `${path} links ${href}`);
+    assert.match(page, /<div class="beside">[\s\S]*?<figure class="beside-art">\s*<img[^>]*alt="[^"]*Esplanade/, `${path} shows the Iloilo drawing beside the text`);
   }
   const redirects = await readFile(new URL('../static/_redirects', import.meta.url), 'utf8');
   assert.match(redirects, /^\/hiligaynon\/ \/language\/ 301$/m);
