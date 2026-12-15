@@ -34,7 +34,7 @@ button.p{background:var(--acc);border-color:var(--acc);color:#fff}
 <div class="top" id="les"></div>
 <div class="top"><button class="chip" id="mL" aria-pressed="true">Listen: what does it mean?</button><button class="chip" id="mS" aria-pressed="false">Say it in Hiligaynon</button></div>
 <p class="stats" id="stats"></p>
-<div id="study">
+<div id="study" hidden>
 <div class="board"><svg viewBox="0 0 300 250" role="img" aria-label="Picture for this card" id="pic"></svg></div>
 <div class="q" id="q"></div><div class="a" id="a"></div>
 <div class="row" id="pre"><button class="b" id="play">Play again</button><button class="b p" id="show">Show answer</button></div>
@@ -93,8 +93,8 @@ function show(){if(!active)return;hush();shown=false;stats();cur=pick();$('study
  const tag='Lesson '+cur.l.n+' · '+cur.l.t+(st.c[cur.id]?'':' · new');
  if(st.mode==='L'){$('q').textContent='🔊 Listen';$('a').textContent=tag;$('play').hidden=false;play()}
  else{$('q').textContent=cur.r[1];$('a').textContent=tag+' · say it out loud';$('play').hidden=true}}
-$('show').onclick=()=>{shown=true;drawPic(cur);$('q').textContent=cur.r[0];$('a').textContent=cur.r[1];$('pre').hidden=true;$('grade').hidden=false;if(st.mode==='S')play()};
-$('play').onclick=play;
+$('show').onclick=()=>{if(!active||!cur)return;shown=true;drawPic(cur);$('q').textContent=cur.r[0];$('a').textContent=cur.r[1];$('pre').hidden=true;$('grade').hidden=false;if(st.mode==='S')play()};
+$('play').onclick=()=>{if(active)play()};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(!active||!cur)return;const g=+b.dataset.g;let c=st.c[cur.id];
  if(!c){c={box:0};if(st.newDay!==today()){st.newDay=today();st.newN=0}st.newN++}
  const now=Date.now();
