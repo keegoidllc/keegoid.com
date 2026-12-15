@@ -50,6 +50,10 @@
   {{ if .Params.landing }}
     {{ $sheets = slice (resources.Get "css/landing.css") $navigation }}
     {{ $bundle = "css/welcome.css" }}
+    {{ if eq .Layout "care" }}
+      {{ $sheets = $sheets | append (resources.Get "css/care-cycle.css") }}
+      {{ $bundle = "css/welcome-care.css" }}
+    {{ end }}
   {{ else if and .IsPage (eq .Section "services") (eq .File.TranslationBaseName "guilt-free-it") }}
     {{ $sheets = $sheets | append (resources.Get "css/care-cycle.css") }}
     {{ $bundle = "css/site-care.css" }}

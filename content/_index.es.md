@@ -13,7 +13,7 @@ destination = "/services/ai-for-quotes"
 title = "Soporte informático"
 summary = "Ayuda a distancia y mantenimiento para las computadoras de tu casa o negocio. También puedes añadir copias de seguridad."
 action = "Conocer Guilt-Free IT"
-destination = "/services/guilt-free-it"
+destination = "/guilt-free-it"
 image = "hood-canal-shore"
 
 [[routes]]

@@ -105,7 +105,7 @@ test('Homepage leads to computer help, AI consulting, the series and the blog', 
   assert.match(await html('/'), /<title>Keegoid<\/title>/);
   const home = main(await html('/'));
   const destinations = anchors(home).map(link => link.href);
-  for (const route of ['/services/guilt-free-it/', '/ai/', '/services/ai-for-quotes/', '/longevity/']) {
+  for (const route of ['/guilt-free-it/', '/ai/', '/services/ai-for-quotes/', '/longevity/']) {
     assert(destinations.includes(route), `Missing homepage path to ${route}`);
   }
   assert.match(home, /id="posts"/);
@@ -389,6 +389,7 @@ const spanish = {
   '/terms/guilt-free-it/': '/es/condiciones/soporte-informatico/',
   '/longevity/': '/es/longevity/',
   '/hiligaynon/': '/es/hiligaynon/',
+  '/guilt-free-it/': '/es/guilt-free-it/',
   '/terms/longevity/': '/es/terms/longevity/',
 };
 
@@ -396,7 +397,7 @@ test('Main navigation and homepage shortcuts keep the same order in both languag
   const pairs = { ...spanish, '/account/': '/es/cuenta/' };
   for (const es of [false, true]) {
     const local = path => es ? pairs[path] : path;
-    const topics = ['/services/guilt-free-it/', '/ai/', '/longevity/', '/hiligaynon/'].map(local);
+    const topics = ['/guilt-free-it/', '/ai/', '/longevity/', '/hiligaynon/'].map(local);
     const account = local('/account/');
     for (const [enPath, esPath] of Object.entries(pairs)) {
       const [path, alternate] = es ? [esPath, enPath] : [enPath, esPath];
@@ -832,5 +833,23 @@ test('Spanish readers get the same free offer with English email and localized d
   const links = anchors(main(terms)).map(a => a.href);
   for (const href of ['/es/longevity/', '#privacy', 'mailto:support@keegoid.com', 'https://substack.com/tos', 'https://substack.com/privacy']) {
     assert(links.includes(href), href);
+  }
+});
+
+test('The Guilt-Free IT landing page offers its two services and an account link in both languages', async () => {
+  for (const [path, plan, backups, account] of [
+    ['/guilt-free-it/', '/services/guilt-free-it/', '/services/backups/', '/account/'],
+    ['/es/guilt-free-it/', '/es/servicios/soporte-informatico/', '/es/servicios/copias-de-seguridad/', '/es/cuenta/'],
+  ]) {
+    const page = main(await html(path));
+    const links = anchors(page).map(a => a.href);
+    for (const href of [plan, backups, account]) assert(links.includes(href), `${path} → ${href}`);
+    assert(links.indexOf(plan) < links.indexOf(backups), `${path} puts the plan first`);
+    assert.equal((page.match(/class="choice"/g) || []).length, 2, `${path} shows one card per service`);
+    assert.match(text(page), /Guilt-Free IT/, path);
+    assert.match(page, /class="care-cycle"/, path);
+    assert.match(text(page), /\$30/, path);
+    assert.match(text(page), /\$50/, path);
+    assert.doesNotMatch(page, /buy\.stripe\.com|checkout\.stripe\.com|<form\b/i, path);
   }
 });
