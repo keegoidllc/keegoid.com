@@ -864,3 +864,17 @@ test('The Language page has Hiligaynon and Mandarin sections and the old Hiligay
   assert.match(redirects, /^\/hiligaynon\/ \/language\/ 301$/m);
   assert.match(redirects, /^\/es\/hiligaynon\/ \/es\/idiomas\/ 301$/m);
 });
+
+test('The Hiligaynon lessons and flashcards are linked from the Language page and their audio is present', async () => {
+  for (const path of ['/language/', '/es/idiomas/']) {
+    const links = anchors(main(await html(path))).map(a => a.href);
+    for (const n of [1, 2, 3, 4]) assert(links.includes(`/language/hiligaynon/lesson-${n}/`), `${path} → lesson ${n}`);
+    assert(links.includes('/language/hiligaynon/flashcards/'), `${path} → flashcards`);
+  }
+  for (const n of [1, 2, 3, 4]) {
+    const page = await html(`/language/hiligaynon/lesson-${n}/`);
+    assert.match(page, /src="audio\.mp3"/, `lesson ${n}`);
+    await readFile(new URL(`../static/language/hiligaynon/lesson-${n}/audio.mp3`, import.meta.url));
+  }
+  assert.match(await html('/language/hiligaynon/flashcards/'), /'\.\.\/lesson-'\+cur\.l\.n\+'\/audio\.mp3'/);
+});
