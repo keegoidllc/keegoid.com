@@ -10,7 +10,7 @@ Lecciones que preparo mientras aprendo, con imágenes y audio que puedes repetir
 
 ## Hiligaynon {#hiligaynon}
 
-Lecciones con historias ilustradas para aprender hiligaynon, el idioma de Iloílo y Negros Occidental en Filipinas. Cada lección dibuja una escena paso a paso y reproduce una frase hablada en cada paso. Las lecciones están en inglés.
+Lecciones con historias ilustradas para aprender hiligaynon, basadas en el [input comprensible](https://es.wikipedia.org/wiki/Hip%C3%B3tesis_de_entrada): aprendes al entender mensajes apenas un poco más allá de lo que ya sabes. El hiligaynon es el idioma de Iloílo y Negros Occidental en Filipinas. Cada lección dibuja una escena paso a paso y reproduce una frase hablada en cada paso. Las lecciones están en inglés.
 
 1. [Mr. Spock: las partes de la cara](/language/hiligaynon/lesson-1/)
 2. [Saludos](/language/hiligaynon/lesson-2/)
