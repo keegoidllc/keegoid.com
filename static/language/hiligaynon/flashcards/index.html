@@ -57,8 +57,7 @@ const IV=[0,1,3,7,14,30,60,120];
 function load(){let v={};try{v=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
  v.c=v.c||{};v.on=v.on||{1:1,2:1,3:1,4:1};v.mode=v.mode||'L';v.newDay=v.newDay||'';v.newN=v.newN||0;return v}
 let st=load();
-let holds=null;
-function save(){if(holds&&!holds()){busy();return}const disk=load();for(const id in disk.c){const d=disk.c[id],m=st.c[id];if(!m||(d.at||0)>(m.at||0))st.c[id]=d}
+function save(){const disk=load();for(const id in disk.c){const d=disk.c[id],m=st.c[id];if(!m||(d.at||0)>(m.at||0))st.c[id]=d}
  if(disk.newDay===st.newDay)st.newN=Math.max(st.newN,disk.newN);
  try{localStorage.setItem(KEY,JSON.stringify(st));$('warn').hidden=true}catch(e){$('warn').hidden=false}}
 const cards=[];LS.forEach(l=>l.L.forEach((r,i)=>{if(i<l.L.length-1)cards.push({id:l.n+'-'+(i+1),l,s:i+1,r})}));
@@ -80,7 +79,7 @@ function drawPic(c){const svg=$('pic');svg.innerHTML=c.l.svg;if(st.mode==='S'&&!
  if(g.dataset.s)v=+g.dataset.s<=c.s;else if(g.dataset.on){const[a,b]=g.dataset.on.split('-').map(Number);v=c.s>=a&&c.s<=b}
  if(g.dataset.s||g.dataset.on)g.style.opacity=v?1:0})}
 function play(){if(!cur)return;const r=cur.r,my=++tok;const f='../lesson-'+cur.l.n+'/audio.mp3';if(!au.src.endsWith('/lesson-'+cur.l.n+'/audio.mp3'))au.src=f;
- stopAt=r[3];const go=()=>{if(my!==tok)return;if(holds&&!holds()){busy();return}try{au.currentTime=r[2];const p=au.play();if(p)p.catch(()=>{if(my===tok)stopAt=null})}catch(e){if(my===tok)stopAt=null}};
+ stopAt=r[3];const go=()=>{if(my!==tok)return;try{au.currentTime=r[2];const p=au.play();if(p)p.catch(()=>{if(my===tok)stopAt=null})}catch(e){if(my===tok)stopAt=null}};
  if(au.readyState>=1)go();else au.addEventListener('loadedmetadata',go,{once:true})}
 function hush(){tok++;au.pause();stopAt=null}
 au.addEventListener('play',()=>requestAnimationFrame(tick));
@@ -110,22 +109,10 @@ function chips(){$('les').innerHTML='';LS.forEach(l=>{const b=document.createEle
 $('mL').onclick=()=>{if(!active)return;st.mode='L';save();chips();show()};$('mS').onclick=()=>{if(!active)return;st.mode='S';save();chips();show()};
 $('more').onclick=()=>{force=true;show();force=false};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active&&!cur)show(true)});
-window.addEventListener('storage',e=>{if(active&&e.key===KEY){if(holds&&!holds()){busy();return}st=load();chips();show(true)}});
+window.addEventListener('storage',e=>{if(active&&e.key===KEY){st=load();chips();show(true)}});
 function start(){st=load();active=true;chips();show()}
 function busy(){active=false;hush();clearTimeout(wake);document.querySelectorAll('.top button').forEach(b=>b.disabled=true);$('mL').parentNode.hidden=true;$('study').hidden=true;$('done').hidden=true;$('les').hidden=true;$('stats').textContent='';$('busy').hidden=false}
-function lease(){const LK=KEY+'-tab',me=Math.random().toString(36).slice(2);let h=0;
- const read=()=>{try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return undefined}};
- const mine=()=>read()?.id===me;
- const fresh=()=>{const o=read();return !!o&&o.id!==me&&Date.now()-o.t<15e3};
- const write=()=>{try{localStorage.setItem(LK,JSON.stringify({id:me,t:Date.now()}));return true}catch(e){return false}};
- if(fresh()){busy();return}if(!write()){start();return}
- addEventListener('pagehide',()=>{if(read()?.id===me)try{localStorage.removeItem(LK)}catch(e){}});
- setTimeout(()=>{if(!mine()){busy();return}holds=mine;
-  h=setInterval(()=>{if(!mine()){clearInterval(h);busy();return}write()},2e3);
-  addEventListener('pageshow',e=>{if(!e.persisted||!active)return;if(fresh()){clearInterval(h);busy()}else write()});
-  // A new tab claims only a lease left unrenewed for 15s. A heartbeat that renews just as a new tab claims is settled
-  // by that tab's 400ms check; whichever tab is named in storage after it owns the deck, and save() and play check that every time.
-  start()},400)}
-if(navigator.locks)navigator.locks.request('hil-cards',{ifAvailable:true},l=>{if(!l){busy();return}start();return new Promise(()=>{})}).catch(lease);
-else lease();
+// Without Web Locks every tab runs; save() merges card by card and keeps each card's newest grade.
+if(navigator.locks)navigator.locks.request('hil-cards',{ifAvailable:true},l=>{if(!l){busy();return}start();return new Promise(()=>{})}).catch(()=>{if(!active)start()});
+else start();
 </script></body></html>

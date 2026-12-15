@@ -904,8 +904,7 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
     assert.match(page, new RegExp(`All ${name} lessons`));
     assert.match(page, /setTimeout\(\(\)=>\{if\(!document\.hidden\)show\(true\)\}/, 'the finished screen wakes quietly when the next card is due');
     assert.match(page, /\$\('play'\)\.hidden=false;if\(quiet!==true\)play\(\)/, 'a quiet wake does not start audio');
-    assert.match(page, /else lease\(\)/, 'without Web Locks, one tab holds a lease');
-    assert.match(page, /function save\(\)\{if\(holds&&!holds\(\)\)\{busy\(\);return\}/, 'a tab that lost the lease cannot save');
+    assert.match(page, /else start\(\)/, 'without Web Locks, the deck still opens');
     const deck = JSON.parse(page.match(/\[\{"n": 1[\s\S]*?\}\](?=\s*[;,)])/)[0]);
     assert.deepEqual(deck.map(l => l.n), [1, 2, 3, 4]);
     for (const l of deck) {
@@ -917,102 +916,29 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
     }
   });
 
-  test(`${name} flashcards keep one tab without Web Locks`, async () => {
-    // Runs the page's own load, save and lease code in simulated tabs that share one localStorage and one clock.
+  test(`${name} flashcards merge grades from two tabs`, async () => {
+    // Runs the page's own load and save in two simulated tabs that share one localStorage, as without Web Locks.
     const page = await html(`/language/${lang}/flashcards/`);
-    const src = ['function load\\(\\)\\{[\\s\\S]*?return v\\}', "function save\\(\\)\\{[\\s\\S]*?\\$\\('warn'\\)\\.hidden=false\\}\\}", 'function lease\\(\\)\\{[\\s\\S]*?,400\\)\\}']
+    const src = ['function load\\(\\)\\{[\\s\\S]*?return v\\}', "function save\\(\\)\\{[\\s\\S]*?\\$\\('warn'\\)\\.hidden=false\\}\\}"]
       .map(re => page.match(new RegExp(re))[0]).join('\n');
     const KEY = page.match(/KEY='([^']+)'/)[1];
-    const LK = `${KEY}-tab`;
     const store = new Map();
-    let broken = false;
-    const localStorage = {
-      getItem: k => store.has(k) ? store.get(k) : null,
-      setItem: (k, v) => { if (broken) throw new Error('quota'); store.set(k, String(v)); },
-      removeItem: k => store.delete(k),
-    };
-    let now = 1e12, seq = 0;
-    const timers = new Map();
-    const advance = ms => {
-      const end = now + ms;
-      for (;;) {
-        const due = [...timers].filter(([, t]) => t.at <= end).sort((a, b) => a[1].at - b[1].at)[0];
-        if (!due) break;
-        const [id, t] = due;
-        now = t.at;
-        if (t.every) t.at += t.every; else timers.delete(id);
-        t.fn();
-      }
-      now = end;
-    };
+    const localStorage = { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)) };
     const tab = () => {
-      const ctx = { localStorage, KEY, on: {}, isBusy: false };
-      Object.assign(ctx, {
-        Date: { now: () => now },
-        setTimeout: (fn, ms) => (timers.set(++seq, { at: now + ms, fn }), seq),
-        setInterval: (fn, ms) => (timers.set(++seq, { at: now + ms, fn, every: ms }), seq),
-        clearInterval: id => timers.delete(id),
-        addEventListener: (type, fn) => { ctx.on[type] = fn; },
-        $: () => ({}),
-      });
+      const ctx = { localStorage, KEY, $: () => ({}) };
       vm.createContext(ctx);
-      vm.runInContext(`var holds=null,active=false,st;${src};
-        function busy(){active=false;globalThis.isBusy=true}
-        function start(){st=load();active=true}
-        function grade(id){st.c[id]={at:Date.now()};save()}
-        lease();`, ctx);
+      vm.runInContext(`var st;${src};st=load();function grade(id,at){st.c[id]={at,s:at};save()}`, ctx);
       return ctx;
     };
-    const saved = id => !!JSON.parse(store.get(KEY) || '{"c":{}}').c[id];
-
     const a = tab(), b = tab();
-    advance(500);
-    assert.equal([a, b].filter(t => t.active).length, 1, 'two tabs opened together: exactly one runs');
-    const [owner, other] = a.active ? [a, b] : [b, a];
-    assert.ok(other.isBusy, 'the other tab shows busy');
-    owner.grade('1-1');
-    assert.ok(saved('1-1'), 'the owner saves grades');
-
-    advance(20e3);
-    const c = tab();
-    advance(500);
-    assert.ok(c.isBusy && !c.active, 'a tab opened later goes busy while the owner is alive');
-
-    store.set(LK, JSON.stringify({ id: 'replacement', t: now }));
-    owner.grade('1-2');
-    assert.ok(!saved('1-2') && owner.isBusy, 'a displaced owner cannot save and goes busy');
-    store.delete(LK);
-    owner.grade('1-3');
-    assert.ok(!saved('1-3'), 'it still cannot save after the replacement closes');
-
-    const d = tab();
-    advance(500);
-    assert.ok(d.active, 'with no lease held, a new tab runs');
-    d.on.pagehide();
-    assert.equal(store.has(LK), false, 'leaving the page releases the lease');
-    d.on.pageshow({ persisted: true });
-    d.grade('1-4');
-    assert.ok(d.active && saved('1-4'), 'a page restored from the back-forward cache takes the lease back and saves');
-
-    d.on.pagehide();
-    const e = tab();
-    advance(500);
-    d.on.pageshow({ persisted: true });
-    assert.ok(e.active && d.isBusy, 'if another tab took over meanwhile, the restored page goes busy');
-
-    store.clear();
-    timers.clear();
-    const g = tab();
-    g.on.pagehide();
-    advance(500);
-    assert.equal(store.has(LK), false, 'a tab closed before its claim settles leaves no lease behind');
-    const h = tab();
-    advance(500);
-    assert.ok(h.active, 'so the next tab opens straight away');
-
-    store.clear();
-    broken = true;
-    const f = tab();
-    assert.ok(f.active && !f.isBusy, 'when storage cannot be written, the deck still opens');
+    a.grade('1-1', 1);
+    b.grade('1-2', 2);
+    a.grade('1-3', 3);
+    b.grade('1-1', 4);
+    a.grade('1-2', 1.5);
+    const disk = JSON.parse(store.get(KEY)).c;
+    assert.deepEqual(Object.keys(disk).sort(), ['1-1', '1-2', '1-3'], 'grades from both tabs are kept');
+    assert.equal(disk['1-1'].at, 4, 'the newest grade of a card wins');
+    assert.equal(disk['1-2'].at, 2, 'an older in-memory grade does not overwrite a newer one');
   });
 }
