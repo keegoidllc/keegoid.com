@@ -9,7 +9,7 @@ Lessons I'm building as I learn, each with pictures and audio you can replay.
 
 ## Hiligaynon
 
-{{< beside dir="language" name="iloilo-esplanade" alt="Colored-pencil drawing of the Iloilo River Esplanade at dawn: a wide riverside path lined with palms, lamp posts and flower beds, a railing along the calm river, mangroves on the far bank and a bridge in the distance." caption="Iloilo River Esplanade, Iloilo City" >}}
+{{< beside dir="language" name="iloilo-esplanade" alt="Colored-pencil drawing of the Iloilo River Esplanade: a wide, clean promenade of red-brown brick pavers shaded by big trees and orange-flowering flame trees, with royal palms, green lamp posts and a low white railing along the river, and mangroves on the far bank." caption="Iloilo River Esplanade, Iloilo City" >}}
 Picture-story lessons for learning Hiligaynon, built on [comprehensible input](https://en.wikipedia.org/wiki/Comprehensible_input): you learn by understanding messages just a little beyond what you already know. Hiligaynon is the language of [Iloilo](https://en.wikipedia.org/wiki/Iloilo) and Negros Occidental in the Philippines.
 
 Each lesson draws a scene step by step and plays a short spoken line for each step. Try to get the meaning from the picture before you show the English.
