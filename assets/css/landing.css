@@ -271,7 +271,8 @@ a:hover span[aria-hidden] {
 .rows a span {
   color: var(--brand);
 }
-.ai .hero .quiet {
+.ai .hero .quiet,
+.care .hero .quiet {
   margin-top: 14px;
   max-width: 440px;
 }
@@ -296,7 +297,8 @@ a:hover span[aria-hidden] {
   background: #220082;
 }
 .longevity .hero,
-.ai .hero {
+.ai .hero,
+.care .hero {
   padding-block: clamp(32px, 3.6vw, 50px);
   grid-template-columns: 44fr 53fr;
   gap: 3%;
@@ -305,7 +307,8 @@ a:hover span[aria-hidden] {
   font-size: clamp(56px, 5.93vw, 84px);
 }
 .longevity .hero figure,
-.ai .hero figure {
+.ai .hero figure,
+.care .hero figure {
   width: 108%;
   margin-left: -3%;
 }
@@ -395,7 +398,8 @@ a:hover span[aria-hidden] {
     font-size: 15px;
   }
   .longevity .hero,
-  .ai .hero {
+  .ai .hero,
+  .care .hero {
     grid-template-columns: 51fr 46fr;
   }
   .pair,
@@ -414,7 +418,8 @@ a:hover span[aria-hidden] {
   .hero,
   .home .hero,
   .longevity .hero,
-  .ai .hero {
+  .ai .hero,
+  .care .hero {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -439,7 +444,8 @@ a:hover span[aria-hidden] {
   .hero figure,
   .home .hero figure,
   .longevity .hero figure,
-  .ai .hero figure {
+  .ai .hero figure,
+  .care .hero figure {
     width: 100%;
     margin: 14px 0 0;
   }
@@ -731,3 +737,10 @@ a:hover span[aria-hidden] {
   .ai-training .kicker { letter-spacing: .08em; }
   .ai-training h3 { text-wrap: balance; }
 }
+
+/* Guilt-Free IT landing: the plan button, then the monthly care cycle and a single help prompt. */
+.care .hero .button { display: inline-block; }
+.care .hero .quiet { margin-top: 4px; }
+.care .care-cycle { border-top: 1px solid var(--rule); padding-block: 34px; }
+.care-assist { border-top: 1px solid var(--rule); padding-block: 34px 46px; }
+.care-assist .assist { grid-column: auto; }

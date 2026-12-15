@@ -5,7 +5,7 @@ action = "Explore AI for Quotes"
 title = "Get computer help"
 summary = "Remote support and regular maintenance for home or work. Ask the small questions, too."
 action = "Explore Guilt-Free IT"
-destination = "/services/guilt-free-it"
+destination = "/guilt-free-it"
 image = "hood-canal-shore"
 
 [[routes]]
