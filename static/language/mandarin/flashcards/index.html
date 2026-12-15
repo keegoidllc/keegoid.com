@@ -112,12 +112,12 @@ function chips(){$('les').innerHTML='';LS.forEach(l=>{const b=document.createEle
 $('mL').onclick=()=>{if(!active)return;st.mode='L';save();chips();show()};$('mS').onclick=()=>{if(!active)return;st.mode='S';save();chips();show()};
 $('more').onclick=()=>{force=true;show();force=false};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active&&!cur)show(true)});
-window.addEventListener('storage',e=>{if(active&&e.key===KEY){st=load();chips();show()}});
+window.addEventListener('storage',e=>{if(active&&e.key===KEY){if(holds&&!holds()){busy();return}st=load();chips();show(true)}});
 function start(){st=load();active=true;chips();show()}
 function busy(){active=false;document.querySelectorAll('.top button').forEach(b=>b.disabled=true);$('mL').parentNode.hidden=true;$('study').hidden=true;$('done').hidden=true;$('les').hidden=true;$('stats').textContent='';$('busy').hidden=false}
 function lease(){const LK=KEY+'-tab',me=Math.random().toString(36).slice(2);let h=0;
  const read=()=>{try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return undefined}};
- const mine=()=>{const o=read();return !o||o.id===me};
+ const mine=()=>read()?.id===me;
  const fresh=()=>{const o=read();return !!o&&o.id!==me&&Date.now()-o.t<15e3};
  const write=()=>{try{localStorage.setItem(LK,JSON.stringify({id:me,t:Date.now()}))}catch(e){}};
  if(fresh()){busy();return}write();

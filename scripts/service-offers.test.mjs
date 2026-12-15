@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 // Check the approved offer contract against Hugo output. Stripe amounts are
@@ -914,5 +915,69 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
       const key = (L, i) => [L[i][0], L[i][1], L[i][2], L[i][4], i === L.length - 1 ? null : L[i][3]];
       l.L.forEach((_, i) => assert.deepEqual(key(l.L, i), key(lesson, i), `${lang} lesson ${l.n} line ${i + 1}`));
     }
+  });
+
+  test(`${name} flashcards keep one tab without Web Locks`, async () => {
+    // Runs the page's own lease code in simulated tabs that share one localStorage and one clock.
+    const page = await html(`/language/${lang}/flashcards/`);
+    const src = page.match(/function lease\(\)\{[\s\S]*?,400\)\}/)[0];
+    const KEY = page.match(/KEY='([^']+)'/)[1];
+    const store = new Map();
+    const localStorage = { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) };
+    let now = 1e12, seq = 0;
+    const timers = new Map();
+    const advance = ms => {
+      const end = now + ms;
+      for (;;) {
+        const due = [...timers].filter(([, t]) => t.at <= end).sort((a, b) => a[1].at - b[1].at)[0];
+        if (!due) break;
+        const [id, t] = due;
+        now = t.at;
+        if (t.every) t.at += t.every; else timers.delete(id);
+        t.fn();
+      }
+      now = end;
+    };
+    const tab = () => {
+      const ctx = { localStorage, KEY, started: false, isBusy: false, hide: [] };
+      Object.assign(ctx, {
+        Date: { now: () => now },
+        setTimeout: (fn, ms) => (timers.set(++seq, { at: now + ms, fn }), seq),
+        setInterval: (fn, ms) => (timers.set(++seq, { at: now + ms, fn, every: ms }), seq),
+        clearInterval: id => timers.delete(id),
+        addEventListener: (type, fn) => type === 'pagehide' && ctx.hide.push(fn),
+        busy: () => { ctx.isBusy = true; },
+        start: () => { ctx.started = true; },
+      });
+      vm.createContext(ctx);
+      vm.runInContext(`var holds=null;${src};lease();`, ctx);
+      return ctx;
+    };
+    const canSave = t => !!t.holds && t.holds();
+
+    const a = tab(), b = tab();
+    advance(500);
+    assert.equal([a, b].filter(t => t.started).length, 1, 'two tabs opened together: exactly one runs');
+    const [owner, other] = a.started ? [a, b] : [b, a];
+    assert.ok(other.isBusy && !canSave(other), 'the other tab shows busy and cannot save');
+
+    advance(20e3);
+    const c = tab();
+    advance(500);
+    assert.ok(c.isBusy && !c.started, 'a tab opened later goes busy while the owner is alive');
+    assert.ok(canSave(owner), 'the owner keeps its lease through heartbeats');
+
+    store.set(`${KEY}-tab`, JSON.stringify({ id: 'replacement', t: now }));
+    assert.ok(!canSave(owner), 'a displaced owner cannot save');
+    store.delete(`${KEY}-tab`);
+    assert.ok(!canSave(owner), 'it still cannot save after the replacement closes');
+    advance(2500);
+    assert.ok(owner.isBusy, 'the displaced owner drops to busy on its next heartbeat');
+
+    const d = tab();
+    advance(500);
+    assert.ok(d.started && canSave(d), 'with no lease held, a new tab runs');
+    d.hide.forEach(fn => fn());
+    assert.equal(store.has(`${KEY}-tab`), false, 'closing the owner releases the lease');
   });
 }
