@@ -109,6 +109,6 @@ $('more').onclick=()=>{force=true;show();force=false};
 window.addEventListener('storage',e=>{if(active&&e.key===KEY){st=load();chips();show()}});
 function start(){active=true;chips();show()}
 function busy(){active=false;document.querySelectorAll('.top button').forEach(b=>b.disabled=true);$('mL').parentNode.hidden=true;$('study').hidden=true;$('done').hidden=true;$('les').hidden=true;$('stats').textContent='';$('busy').hidden=false}
-if(navigator.locks)navigator.locks.request('hil-cards',{ifAvailable:true},l=>{if(!l){busy();return}start();return new Promise(()=>{})});
+if(navigator.locks)navigator.locks.request('hil-cards',{ifAvailable:true},l=>{if(!l){busy();return}start();return new Promise(()=>{})}).catch(start);
 else start();
 </script></body></html>
