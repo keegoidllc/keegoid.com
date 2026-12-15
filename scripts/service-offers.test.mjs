@@ -388,7 +388,7 @@ const spanish = {
   '/terms/ai-consulting/': '/es/condiciones/consultoria-ia/',
   '/terms/guilt-free-it/': '/es/condiciones/soporte-informatico/',
   '/longevity/': '/es/longevity/',
-  '/hiligaynon/': '/es/hiligaynon/',
+  '/language/': '/es/idiomas/',
   '/guilt-free-it/': '/es/guilt-free-it/',
   '/terms/longevity/': '/es/terms/longevity/',
 };
@@ -397,7 +397,7 @@ test('Main navigation and homepage shortcuts keep the same order in both languag
   const pairs = { ...spanish, '/account/': '/es/cuenta/' };
   for (const es of [false, true]) {
     const local = path => es ? pairs[path] : path;
-    const topics = ['/guilt-free-it/', '/ai/', '/longevity/', '/hiligaynon/'].map(local);
+    const topics = ['/guilt-free-it/', '/ai/', '/longevity/', '/language/'].map(local);
     const account = local('/account/');
     for (const [enPath, esPath] of Object.entries(pairs)) {
       const [path, alternate] = es ? [esPath, enPath] : [enPath, esPath];
@@ -409,7 +409,7 @@ test('Main navigation and homepage shortcuts keep the same order in both languag
       assert.deepEqual(current.map(a => a.href), [...topics, account].filter(href => href === path), path);
     }
     const shortcuts = main(await html(local('/'))).match(/<section[^>]*id="home-services"[\s\S]*?<\/section>/)?.[0] ?? '';
-    assert.deepEqual(anchors(shortcuts).map(a => a.href.split('#')[0]), topics.filter(path => path !== local('/hiligaynon/')));
+    assert.deepEqual(anchors(shortcuts).map(a => a.href.split('#')[0]), topics.filter(path => path !== local('/language/')));
   }
 });
 
@@ -852,4 +852,15 @@ test('The Guilt-Free IT landing page offers its two services and an account link
     assert.match(text(page), /\$50/, path);
     assert.doesNotMatch(page, /buy\.stripe\.com|checkout\.stripe\.com|<form\b/i, path);
   }
+});
+
+test('The Language page has Hiligaynon and Mandarin sections and the old Hiligaynon path redirects', async () => {
+  for (const path of ['/language/', '/es/idiomas/']) {
+    const page = main(await html(path));
+    assert.match(page, /<h2 id="hiligaynon"/, path);
+    assert.match(page, /<h2 id="mandarin"/, path);
+  }
+  const redirects = await readFile(new URL('../static/_redirects', import.meta.url), 'utf8');
+  assert.match(redirects, /^\/hiligaynon\/ \/language\/ 301$/m);
+  assert.match(redirects, /^\/es\/hiligaynon\/ \/es\/idiomas\/ 301$/m);
 });
