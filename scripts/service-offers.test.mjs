@@ -875,28 +875,31 @@ test('The Language page has Hiligaynon and Mandarin sections and the old Hiligay
   assert.match(redirects, /^\/es\/hiligaynon\/ \/es\/idiomas\/ 301$/m);
 });
 
-test('The Hiligaynon lessons are linked from the Language page and their audio is present', async () => {
-  for (const path of ['/language/', '/es/idiomas/']) {
-    const links = anchors(main(await html(path))).map(a => a.href);
-    for (const n of [1, 2, 3, 4]) assert(links.includes(`/language/hiligaynon/lesson-${n}/`), `${path} → lesson ${n}`);
-    const tree = (await html(path)).match(/<nav class="lesson-tree"[\s\S]*?<\/nav>/)?.[0] ?? '';
-    assert.equal((tree.match(/<a class="lesson" href="\/language\/hiligaynon\/lesson-\d\/"/g) || []).length, 4, `${path} draws four lesson branches`);
-    assert.equal((tree.match(/<svg class="diagram-icon"/g) || []).length, 4, `${path} gives each lesson an icon`);
-    assert.match(tree, /<div class="lesson-review">[\s\S]*?href="\/language\/hiligaynon\/flashcards\/"/, `${path} joins the lessons at the flashcards`);
-  }
-  for (const n of [1, 2, 3, 4]) {
-    const page = await html(`/language/hiligaynon/lesson-${n}/`);
-    assert.match(page, /src="audio\.mp3"/, `lesson ${n}`);
-    await readFile(new URL(`../static/language/hiligaynon/lesson-${n}/audio.mp3`, import.meta.url));
-  }
-});
+for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], ['mandarin', 'Mandarin', 'Bund']]) {
+  test(`The ${name} lessons are linked from the Language page and their audio is present`, async () => {
+    for (const path of ['/language/', '/es/idiomas/']) {
+      const page = await html(path);
+      const links = anchors(main(page)).map(a => a.href);
+      for (const n of [1, 2, 3, 4]) assert(links.includes(`/language/${lang}/lesson-${n}/`), `${path} → ${lang} lesson ${n}`);
+      const tree = [...page.matchAll(/<nav class="lesson-tree"[\s\S]*?<\/nav>/g)].map(m => m[0]).find(t => t.includes(`/language/${lang}/`)) ?? '';
+      assert.equal((tree.match(new RegExp(`<a class="lesson" href="/language/${lang}/lesson-\\d/"`, 'g')) || []).length, 4, `${path} draws four ${lang} lesson branches`);
+      assert.equal((tree.match(/<svg class="diagram-icon"/g) || []).length, 4, `${path} gives each ${lang} lesson an icon`);
+      assert.match(tree, new RegExp(`<div class="lesson-review">[\\s\\S]*?href="/language/${lang}/flashcards/"`), `${path} joins the ${lang} lessons at the flashcards`);
+      assert.match(page, new RegExp(`<figure class="beside-art">\\s*<img[^>]*alt="[^"]*${drawing}`), `${path} shows the ${lang} drawing`);
+    }
+    for (const n of [1, 2, 3, 4]) {
+      const page = await html(`/language/${lang}/lesson-${n}/`);
+      assert.match(page, /src="audio\.mp3"/, `${lang} lesson ${n}`);
+      assert.match(page, new RegExp(`href="/language/#${lang}"`), `${lang} lesson ${n} links back`);
+      assert.match(page, /addEventListener\('timeupdate'/, `${lang} lesson ${n} stops clips in background tabs`);
+      await readFile(new URL(`../static/language/${lang}/lesson-${n}/audio.mp3`, import.meta.url));
+    }
+  });
 
-test('The Hiligaynon flashcards are linked from the Language page and play audio from the lesson folders', async () => {
-  for (const path of ['/language/', '/es/idiomas/']) {
-    assert(anchors(main(await html(path))).map(a => a.href).includes('/language/hiligaynon/flashcards/'), `${path} → flashcards`);
-  }
-  const page = await html('/language/hiligaynon/flashcards/');
-  assert.match(page, /'\.\.\/lesson-'\+cur\.l\.n\+'\/audio\.mp3'/);
-  assert.match(page, /navigator\.locks/);
-  assert.match(page, /All Hiligaynon lessons/);
-});
+  test(`The ${name} flashcards play audio from the lesson folders, one tab at a time`, async () => {
+    const page = await html(`/language/${lang}/flashcards/`);
+    assert.match(page, /'\.\.\/lesson-'\+cur\.l\.n\+'\/audio\.mp3'/);
+    assert.match(page, /navigator\.locks/);
+    assert.match(page, new RegExp(`All ${name} lessons`));
+  });
+}

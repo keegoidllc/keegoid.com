@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mandarin lesson 1: Mr. Spock</title>
+<meta name="claude:search" content="A picture-story lesson for learning Mandarin Chinese by comprehensible input. A face is drawn piece by piece, and each step plays a spoken Mandarin sentence shown in pinyin with tone marks, with small Chinese characters under it and an optional English meaning. Works like a tap-through flashcard deck with audio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#171513);--ink:light-dark(#1b1917,#f2eee8);--card:light-dark(#fffdf8,#221f1c);--line:light-dark(#d9d2c4,#3a3530);--acc:light-dark(#c8371e,#f0745c);--mute:light-dark(#5b554d,#b5ada2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:28px;line-height:1.1;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+svg{display:block;width:100%;height:auto}
+svg g{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s}
+svg .x{stroke:var(--acc)}
+#line{font-size:24px;font-weight:700;text-align:center;margin:16px 0 2px;min-height:36px}
+#zh{color:var(--mute);font-size:15px;text-align:center;margin:0 0 6px;min-height:22px}
+#en{color:var(--mute);text-align:center;min-height:24px;margin:0 0 16px}
+.ctl{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+button{font:inherit;min-height:48px;min-width:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;padding:0 22px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#n{color:var(--mute);font-size:14px;min-width:48px;text-align:center}
+.note{color:var(--mute);font-size:13px;margin-top:20px}
+@media(prefers-reduced-motion:reduce){svg g{transition:none}}
+</style></head><body><main>
+<p style="margin:0 0 12px"><a href="/language/#mandarin" style="color:var(--acc)">&larr; All Mandarin lessons</a></p>
+<h1>Mr. Spock</h1>
+<p class="sub">Lesson 1. Tap Next and listen. One word at a time, slowly. Try to get the meaning from the picture before you look at the English.</p>
+<div class="board">
+<svg viewBox="0 0 300 250" role="img" aria-label="A face drawn step by step">
+<g data-on="1-12"><ellipse cx="150" cy="130" rx="72" ry="92"/></g>
+<g data-on="2-12"><ellipse cx="120" cy="107" rx="14" ry="8"/><circle cx="120" cy="107" r="2.5"/></g>
+<g data-on="3-12"><ellipse cx="180" cy="107" rx="14" ry="8"/><circle cx="180" cy="107" r="2.5"/></g>
+<g data-on="4-12"><ellipse cx="150" cy="73" rx="14" ry="8"/><circle cx="150" cy="73" r="2.5"/></g>
+<g data-on="5-12" class="x"><path d="M132 57 L168 89"/><path d="M168 57 L132 89"/></g>
+<g data-on="6-12"><path d="M82 105 L52 73 L88 145"/></g>
+<g data-on="7-12"><path d="M218 105 L248 73 L212 145"/></g>
+<g data-on="8-12"><path d="M150 112 L141 143 L156 143"/></g>
+<g data-on="9-12"><path d="M122 165 Q150 187 178 165"/></g>
+<g data-on="10-12"><path d="M128 177 L70 200"/><path d="M66 191 q-8 -12 0 -24 q8 -12 0 -24" style="stroke-width:1.8"/></g>
+<g data-on="11-12" class="x"><path d="M50 165 L112 225"/><path d="M112 165 L50 225"/></g>
+</svg>
+</div>
+<p id="line" lang="zh-Latn">Tóu… Zhè shì tóu.</p>
+<p id="zh" lang="zh-Hans">头……这是头。</p>
+<p id="en"></p>
+<div class="ctl">
+<button id="back" aria-label="Back">&#8592;</button>
+<button id="play" class="main">Play</button>
+<button id="next" aria-label="Next">&#8594;</button>
+</div>
+<div class="ctl" style="margin-top:10px">
+<span id="n">1 / 12</span>
+<button id="all">Play all</button>
+<button id="hint">Show English</button>
+</div>
+<p class="note">Voice: Ladaisy, a standard Mandarin voice from ElevenLabs. Pinyin marks yī and bù with the tone you actually hear (yí gè, bú shì); nǐ hǎo is written as usual though it's said ní hǎo. Have a native Mandarin speaker check it.</p>
+<audio id="a" src="audio.mp3" preload="auto"></audio>
+</main>
+<script>
+{
+const L=[["Tóu… Zhè shì tóu.", "Head… This is the head.", 0.0, 2.4, "头……这是头。"], ["Yǎnjing… Yì zhī yǎnjing.", "Eye… One eye.", 3.0, 5.93, "眼睛……一只眼睛。"], ["Liǎng zhī yǎnjing… Yī… èr.", "Two eyes… One… two.", 6.53, 10.37, "两只眼睛……一……二。"], ["Sān zhī yǎnjing? Yī… èr… sān.", "Three eyes? One… two… three.", 10.97, 15.49, "三只眼睛？一……二……三。"], ["Bù! Bú shì sān zhī… Zhǐ yǒu liǎng zhī yǎnjing.", "No! Not three… Only two eyes.", 16.09, 20.07, "不！不是三只……只有两只眼睛。"], ["Ěrduo… Yì zhī ěrduo.", "Ear… One ear.", 20.67, 23.25, "耳朵……一只耳朵。"], ["Liǎng zhī ěrduo… Yī… èr.", "Two ears… One… two.", 23.85, 27.44, "两只耳朵……一……二。"], ["Bízi… Zhè shì bízi.", "Nose… This is the nose.", 28.04, 30.79, "鼻子……这是鼻子。"], ["Zuǐba… Zhè shì zuǐba.", "Mouth… This is the mouth.", 31.39, 34.37, "嘴巴……这是嘴巴。"], ["Xiāngyān… Zhè shì xiāngyān.", "Cigarette… This is a cigarette.", 34.97, 37.87, "香烟……这是香烟。"], ["Bù! Xiāngyān bù hǎo.", "No! Cigarettes are not good.", 38.47, 40.45, "不！香烟不好。"], ["Zhè shì Sībōkè xiānsheng… Liǎng zhī yǎnjing… liǎng zhī ěrduo… yí gè bízi… hé yì zhāng zuǐba.", "This is Mr. Spock… Two eyes… two ears… one nose… and one mouth.", 41.05, 99, "这是斯波克先生……两只眼睛……两只耳朵……一个鼻子……和一张嘴巴。"]];const N=L.length;
+const a=document.getElementById('a'),$=id=>document.getElementById(id);
+let s=1,en=false,stopAt=null,auto=false;
+function draw(){document.querySelectorAll('svg g[data-on]').forEach(g=>{const[p,q]=g.dataset.on.split('-').map(Number);g.style.opacity=s>=p&&s<=q?1:0});$('line').textContent=L[s-1][0];$('zh').textContent=L[s-1][4];$('en').textContent=en?L[s-1][1]:'';$('n').textContent=s+' / '+N;$('hint').textContent=en?'Hide English':'Show English'}
+function say(){const l=L[s-1];stopAt=l[3];try{a.currentTime=l[2];const p=a.play();if(p)p.catch(()=>{})}catch(e){}}
+function tick(){if(stopAt!==null&&a.currentTime>=stopAt){if(auto&&s<N){s++;draw();stopAt=L[s-1][3];}else{a.pause();stopAt=null;auto=false}}if(!a.paused)requestAnimationFrame(tick)}
+a.addEventListener('play',()=>requestAnimationFrame(tick));
+a.addEventListener('ended',()=>{if(auto&&s<N){s=N;draw()}auto=false;stopAt=null});
+a.addEventListener('timeupdate',()=>{while(stopAt!==null&&a.currentTime>=stopAt){if(auto&&s<N){s++;draw();stopAt=L[s-1][3]}else{a.pause();stopAt=null;auto=false}}});
+$('next').onclick=()=>{auto=false;if(s<N)s++;draw();say()};
+$('back').onclick=()=>{auto=false;if(s>1)s--;draw();say()};
+$('play').onclick=()=>{auto=false;say()};
+$('all').onclick=()=>{auto=true;s=1;draw();say()};
+$('hint').onclick=()=>{en=!en;draw()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
+draw();
+}
+</script>
+</body></html>
