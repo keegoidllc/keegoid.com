@@ -70,8 +70,8 @@ function draw(){document.querySelectorAll('svg g[data-on]').forEach(g=>{const[p,
 function say(){const l=L[s-1];stopAt=l[3];try{a.currentTime=l[2];const p=a.play();if(p)p.catch(()=>{})}catch(e){}}
 function tick(){if(stopAt!==null&&a.currentTime>=stopAt){if(auto&&s<N){s++;draw();stopAt=L[s-1][3];}else{a.pause();stopAt=null;auto=false}}if(!a.paused)requestAnimationFrame(tick)}
 a.addEventListener('play',()=>requestAnimationFrame(tick));
-a.addEventListener('ended',()=>{auto=false;stopAt=null});
-a.addEventListener('timeupdate',()=>{if(stopAt!==null&&!auto&&a.currentTime>=stopAt){a.pause();stopAt=null}});
+a.addEventListener('ended',()=>{if(auto&&s<N){s=N;draw()}auto=false;stopAt=null});
+a.addEventListener('timeupdate',()=>{while(stopAt!==null&&a.currentTime>=stopAt){if(auto&&s<N){s++;draw();stopAt=L[s-1][3]}else{a.pause();stopAt=null;auto=false}}});
 $('next').onclick=()=>{auto=false;if(s<N)s++;draw();say()};
 $('back').onclick=()=>{auto=false;if(s>1)s--;draw();say()};
 $('play').onclick=()=>{auto=false;say()};
