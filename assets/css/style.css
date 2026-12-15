@@ -687,7 +687,7 @@ html { overflow-x:clip; }
 }
 
 /* Lesson tree (lesson-tree shortcode): lessons branch out, then join at the review box. */
-.lesson-tree { --branch: 2px solid #98b6ad; margin: .5rem 0 1.5rem; text-align: center; }
+.lesson-tree { --branch: 2px solid #98b6ad; margin: 1.75rem 0 1.5rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); text-align: center; }
 .lesson-branches { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 2.4rem; }
 .lesson-branches::after, .lesson::before, .lesson::after, .lesson-review::before, .lesson-review::after { content: ""; position: absolute; pointer-events: none; }
 .lesson-branches::after { inset: 0 12.5% auto; height: 1.2rem; border: var(--branch); border-bottom: none; border-radius: 12px 12px 0 0; }
