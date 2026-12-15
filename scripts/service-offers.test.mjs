@@ -901,8 +901,10 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
     assert.match(page, /'\.\.\/lesson-'\+cur\.l\.n\+'\/audio\.mp3'/);
     assert.match(page, /navigator\.locks/);
     assert.match(page, new RegExp(`All ${name} lessons`));
-    assert.match(page, /setTimeout\(show,/, 'the finished screen wakes when the next card is due');
+    assert.match(page, /setTimeout\(\(\)=>\{if\(!document\.hidden\)show\(true\)\}/, 'the finished screen wakes quietly when the next card is due');
+    assert.match(page, /\$\('play'\)\.hidden=false;if\(quiet!==true\)play\(\)/, 'a quiet wake does not start audio');
     assert.match(page, /else lease\(\)/, 'without Web Locks, one tab holds a lease');
+    assert.match(page, /function save\(\)\{if\(holds&&!holds\(\)\)\{busy\(\);return\}/, 'a tab that lost the lease cannot save');
     const deck = JSON.parse(page.match(/\[\{"n": 1[\s\S]*?\}\](?=\s*[;,)])/)[0]);
     assert.deepEqual(deck.map(l => l.n), [1, 2, 3, 4]);
     for (const l of deck) {
