@@ -868,7 +868,7 @@ test('The Language page has Hiligaynon and Mandarin sections and the old Hiligay
     const page = main(await html(path));
     const links = anchors(page).map(a => a.href);
     for (const href of hrefs) assert(links.includes(href), `${path} links ${href}`);
-    assert.match(page, /<div class="beside">[\s\S]*?<figure class="beside-art">\s*<img[^>]*alt="[^"]*Molo/, `${path} shows the Iloilo drawing beside the text`);
+    assert.match(page, /<div class="beside">[\s\S]*?<figure class="beside-art">\s*<img[^>]*alt="[^"]*Esplanade/, `${path} shows the Iloilo drawing beside the text`);
   }
   const redirects = await readFile(new URL('../static/_redirects', import.meta.url), 'utf8');
   assert.match(redirects, /^\/hiligaynon\/ \/language\/ 301$/m);

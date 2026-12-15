@@ -10,7 +10,7 @@ Lecciones que preparo mientras aprendo, con imágenes y audio que puedes repetir
 
 ## Hiligaynon {#hiligaynon}
 
-{{< beside dir="language" name="iloilo-molo-church" alt="Dibujo a lápices de colores de la iglesia de Molo en la ciudad de Iloílo, con sus dos campanarios en aguja, una plaza arbolada con un quiosco y palmeras, un jeepney pintado y un puesto de mangos y plátanos." caption="Iglesia de Molo, ciudad de Iloílo" >}}
+{{< beside dir="language" name="iloilo-esplanade" alt="Dibujo a lápices de colores del Iloilo River Esplanade al amanecer: un amplio paseo junto al río con palmeras, farolas y jardineras, una baranda a lo largo del río en calma, manglares en la otra orilla y un puente a lo lejos." caption="Paseo del río Iloílo, ciudad de Iloílo" >}}
 Lecciones con historias ilustradas para aprender hiligaynon, basadas en el [input comprensible](https://es.wikipedia.org/wiki/Hip%C3%B3tesis_de_entrada): aprendes al entender mensajes apenas un poco más allá de lo que ya sabes. El hiligaynon es el idioma de [Iloílo](https://es.wikipedia.org/wiki/Provincia_de_Ilo%C3%ADlo) y Negros Occidental en Filipinas.
 
 Cada lección dibuja una escena paso a paso y reproduce una frase hablada en cada paso. Las lecciones están en inglés.
