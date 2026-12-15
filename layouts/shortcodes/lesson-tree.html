@@ -1,0 +1,17 @@
+{{- /* Lessons from front matter `lessons`, branching out and joining at a review box (the inner Markdown). */ -}}
+{{- $label := .Get "label" | default "Lesson" -}}
+<nav class="lesson-tree" aria-label="{{ .Get "aria" | default "Lessons" }}">
+  <div class="lesson-branches">
+    {{- range $i, $l := .Page.Params.lessons }}
+    <a class="lesson" href="{{ $l.url }}">
+      {{ partial "diagrams/icon.html" $l.icon }}
+      <span class="lesson-num">{{ $label }} {{ add $i 1 }}</span>
+      <strong>{{ $l.title }} <span aria-hidden="true">→</span></strong>
+      <span class="lesson-line"><i lang="hil">{{ $l.line }}</i> · {{ $l.meaning }}</span>
+    </a>
+    {{- end }}
+    <div class="lesson-review">
+      {{ .Inner | .Page.RenderString (dict "display" "block") }}
+    </div>
+  </div>
+</nav>

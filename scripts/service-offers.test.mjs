@@ -879,6 +879,10 @@ test('The Hiligaynon lessons are linked from the Language page and their audio i
   for (const path of ['/language/', '/es/idiomas/']) {
     const links = anchors(main(await html(path))).map(a => a.href);
     for (const n of [1, 2, 3, 4]) assert(links.includes(`/language/hiligaynon/lesson-${n}/`), `${path} → lesson ${n}`);
+    const tree = (await html(path)).match(/<nav class="lesson-tree"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    assert.equal((tree.match(/<a class="lesson" href="\/language\/hiligaynon\/lesson-\d\/"/g) || []).length, 4, `${path} draws four lesson branches`);
+    assert.equal((tree.match(/<svg class="diagram-icon"/g) || []).length, 4, `${path} gives each lesson an icon`);
+    assert.match(tree, /<div class="lesson-review">[\s\S]*?href="\/language\/hiligaynon\/flashcards\/"/, `${path} joins the lessons at the flashcards`);
   }
   for (const n of [1, 2, 3, 4]) {
     const page = await html(`/language/hiligaynon/lesson-${n}/`);
