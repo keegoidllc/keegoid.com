@@ -44,6 +44,7 @@ button.p{background:var(--acc);border-color:var(--acc);color:#fff}
 <button class="b" data-g="2">Good<small>got it</small></button>
 <button class="b" data-g="3">Easy<small>instant</small></button></div>
 </div>
+<div class="done" id="busy" hidden><p><b>Your flashcards are open in another tab.</b></p><p class="sub">Use that tab, or close it and reload this one, so your progress stays in one place.</p></div>
 <div class="done" id="done" hidden><p><b>All done for now.</b></p><p class="sub" id="next"></p><button class="b" id="more">Practice a few more anyway</button></div>
 <p class="note" id="warn" hidden>This browser is not saving your progress, so cards will start over next time.</p>
 <p class="note">Progress is saved in this browser on this device. Voices are Filipino voices from ElevenLabs, so have a native Ilonggo speaker check the accent.</p>
@@ -106,5 +107,8 @@ function chips(){$('les').innerHTML='';LS.forEach(l=>{const b=document.createEle
 $('mL').onclick=()=>{st.mode='L';save();chips();show()};$('mS').onclick=()=>{st.mode='S';save();chips();show()};
 $('more').onclick=()=>{force=true;show();force=false};
 window.addEventListener('storage',e=>{if(e.key===KEY){st=load();chips();show()}});
-chips();show();
+function start(){chips();show()}
+function busy(){$('study').hidden=true;$('done').hidden=true;$('les').hidden=true;$('stats').textContent='';$('busy').hidden=false}
+if(navigator.locks)navigator.locks.request('hil-cards',{ifAvailable:true},l=>{if(!l){busy();return}start();return new Promise(()=>{})});
+else start();
 </script></body></html>
