@@ -108,7 +108,7 @@ test('Homepage leads to computer help, AI consulting, the series and the blog', 
   for (const route of ['/services/guilt-free-it/', '/ai/', '/services/ai-for-quotes/', '/longevity/']) {
     assert(destinations.includes(route), `Missing homepage path to ${route}`);
   }
-  assert.match(home, /id="notes"/);
+  assert.match(home, /id="posts"/);
   assert(destinations.includes('/longevity/#tuesday'));
   assert.match(main(await html('/longevity/')), /id="tuesday"/);
   const inquiry = 'mailto:support@keegoid.com?subject=Help%20choosing%20a%20Keegoid%20service';
@@ -117,9 +117,9 @@ test('Homepage leads to computer help, AI consulting, the series and the blog', 
   }
   assert(destinations.includes('/posts/more-possible-together/'), 'Keep the pinned introduction');
   const posts = destinations.filter(href => href.startsWith('/posts/'));
-  assert(posts.some(href => href !== '/posts/more-possible-together/'), 'Link to recent notes');
+  assert(posts.some(href => href !== '/posts/more-possible-together/'), 'Link to recent posts');
   assert(!posts.some(href => href.includes('syntax_highlighting_test')), 'Exclude the demo post');
-  for (const post of posts) assert(main(await html(post)).includes('href="/#notes"'), post);
+  for (const post of posts) assert(main(await html(post)).includes('href="/#posts"'), post);
 });
 
 test('AI guide leads to all sessions and scoped implementation, series to free signup', async () => {
@@ -243,7 +243,7 @@ test('Header and footer lead directly to the account page in both languages', as
     assert.deepEqual(labels(header), [es ? 'Cuenta' : 'Account'], route);
     assert.deepEqual(labels(footer), [es ? 'Facturación y pago automático' : 'Billing &amp; autopay'], route);
     assert.equal(header.includes('href="' + account + '" aria-current="page"'), route === account);
-    assert(anchors(header).some(a => a.href === (es ? '/es/#notes' : '/#notes')));
+    assert(anchors(header).some(a => a.href === (es ? '/es/#posts' : '/#posts')));
     assert(anchors(footer).some(a => a.href === (es ? '/es/condiciones/licencias/' : '/terms/licensing/')));
   }
 });
@@ -388,6 +388,7 @@ const spanish = {
   '/terms/ai-consulting/': '/es/condiciones/consultoria-ia/',
   '/terms/guilt-free-it/': '/es/condiciones/soporte-informatico/',
   '/longevity/': '/es/longevity/',
+  '/hiligaynon/': '/es/hiligaynon/',
   '/terms/longevity/': '/es/terms/longevity/',
 };
 
@@ -395,19 +396,19 @@ test('Main navigation and homepage shortcuts keep the same order in both languag
   const pairs = { ...spanish, '/account/': '/es/cuenta/' };
   for (const es of [false, true]) {
     const local = path => es ? pairs[path] : path;
-    const topics = ['/services/guilt-free-it/', '/ai/', '/services/', '/longevity/'].map(local);
+    const topics = ['/services/guilt-free-it/', '/ai/', '/longevity/', '/hiligaynon/'].map(local);
     const account = local('/account/');
     for (const [enPath, esPath] of Object.entries(pairs)) {
       const [path, alternate] = es ? [esPath, enPath] : [enPath, esPath];
       const header = (await html(path)).match(/<header class="site-top">[\s\S]*?<\/header>/)?.[0] ?? '';
       const links = anchors(header).map(a => a.href);
-      assert.deepEqual(links.slice(0, -1), [local('/'), alternate, ...topics, local('/') + '#notes', account], path);
+      assert.deepEqual(links.slice(0, -1), [local('/'), alternate, ...topics, local('/') + '#posts', account], path);
       assert(links.at(-1).startsWith('mailto:'), path);
       const current = anchors((header.match(/<a\b[^>]*aria-current="page"[^>]*>[\s\S]*?<\/a>/g) ?? []).join(''));
       assert.deepEqual(current.map(a => a.href), [...topics, account].filter(href => href === path), path);
     }
     const shortcuts = main(await html(local('/'))).match(/<section[^>]*id="home-services"[\s\S]*?<\/section>/)?.[0] ?? '';
-    assert.deepEqual(anchors(shortcuts).map(a => a.href.split('#')[0]), topics.filter(path => path !== local('/services/')));
+    assert.deepEqual(anchors(shortcuts).map(a => a.href.split('#')[0]), topics.filter(path => path !== local('/hiligaynon/')));
   }
 });
 
@@ -552,19 +553,19 @@ test('Both languages preserve the licensing date, MIT license and earlier permis
   for (const article of [en, es]) assert.match(text(article), /MIT/);
 });
 
-test('Spanish Notes and the IT tip open published Spanish posts and return to the correct homepage', async () => {
+test('Spanish Posts and the IT tip open published Spanish posts and return to the correct homepage', async () => {
   const home = main(await html('/es/'));
-  const notes = home.split('id="notes"')[1]?.split('</section>')[0];
-  assert(notes, 'Missing /es/#notes');
-  const posts = anchors(notes).map(link => link.href);
+  const section = home.split('id="posts"')[1]?.split('</section>')[0];
+  assert(section, "Missing /es/#posts");
+  const posts = anchors(section).map(link => link.href);
   const tip = '/es/notas/prueba-una-clave-de-acceso/';
   assert(posts.includes(tip));
   assert(posts.includes('/es/notas/por-que-cree-keegoid/'));
   assert(anchors(main(await html('/es/servicios/soporte-informatico/'))).some(link => link.href === tip));
-  for (const post of posts.filter(href => !href.includes('#notes'))) {
+  for (const post of posts.filter(href => !href.includes('#posts'))) {
     assert(post.startsWith('/es/notas/'), post);
     const article = main(await html(post));
-    assert(anchors(article).some(link => link.href === '/es/#notes'), post);
+    assert(anchors(article).some(link => link.href === '/es/#posts'), post);
     assert.match(text(article), /Publicado el/);
   }
 });
