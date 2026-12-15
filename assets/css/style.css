@@ -673,9 +673,9 @@ html { overflow-x:clip; }
 /* Text beside a drawing (beside shortcode) */
 .beside {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 2.25rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 2rem;
+  align-items: start;
   margin: 0 0 1.5rem;
 }
 .beside-copy > :last-child { margin-bottom: 0; }
