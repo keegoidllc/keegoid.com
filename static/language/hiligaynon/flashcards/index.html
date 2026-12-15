@@ -62,7 +62,7 @@ function save(){const disk=load();for(const id in disk.c){const d=disk.c[id],m=s
  try{localStorage.setItem(KEY,JSON.stringify(st));$('warn').hidden=true}catch(e){$('warn').hidden=false}}
 const cards=[];LS.forEach(l=>l.L.forEach((r,i)=>{if(i<l.L.length-1)cards.push({id:l.n+'-'+(i+1),l,s:i+1,r})}));
 const $=id=>document.getElementById(id),au=$('au');
-let cur=null,stopAt=null,force=false,tok=0,shown=false;
+let cur=null,stopAt=null,force=false,tok=0,shown=false,active=false;
 function today(){return new Date().toDateString()}
 function pool(){return cards.filter(c=>st.on[c.l.n])}
 function pick(){const now=Date.now(),p=pool();
@@ -85,7 +85,7 @@ function hush(){tok++;au.pause();stopAt=null}
 au.addEventListener('play',()=>requestAnimationFrame(tick));
 au.addEventListener('timeupdate',()=>{if(stopAt!==null&&au.currentTime>=stopAt)hush()});
 function tick(){if(stopAt!==null&&au.currentTime>=stopAt)hush();if(stopAt!==null&&!au.paused)requestAnimationFrame(tick)}
-function show(){hush();shown=false;stats();cur=pick();$('study').hidden=!cur;$('done').hidden=!!cur;
+function show(){if(!active)return;hush();shown=false;stats();cur=pick();$('study').hidden=!cur;$('done').hidden=!!cur;
  if(!cur){const p=pool().filter(c=>st.c[c.id]);const nx=p.length?Math.min(...p.map(c=>st.c[c.id].due)):0;
   $('next').textContent=nx?'Next card is due '+new Date(nx).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})+'.':'Pick a lesson above.';return}
  drawPic(cur);$('grade').hidden=true;$('pre').hidden=false;$('a').textContent='';
@@ -94,7 +94,7 @@ function show(){hush();shown=false;stats();cur=pick();$('study').hidden=!cur;$('
  else{$('q').textContent=cur.r[1];$('a').textContent=tag+' · say it out loud';$('play').hidden=true}}
 $('show').onclick=()=>{shown=true;drawPic(cur);$('q').textContent=cur.r[0];$('a').textContent=cur.r[1];$('pre').hidden=true;$('grade').hidden=false;if(st.mode==='S')play()};
 $('play').onclick=play;
-document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;let c=st.c[cur.id];
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(!active||!cur)return;const g=+b.dataset.g;let c=st.c[cur.id];
  if(!c){c={box:0};if(st.newDay!==today()){st.newDay=today();st.newN=0}st.newN++}
  const now=Date.now();
  if(g===0){c.box=0;c.due=now+60e3}
@@ -102,13 +102,13 @@ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.datas
  else{c.box=Math.min(IV.length-1,c.box+(g===3?2:1));c.due=now+IV[c.box]*DAY}
  c.at=now;st.c[cur.id]=c;save();show()});
 function chips(){$('les').innerHTML='';LS.forEach(l=>{const b=document.createElement('button');b.className='chip';b.textContent=l.n+'. '+l.t;b.setAttribute('aria-pressed',!!st.on[l.n]);
- b.onclick=()=>{st.on[l.n]=st.on[l.n]?0:1;save();chips();show()};$('les').appendChild(b)});
+ b.onclick=()=>{if(!active)return;st.on[l.n]=st.on[l.n]?0:1;save();chips();show()};$('les').appendChild(b)});
  $('mL').setAttribute('aria-pressed',st.mode==='L');$('mS').setAttribute('aria-pressed',st.mode==='S')}
-$('mL').onclick=()=>{st.mode='L';save();chips();show()};$('mS').onclick=()=>{st.mode='S';save();chips();show()};
+$('mL').onclick=()=>{if(!active)return;st.mode='L';save();chips();show()};$('mS').onclick=()=>{if(!active)return;st.mode='S';save();chips();show()};
 $('more').onclick=()=>{force=true;show();force=false};
-window.addEventListener('storage',e=>{if(e.key===KEY){st=load();chips();show()}});
-function start(){chips();show()}
-function busy(){$('study').hidden=true;$('done').hidden=true;$('les').hidden=true;$('stats').textContent='';$('busy').hidden=false}
+window.addEventListener('storage',e=>{if(active&&e.key===KEY){st=load();chips();show()}});
+function start(){active=true;chips();show()}
+function busy(){active=false;document.querySelectorAll('.top button').forEach(b=>b.disabled=true);$('mL').parentNode.hidden=true;$('study').hidden=true;$('done').hidden=true;$('les').hidden=true;$('stats').textContent='';$('busy').hidden=false}
 if(navigator.locks)navigator.locks.request('hil-cards',{ifAvailable:true},l=>{if(!l){busy();return}start();return new Promise(()=>{})});
 else start();
 </script></body></html>
