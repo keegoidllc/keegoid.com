@@ -86,7 +86,8 @@ au.addEventListener('play',()=>requestAnimationFrame(tick));
 au.addEventListener('timeupdate',()=>{if(stopAt!==null&&au.currentTime>=stopAt)hush()});
 function tick(){if(stopAt!==null&&au.currentTime>=stopAt)hush();if(stopAt!==null&&!au.paused)requestAnimationFrame(tick)}
 function show(){if(!active)return;hush();shown=false;stats();cur=pick();$('study').hidden=!cur;$('done').hidden=!!cur;
- if(!cur){const p=pool().filter(c=>st.c[c.id]);const nx=p.length?Math.min(...p.map(c=>st.c[c.id].due)):0;
+ if(!cur){const p=pool().filter(c=>st.c[c.id]);let nx=p.length?Math.min(...p.map(c=>st.c[c.id].due)):0;
+  if(pool().some(c=>!st.c[c.id])){const t=new Date();t.setHours(24,0,0,0);if(!nx||t<nx)nx=+t}
   $('next').textContent=nx?'Next card is due '+new Date(nx).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})+'.':'Pick a lesson above.';return}
  drawPic(cur);$('grade').hidden=true;$('pre').hidden=false;$('a').textContent='';
  const tag='Lesson '+cur.l.n+' · '+cur.l.t+(st.c[cur.id]?'':' · new');
@@ -107,7 +108,7 @@ function chips(){$('les').innerHTML='';LS.forEach(l=>{const b=document.createEle
 $('mL').onclick=()=>{if(!active)return;st.mode='L';save();chips();show()};$('mS').onclick=()=>{if(!active)return;st.mode='S';save();chips();show()};
 $('more').onclick=()=>{force=true;show();force=false};
 window.addEventListener('storage',e=>{if(active&&e.key===KEY){st=load();chips();show()}});
-function start(){active=true;chips();show()}
+function start(){st=load();active=true;chips();show()}
 function busy(){active=false;document.querySelectorAll('.top button').forEach(b=>b.disabled=true);$('mL').parentNode.hidden=true;$('study').hidden=true;$('done').hidden=true;$('les').hidden=true;$('stats').textContent='';$('busy').hidden=false}
 if(navigator.locks)navigator.locks.request('hil-cards',{ifAvailable:true},l=>{if(!l){busy();return}start();return new Promise(()=>{})}).catch(start);
 else start();
