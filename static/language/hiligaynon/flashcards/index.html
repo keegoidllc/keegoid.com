@@ -58,7 +58,9 @@ function load(){let v={};try{v=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}c
  v.c=v.c||{};v.on=v.on||{1:1,2:1,3:1,4:1};v.mode=v.mode||'L';v.newDay=v.newDay||'';v.newN=v.newN||0;return v}
 let st=load();
 function save(){const disk=load();for(const id in disk.c){const d=disk.c[id],m=st.c[id];if(!m||(d.at||0)>(m.at||0))st.c[id]=d}
+ if(disk.newDay!==st.newDay&&disk.newDay===today()){st.newDay=disk.newDay;st.newN=disk.newN}
  if(disk.newDay===st.newDay)st.newN=Math.max(st.newN,disk.newN);
+ st.newN=Math.max(st.newN,Object.values(st.c).filter(c=>c.n&&c.n===st.newDay).length);
  try{localStorage.setItem(KEY,JSON.stringify(st));$('warn').hidden=true}catch(e){$('warn').hidden=false}}
 const cards=[];LS.forEach(l=>l.L.forEach((r,i)=>{if(i<l.L.length-1)cards.push({id:l.n+'-'+(i+1),l,s:i+1,r})}));
 const $=id=>document.getElementById(id),au=$('au');
@@ -97,7 +99,7 @@ function show(quiet){if(!active)return;clearTimeout(wake);wake=null;hush();shown
 $('show').onclick=()=>{if(!active||!cur)return;shown=true;drawPic(cur);$('q').textContent=cur.r[0];$('a').textContent=cur.r[1];$('pre').hidden=true;$('grade').hidden=false;if(st.mode==='S')play()};
 $('play').onclick=()=>{if(active)play()};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(!active||!cur)return;const g=+b.dataset.g;let c=st.c[cur.id];
- if(!c){c={box:0};if(st.newDay!==today()){st.newDay=today();st.newN=0}st.newN++}
+ if(!c){c={box:0,n:today()};if(st.newDay!==today()){st.newDay=today();st.newN=0}st.newN++}
  const now=Date.now();
  if(g===0){c.box=0;c.due=now+60e3}
  else if(g===1){c.due=now+Math.max(10*60e3,IV[c.box]*DAY*0.5)}
@@ -109,7 +111,9 @@ function chips(){$('les').innerHTML='';LS.forEach(l=>{const b=document.createEle
 $('mL').onclick=()=>{if(!active)return;st.mode='L';save();chips();show()};$('mS').onclick=()=>{if(!active)return;st.mode='S';save();chips();show()};
 $('more').onclick=()=>{force=true;show();force=false};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active&&!cur)show(true)});
-window.addEventListener('storage',e=>{if(active&&e.key===KEY){st=load();chips();show(true)}});
+// Another tab saved. If its write missed a newer grade of ours (two tabs saving at once), save ours back.
+function synced(){const d=load();if(Object.keys(st.c).some(id=>!d.c[id]||(st.c[id].at||0)>(d.c[id].at||0)))save();else st=d}
+window.addEventListener('storage',e=>{if(active&&e.key===KEY){synced();chips();show(true)}});
 function start(){st=load();active=true;chips();show()}
 function busy(){active=false;hush();clearTimeout(wake);document.querySelectorAll('.top button').forEach(b=>b.disabled=true);$('mL').parentNode.hidden=true;$('study').hidden=true;$('done').hidden=true;$('les').hidden=true;$('stats').textContent='';$('busy').hidden=false}
 // Without Web Locks every tab runs; save() merges card by card and keeps each card's newest grade.

@@ -917,28 +917,48 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
   });
 
   test(`${name} flashcards merge grades from two tabs`, async () => {
-    // Runs the page's own load and save in two simulated tabs that share one localStorage, as without Web Locks.
+    // Runs the page's own load, save and storage sync in simulated tabs that share one localStorage, as without Web Locks.
     const page = await html(`/language/${lang}/flashcards/`);
-    const src = ['function load\\(\\)\\{[\\s\\S]*?return v\\}', "function save\\(\\)\\{[\\s\\S]*?\\$\\('warn'\\)\\.hidden=false\\}\\}"]
+    const src = ['function today\\(\\)\\{[^}]*\\}', 'function load\\(\\)\\{[\\s\\S]*?return v\\}', "function save\\(\\)\\{[\\s\\S]*?\\$\\('warn'\\)\\.hidden=false\\}\\}", 'function synced\\(\\)\\{[^\\n]*\\}']
       .map(re => page.match(new RegExp(re))[0]).join('\n');
     const KEY = page.match(/KEY='([^']+)'/)[1];
     const store = new Map();
-    const localStorage = { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)) };
+    const tabs = [];
     const tab = () => {
-      const ctx = { localStorage, KEY, $: () => ({}) };
+      // stale: a snapshot this tab reads instead of storage, to interleave two tabs' read and write.
+      const ctx = { KEY, $: () => ({}), stale: null };
+      ctx.localStorage = {
+        getItem: k => ctx.stale ?? store.get(k) ?? null,
+        setItem: (k, v) => {
+          const old = store.get(k);
+          store.set(k, String(v));
+          if (old !== String(v)) for (const t of tabs) if (t !== ctx) t.synced();
+        },
+      };
       vm.createContext(ctx);
-      vm.runInContext(`var st;${src};st=load();function grade(id,at){st.c[id]={at,s:at};save()}`, ctx);
+      vm.runInContext(`var st;${src};st=load();
+        function grade(id,at){if(!st.c[id])st.newDay=today(),st.newN=(st.newN||0)+1;st.c[id]={at,n:today()};save()}`, ctx);
+      tabs.push(ctx);
       return ctx;
     };
+    const disk = () => JSON.parse(store.get(KEY));
     const a = tab(), b = tab();
     a.grade('1-1', 1);
     b.grade('1-2', 2);
-    a.grade('1-3', 3);
     b.grade('1-1', 4);
-    a.grade('1-2', 1.5);
-    const disk = JSON.parse(store.get(KEY)).c;
-    assert.deepEqual(Object.keys(disk).sort(), ['1-1', '1-2', '1-3'], 'grades from both tabs are kept');
-    assert.equal(disk['1-1'].at, 4, 'the newest grade of a card wins');
-    assert.equal(disk['1-2'].at, 2, 'an older in-memory grade does not overwrite a newer one');
+    a.st.c['1-1'] = { at: 3 };
+    a.st.c['1-2'] = { at: 1.5 };
+    a.localStorage.setItem(KEY, JSON.stringify(a.st));
+    assert.equal(disk().c['1-1'].at, 4, 'a stale write is repaired: the newest grade of a card wins');
+    assert.equal(disk().c['1-2'].at, 2, 'an older grade does not overwrite a newer one');
+
+    a.stale = store.get(KEY);
+    b.grade('1-3', 5);
+    a.grade('1-4', 6);
+    a.stale = null;
+    a.synced();
+    b.synced();
+    assert.deepEqual(Object.keys(disk().c).sort(), ['1-1', '1-2', '1-3', '1-4'], 'two tabs saving at once keep both grades');
+    for (const t of [a, b]) assert.equal(t.st.newN, 4, 'each tab counts every new card seen today');
   });
 }
