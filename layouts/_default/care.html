@@ -1,5 +1,7 @@
 {{ define "main" }}
 {{ $plan := .Site.GetPage "/services/guilt-free-it" }}
+{{ $account := .Site.GetPage "/account" }}
+{{ if not $account }}{{ errorf "Missing the account page for %s" .RelPermalink }}{{ end }}
 {{ if not $plan }}{{ errorf "Missing the Guilt-Free IT service page for %s" .RelPermalink }}{{ end }}
 <main id="main-content" tabindex="-1">
   <section class="wrap hero" aria-labelledby="title">
@@ -26,12 +28,13 @@
         <a class="choice" aria-labelledby="care-choice-{{ $i }} care-price-{{ $i }}" href="{{ $target.RelPermalink }}">
           {{ partial "diagrams/icon.html" .icon }}
           <h3>{{ .heading }}</h3>
-          <strong id="care-choice-{{ $i }}">{{ .label }} <span aria-hidden="true">→</span></strong>
+          <strong id="care-choice-{{ $i }}">{{ .label | default $target.Title }} <span aria-hidden="true">→</span></strong>
           <span class="choice-price" id="care-price-{{ $i }}">{{ .price | default $target.Params.price }}</span>
           <p>{{ .summary }}</p>
         </a>
       {{ end }}
     </div>
+    <p class="care-account"><a href="{{ $account.RelPermalink }}">{{ i18n "careAccount" }} <span aria-hidden="true">→</span></a></p>
   </section>
 
   <div class="wrap">{{ partial "diagrams/care-cycle.html" . }}</div>

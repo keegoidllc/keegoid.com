@@ -12,31 +12,13 @@ reassurance = "Windows, Mac y Linux · Acceso remoto solo con tu permiso · Canc
 [[choices]]
 page = "/services/guilt-free-it"
 icon = "computer"
-heading = "Ayuda en casa"
-label = "Uso personal"
-price = "$30 al mes por computadora"
-summary = "Dudas, actualizaciones y arreglos para la computadora que usas en casa."
-
-[[choices]]
-page = "/services/guilt-free-it"
-icon = "system"
-heading = "Cuidado para tu negocio"
-label = "Uso empresarial"
-price = "$50 al mes por computadora"
-summary = "Mantenimiento y soporte remoto para las computadoras de las que depende tu trabajo."
+heading = "Cuida mis computadoras"
+price = "$30 uso personal · $50 uso empresarial, por computadora al mes"
+summary = "Mantenimiento mensual, actualizaciones y ayuda remota para las computadoras que usas en casa o en el trabajo."
 
 [[choices]]
 page = "/services/backups"
 icon = "restore"
 heading = "Protege tus archivos"
-label = "Copias de seguridad"
 summary = "Agrega a tu plan la configuración y revisión de tus copias y practica recuperar un archivo."
-
-[[choices]]
-page = "/account"
-icon = "check"
-heading = "Ya soy cliente"
-label = "Tu cuenta"
-price = "Facturación y pago automático"
-summary = "Inicia sesión para ver tus equipos, los informes de mantenimiento y tus facturas."
 +++

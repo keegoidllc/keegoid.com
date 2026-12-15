@@ -836,7 +836,7 @@ test('Spanish readers get the same free offer with English email and localized d
   }
 });
 
-test('The Guilt-Free IT landing page leads to the plan, backups and account in both languages', async () => {
+test('The Guilt-Free IT landing page offers its two services and an account link in both languages', async () => {
   for (const [path, plan, backups, account] of [
     ['/guilt-free-it/', '/services/guilt-free-it/', '/services/backups/', '/account/'],
     ['/es/guilt-free-it/', '/es/servicios/soporte-informatico/', '/es/servicios/copias-de-seguridad/', '/es/cuenta/'],
@@ -845,6 +845,8 @@ test('The Guilt-Free IT landing page leads to the plan, backups and account in b
     const links = anchors(page).map(a => a.href);
     for (const href of [plan, backups, account]) assert(links.includes(href), `${path} → ${href}`);
     assert(links.indexOf(plan) < links.indexOf(backups), `${path} puts the plan first`);
+    assert.equal((page.match(/class="choice"/g) || []).length, 2, `${path} shows one card per service`);
+    assert.match(text(page), /Guilt-Free IT/, path);
     assert.match(page, /class="care-cycle"/, path);
     assert.match(text(page), /\$30/, path);
     assert.match(text(page), /\$50/, path);
