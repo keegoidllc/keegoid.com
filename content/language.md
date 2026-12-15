@@ -9,7 +9,7 @@ Lessons I'm building as I learn, each with pictures and audio you can replay.
 
 ## Hiligaynon
 
-Picture-story lessons for learning Hiligaynon, the language of Iloilo and Negros Occidental in the Philippines. Each lesson draws a scene step by step and plays a short spoken line for each step. Try to get the meaning from the picture before you show the English.
+Picture-story lessons for learning Hiligaynon, built on [comprehensible input](https://en.wikipedia.org/wiki/Comprehensible_input): you learn by understanding messages just a little beyond what you already know. Hiligaynon is the language of Iloilo and Negros Occidental in the Philippines. Each lesson draws a scene step by step and plays a short spoken line for each step. Try to get the meaning from the picture before you show the English.
 
 1. [Mr. Spock: parts of the face](/language/hiligaynon/lesson-1/)
 2. [Greetings](/language/hiligaynon/lesson-2/)

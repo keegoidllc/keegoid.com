@@ -860,6 +860,10 @@ test('The Language page has Hiligaynon and Mandarin sections and the old Hiligay
     assert.match(page, /<h2 id="hiligaynon"/, path);
     assert.match(page, /<h2 id="mandarin"/, path);
   }
+  const wiki = { '/language/': 'https://en.wikipedia.org/wiki/Comprehensible_input', '/es/idiomas/': 'https://es.wikipedia.org/wiki/Hip%C3%B3tesis_de_entrada' };
+  for (const [path, href] of Object.entries(wiki)) {
+    assert(anchors(main(await html(path))).some(a => a.href === href), `${path} links comprehensible input on Wikipedia`);
+  }
   const redirects = await readFile(new URL('../static/_redirects', import.meta.url), 'utf8');
   assert.match(redirects, /^\/hiligaynon\/ \/language\/ 301$/m);
   assert.match(redirects, /^\/es\/hiligaynon\/ \/es\/idiomas\/ 301$/m);
