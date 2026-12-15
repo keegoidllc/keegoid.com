@@ -82,7 +82,7 @@ function drawPic(c){const svg=$('pic');svg.innerHTML=c.l.svg;if(st.mode==='S'&&!
  if(g.dataset.s)v=+g.dataset.s<=c.s;else if(g.dataset.on){const[a,b]=g.dataset.on.split('-').map(Number);v=c.s>=a&&c.s<=b}
  if(g.dataset.s||g.dataset.on)g.style.opacity=v?1:0})}
 function play(){if(!cur)return;const r=cur.r,my=++tok;const f='../lesson-'+cur.l.n+'/audio.mp3';if(!au.src.endsWith('/lesson-'+cur.l.n+'/audio.mp3'))au.src=f;
- stopAt=r[3];const go=()=>{if(my!==tok)return;try{au.currentTime=r[2];const p=au.play();if(p)p.catch(()=>{if(my===tok)stopAt=null})}catch(e){if(my===tok)stopAt=null}};
+ stopAt=r[3];const go=()=>{if(my!==tok)return;if(holds&&!holds()){busy();return}try{au.currentTime=r[2];const p=au.play();if(p)p.catch(()=>{if(my===tok)stopAt=null})}catch(e){if(my===tok)stopAt=null}};
  if(au.readyState>=1)go();else au.addEventListener('loadedmetadata',go,{once:true})}
 function hush(){tok++;au.pause();stopAt=null}
 au.addEventListener('play',()=>requestAnimationFrame(tick));
@@ -121,11 +121,12 @@ function lease(){const LK=KEY+'-tab',me=Math.random().toString(36).slice(2);let 
  const fresh=()=>{const o=read();return !!o&&o.id!==me&&Date.now()-o.t<15e3};
  const write=()=>{try{localStorage.setItem(LK,JSON.stringify({id:me,t:Date.now()}));return true}catch(e){return false}};
  if(fresh()){busy();return}if(!write()){start();return}
+ addEventListener('pagehide',()=>{if(read()?.id===me)try{localStorage.removeItem(LK)}catch(e){}});
  setTimeout(()=>{if(!mine()){busy();return}holds=mine;
   h=setInterval(()=>{if(!mine()){clearInterval(h);busy();return}write()},2e3);
-  addEventListener('pagehide',()=>{if(read()?.id===me)try{localStorage.removeItem(LK)}catch(e){}});
   addEventListener('pageshow',e=>{if(!e.persisted||!active)return;if(fresh()){clearInterval(h);busy()}else write()});
-  // A heartbeat racing a new tab's claim is settled by that tab's 400ms check, and save() reads the stored owner every time.
+  // A new tab claims only a lease left unrenewed for 15s. A heartbeat that renews just as a new tab claims is settled
+  // by that tab's 400ms check; whichever tab is named in storage after it owns the deck, and save() and play check that every time.
   start()},400)}
 if(navigator.locks)navigator.locks.request('zh-cards',{ifAvailable:true},l=>{if(!l){busy();return}start();return new Promise(()=>{})}).catch(lease);
 else lease();

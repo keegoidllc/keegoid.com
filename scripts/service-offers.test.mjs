@@ -1001,6 +1001,16 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
     assert.ok(e.active && d.isBusy, 'if another tab took over meanwhile, the restored page goes busy');
 
     store.clear();
+    timers.clear();
+    const g = tab();
+    g.on.pagehide();
+    advance(500);
+    assert.equal(store.has(LK), false, 'a tab closed before its claim settles leaves no lease behind');
+    const h = tab();
+    advance(500);
+    assert.ok(h.active, 'so the next tab opens straight away');
+
+    store.clear();
     broken = true;
     const f = tab();
     assert.ok(f.active && !f.isBusy, 'when storage cannot be written, the deck still opens');
