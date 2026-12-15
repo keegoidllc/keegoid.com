@@ -1,6 +1,6 @@
 +++
 title = "Language"
-description = "Language-learning lessons from Keegan Mullaney: picture stories and audio flashcards for Hiligaynon, with Mandarin to follow."
+description = "Language-learning lessons from Keegan Mullaney: picture-story lessons with audio for Hiligaynon, with Mandarin to follow."
 outputs = ["HTML"]
 content_offer = "reserved"
 +++
@@ -15,8 +15,6 @@ Picture-story lessons for learning Hiligaynon, the language of Iloilo and Negros
 2. [Greetings](/language/hiligaynon/lesson-2/)
 3. [At the fruit stand: yes, no, please](/language/hiligaynon/lesson-3/)
 4. [How much is this? Numbers and money](/language/hiligaynon/lesson-4/)
-
-**[Flashcards](/language/hiligaynon/flashcards/)** review lines from all four lessons. Cards you know come back less often, and your progress stays in your browser.
 
 The audio uses Filipino voices because no Hiligaynon voices exist yet, so the accent may lean Tagalog.
 
