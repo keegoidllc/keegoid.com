@@ -16,6 +16,8 @@ Picture-story lessons for learning Hiligaynon, the language of Iloilo and Negros
 3. [At the fruit stand: yes, no, please](/language/hiligaynon/lesson-3/)
 4. [How much is this? Numbers and money](/language/hiligaynon/lesson-4/)
 
+**[Flashcards](/language/hiligaynon/flashcards/)** review lines from all four lessons. Cards you know come back less often, and your progress stays in your browser.
+
 The audio uses Filipino voices because no Hiligaynon voices exist yet, so the accent may lean Tagalog.
 
 ## Mandarin

@@ -876,3 +876,13 @@ test('The Hiligaynon lessons are linked from the Language page and their audio i
     await readFile(new URL(`../static/language/hiligaynon/lesson-${n}/audio.mp3`, import.meta.url));
   }
 });
+
+test('The Hiligaynon flashcards are linked from the Language page and play audio from the lesson folders', async () => {
+  for (const path of ['/language/', '/es/idiomas/']) {
+    assert(anchors(main(await html(path))).map(a => a.href).includes('/language/hiligaynon/flashcards/'), `${path} → flashcards`);
+  }
+  const page = await html('/language/hiligaynon/flashcards/');
+  assert.match(page, /'\.\.\/lesson-'\+cur\.l\.n\+'\/audio\.mp3'/);
+  assert.match(page, /navigator\.locks/);
+  assert.match(page, /All Hiligaynon lessons/);
+});
