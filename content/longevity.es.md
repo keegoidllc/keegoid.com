@@ -1,24 +1,24 @@
 +++
 title = "Longevity, Reconsidered en español"
-description = "Jesse y Lara exploran la investigación sobre péptidos en cortos animados. Conoce la serie en español y suscríbete gratis al boletín en inglés."
+description = "¿Qué pudieron volver a hacer? Jesse y Lara exploran la ciencia de vivir más años con buena salud, a partir de estudios en personas. Lee el boletín en inglés."
 layout = "longevity"
 landing = true
 outputs = ["HTML"]
 content_offer = "reserved"
-intro = "¿Podría un péptido ayudar a recuperar algo tan cotidiano como acordarse de una llamada pendiente? Jesse y Lara examinan un estudio a la vez y debaten qué haría falta para saberlo."
+intro = "¿Podrías cruzar sin ayuda una habitación con poca luz? ¿Pasar una tarde sin estar conectado a una bomba de infusión? Así exploran Jesse y Lara la ciencia de vivir más años con buena salud."
 subscribe_url = "https://longevityreconsidered.substack.com/subscribe"
 status = "Estamos preparando la primera temporada. El idioma predeterminado del boletín es el inglés."
 
 [scene]
-title = "Acuérdate del martes"
-question = "¿Cómo se prueba un tratamiento para la pérdida de memoria si todavía no se sabe cuánto llega al cerebro?"
-summary = "Nuestra primera historia gira en torno a un ensayo con insulina por vía nasal, un atomizador que falla y una llamada que importa más que el resultado de una prueba."
+title = "¿Qué pudieron volver a hacer?"
+question = "En cada corto animado, Jesse y Lara debaten qué cambió en la vida diaria de quienes participaron en un estudio."
+summary = "Jesse se fija en lo que midieron los investigadores. Lara quiere saber si ya puede hacer planes para salir a cenar."
 dialogue = [
-  { speaker = "Lara", line = "Imagina que el próximo martes tengo una entrevista de trabajo." },
-  { speaker = "Jesse", line = "Entrevista de trabajo. El próximo martes." },
-  { speaker = "Lara", line = "Qué orgulloso estás de ti mismo." },
-  { speaker = "Jesse", line = "Dos de dos." },
-  { speaker = "Lara", line = "La prueba ni siquiera empezó." }
+  { speaker = "Jesse", line = "Supón que necesitas menos líquido por vía intravenosa." },
+  { speaker = "Lara", line = "¿Me queda una noche libre?" },
+  { speaker = "Jesse", line = "A lo mejor solo te dan una bolsa más chica." },
+  { speaker = "Lara", line = "¿Y me llevo la bolsita a cenar?" },
+  { speaker = "Jesse", line = "Veamos si contaron los días." }
 ]
 +++
 

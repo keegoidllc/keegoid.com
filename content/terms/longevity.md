@@ -5,9 +5,9 @@ outputs = ["HTML"]
 content_offer = "reserved"
 +++
 
-**Subscription & editorial terms** · December 12, 2026 · [Reader privacy](#privacy)
+**Subscription & editorial terms** · December 19, 2026 · [Reader privacy](#privacy)
 
-Keegoid LLC publishes [Longevity, Reconsidered](/longevity/), an animated series and newsletter about peptide research. **Subscribing is free.** You can unsubscribe using the link in any newsletter. A free subscription will never turn into a paid one automatically.
+Keegoid LLC publishes [Longevity, Reconsidered](/longevity/), an animated series and newsletter about research on health and longevity. **Subscribing is free.** You can unsubscribe using the link in any newsletter. A free subscription will never turn into a paid one automatically.
 
 ## What stays free
 

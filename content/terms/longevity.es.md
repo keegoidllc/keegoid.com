@@ -7,9 +7,9 @@ outputs = ["HTML"]
 content_offer = "reserved"
 +++
 
-**Condiciones de suscripción y criterios editoriales** · 12 de diciembre de 2026 · [Privacidad de los lectores](#privacy)
+**Condiciones de suscripción y criterios editoriales** · 19 de diciembre de 2026 · [Privacidad de los lectores](#privacy)
 
-Keegoid LLC publica [Longevity, Reconsidered](/es/longevity/), una serie animada y un boletín sobre la investigación de péptidos. **La suscripción es gratuita.** El idioma predeterminado del boletín es el inglés. Puedes cancelar la suscripción mediante el enlace que aparece en cada correo. Una suscripción gratuita nunca se convertirá en una de pago de forma automática.
+Keegoid LLC publica [Longevity, Reconsidered](/es/longevity/), una serie animada y un boletín sobre investigaciones en salud y longevidad. **La suscripción es gratuita.** El idioma predeterminado del boletín es el inglés. Puedes cancelar la suscripción mediante el enlace que aparece en cada correo. Una suscripción gratuita nunca se convertirá en una de pago de forma automática.
 
 ## Qué seguirá siendo gratuito
 
