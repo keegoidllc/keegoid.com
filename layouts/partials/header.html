@@ -8,19 +8,13 @@
     <div class="topics">
       {{ $topics := slice
         (dict "page" "/guilt-free-it" "label" "help")
-        (dict "page" "/ai" "label" "consulting")
+        (dict "page" "/ai" "label" "ai")
         (dict "page" "/longevity" "label" "series")
         (dict "page" "/language" "label" "language")
       }}
       {{ range $topics }}
         {{ $url := relref $ .page }}
-        <a href="{{ $url }}"{{ if eq $.RelPermalink $url }} aria-current="page"{{ end }}>
-          {{- if eq .label "consulting" -}}
-            <span class="topic-full">{{ i18n .label }}</span><span class="topic-short">{{ i18n "consultingShort" }}</span>
-          {{- else -}}
-            {{ i18n .label }}
-          {{- end -}}
-        </a>
+        <a href="{{ $url }}"{{ if eq $.RelPermalink $url }} aria-current="page"{{ end }}>{{ i18n .label }}</a>
       {{ end }}
       <a href="{{ .Site.Home.RelPermalink }}#posts">{{ i18n "posts" }}</a>
     </div>

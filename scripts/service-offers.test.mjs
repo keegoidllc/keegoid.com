@@ -889,6 +889,15 @@ test('language pages link to each language section from the intro and from its h
   }
 });
 
+test('main nav uses single-word labels, with Blog for the posts section', async () => {
+  for (const [path, labels] of [['/', ['Guilt-Free IT', 'AI', 'Longevity', 'Language', 'Blog']], ['/es/', ['Guilt-Free IT', 'IA', 'Longevidad', 'Idiomas', 'Blog']]]) {
+    const page = await html(path);
+    const topics = page.match(/<div class="topics">([\s\S]*?)<\/div>/)[1];
+    assert.deepEqual([...topics.matchAll(/<a [^>]*>([^<]*)<\/a>/g)].map(m => m[1].trim()), labels, `${path} nav labels`);
+    assert.match(page, /<h2 id="posts-heading">Blog<\/h2>/, `${path} posts section is headed Blog`);
+  }
+});
+
 const LESSONS = [1, 2, 3, 4, 5, 6, 7, 8];
 for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], ['mandarin', 'Mandarin', 'Bund'], ['spanish', 'Spanish', 'Bellas Artes']]) {
   test(`The ${name} lessons are linked from the Language page and their audio is present`, async () => {
