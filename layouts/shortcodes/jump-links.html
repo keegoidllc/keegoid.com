@@ -1,0 +1,7 @@
+{{- /* In-page links to the page's sections, one "anchor=Label" per argument:
+     {{< jump-links "hiligaynon=Hiligaynon" "mandarin=Mandarin" >}} */ -}}
+<nav class="jump-links" aria-label="{{ cond (eq .Page.Lang "es") "En esta página" "On this page" }}">
+  {{- range .Params }}{{ $p := split . "=" }}
+  <a href="#{{ index $p 0 }}">{{ index $p 1 }}</a>
+  {{- end }}
+</nav>

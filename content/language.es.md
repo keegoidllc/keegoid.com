@@ -4,6 +4,7 @@ slug = "idiomas"
 description = "Lecciones para aprender idiomas con Keegan Mullaney: lecciones con historias ilustradas, audio y tarjetas de repaso en hiligaynon, mandarín y español."
 outputs = ["HTML"]
 content_offer = "reserved"
+heading_links = true
 
 [[lessons]]
 url = "/language/hiligaynon/lesson-1/"
@@ -175,6 +176,8 @@ line = "¿Dónde está la iglesia?"
 +++
 
 Lecciones que preparo mientras aprendo, con imágenes y audio que puedes repetir.
+
+{{< jump-links "hiligaynon=Hiligaynon" "mandarin=Mandarín" "spanish=Español" >}}
 
 ## Hiligaynon {#hiligaynon}
 

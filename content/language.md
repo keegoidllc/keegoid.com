@@ -3,6 +3,7 @@ title = "Language"
 description = "Language-learning lessons from Keegan Mullaney: picture-story lessons with audio and flashcards for Hiligaynon, Mandarin and Spanish."
 outputs = ["HTML"]
 content_offer = "reserved"
+heading_links = true
 
 [[lessons]]
 url = "/language/hiligaynon/lesson-1/"
@@ -182,6 +183,8 @@ meaning = "where is the church?"
 +++
 
 Lessons I'm building as I learn, each with pictures and audio you can replay.
+
+{{< jump-links "hiligaynon=Hiligaynon" "mandarin=Mandarin" "spanish=Spanish" >}}
 
 ## Hiligaynon
 

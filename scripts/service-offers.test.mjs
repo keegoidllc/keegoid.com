@@ -877,6 +877,18 @@ test('The Language page has Hiligaynon, Mandarin and Spanish sections and the ol
   assert.match(redirects, /^\/es\/hiligaynon\/ \/es\/idiomas\/ 301$/m);
 });
 
+test('language pages link to each language section from the intro and from its heading', async () => {
+  for (const path of ['/language/', '/es/idiomas/']) {
+    const page = main(await html(path));
+    const nav = page.match(/<nav class="jump-links"[^>]*>([\s\S]*?)<\/nav>/);
+    assert(nav, `${path} has jump links`);
+    assert.deepEqual([...nav[1].matchAll(/href="#([a-z]+)"/g)].map(m => m[1]), ['hiligaynon', 'mandarin', 'spanish'], `${path} jump links in order`);
+    for (const id of ['hiligaynon', 'mandarin', 'spanish']) {
+      assert.match(page, new RegExp(`<h2 id="${id}"><a class="heading-link" href="#${id}">`), `${path} ${id} heading links to itself`);
+    }
+  }
+});
+
 const LESSONS = [1, 2, 3, 4, 5, 6, 7, 8];
 for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], ['mandarin', 'Mandarin', 'Bund'], ['spanish', 'Spanish', 'Bellas Artes']]) {
   test(`The ${name} lessons are linked from the Language page and their audio is present`, async () => {
