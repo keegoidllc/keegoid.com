@@ -224,6 +224,8 @@ The audio uses standard Mandarin voices, so have a native speaker check anything
 Picture-story lessons in the Spanish of [Mexico City](https://en.wikipedia.org/wiki/Mexico_City), the largest Spanish-speaking city in the world. They tell the same stories as the Hiligaynon and Mandarin lessons.
 
 They use everyday Mexican words, like *combi*, *fonda* and *aquí mero*. Spanish is spelled the way it sounds, so read along as you listen.
+
+It's also the Spanish you'll hear most in the United States, from shops and radio to the people next door.
 {{< /beside >}}
 
 {{< lesson-tree set="spanish_lessons" lang="es-MX" aria="Spanish lessons" >}}
