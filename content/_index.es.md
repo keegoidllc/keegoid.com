@@ -25,9 +25,9 @@ image = "hurricane-ridge"
 
 [[routes]]
 title = "Ciencia y longevidad"
-summary = "Acompaña a Jesse y Lara en la serie animada sobre la investigación de péptidos. El boletín gratuito se envía en inglés."
-action = "Leer la primera escena"
-destination = "/longevity#tuesday"
+summary = "Jesse y Lara investigan qué actividades pudieron retomar las personas que participaron en cada estudio. El boletín gratuito se envía en inglés."
+action = "Conocer la serie"
+destination = "/longevity#hosts"
 image = "lake-crescent-ferns"
 
 [feature]

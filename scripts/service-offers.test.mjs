@@ -110,8 +110,6 @@ test('Homepage leads to computer help, AI consulting, the series and the blog', 
     assert(destinations.includes(route), `Missing homepage path to ${route}`);
   }
   assert.match(home, /id="posts"/);
-  assert(destinations.includes('/longevity/#tuesday'));
-  assert.match(main(await html('/longevity/')), /id="tuesday"/);
   const inquiry = 'mailto:support@keegoid.com?subject=Help%20choosing%20a%20Keegoid%20service';
   for (const route of ['/', '/services/']) {
     assert(anchors(await html(route)).some(a => a.href === inquiry), route);
@@ -121,6 +119,34 @@ test('Homepage leads to computer help, AI consulting, the series and the blog', 
   assert(posts.some(href => href !== '/posts/more-possible-together/'), 'Link to recent posts');
   assert(!posts.some(href => href.includes('syntax_highlighting_test')), 'Exclude the demo post');
   for (const post of posts) assert(main(await html(post)).includes('href="/#posts"'), post);
+});
+
+test('Both languages introduce the hosts and cover health and longevity across studies', async () => {
+  for (const [prefix, hosts, scope, study] of [
+    ['/', 'Meet the hosts', 'health and longevity', 'one human study at a time'],
+    ['/es/', 'Conoce a los presentadores', 'salud y longevidad', 'estudios en personas'],
+  ]) {
+    const route = prefix + 'longevity/';
+    const home = await html(prefix);
+    const series = await html(route);
+    const terms = await html(prefix + 'terms/longevity/');
+    const links = anchors(main(home)).map(a => a.href);
+    assert(links.includes(route + '#hosts'), prefix);
+    assert(!links.includes(route + '#tuesday'), prefix);
+    for (const id of ['hosts', 'tuesday', 'scene']) {
+      assert(main(series).includes(`id="${id}"`), route);
+    }
+    assert(text(main(series)).includes(hosts), route);
+    assert(text(main(terms)).includes(scope), prefix);
+    for (const tag of ['description', 'og:description', 'twitter:description']) {
+      const description = series.match(new RegExp(`<meta (?:name|property)="${tag}" content="([^"]+)"`))?.[1];
+      assert(description?.includes(study), `${route} ${tag}`);
+    }
+    for (const page of [home, series, terms]) {
+      assert.doesNotMatch(page, /Follow peptide research|newsletter about peptide research|boletín sobre la investigación de péptidos/i);
+      assert.doesNotMatch(page, /Remember Tuesday|Acuérdate del martes|job interview next Tuesday|próximo martes tengo una entrevista/i);
+    }
+  }
 });
 
 test('AI guide leads to all sessions and scoped implementation, series to free signup', async () => {
@@ -821,7 +847,6 @@ test('Spanish readers get the same free offer with English email and localized d
   assert.match(series, /property="og:description"[^>]*boletín en inglés/);
   assert.match(series, /alt="Dibujo a lápiz del lago Crescent/);
   assert.match(text(main(series)), /Suscríbete gratis en Substack/);
-  assert.match(text(main(series)), /Acuérdate del martes/);
   assert.match(text(main(series)), /personajes de ficción.*inteligencia artificial.*profesional de la salud/);
   for (const page of [series, terms]) {
     assert.match(text(main(page)), /idioma predeterminado del boletín es el inglés/);

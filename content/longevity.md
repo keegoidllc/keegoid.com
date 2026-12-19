@@ -1,24 +1,24 @@
 +++
 title = "Longevity, Reconsidered"
-description = "Join Jesse and Lara for short animated films about peptide research and a free Substack newsletter that follows the evidence over time."
+description = "What can people do again? Jesse and Lara explore the science of living longer and staying well, one human study at a time."
 layout = "longevity"
 landing = true
 outputs = ["HTML"]
 content_offer = "reserved"
-intro = "Could a peptide give someone back an ordinary part of their day? Jesse and Lara take one study at a time and argue over what it would take to find out."
+intro = "Could you cross a dimly lit room on your own? Spend an evening away from an IV pump? Those are the questions Jesse and Lara bring to the science of living well for longer."
 subscribe_url = "https://longevityreconsidered.substack.com/subscribe"
 status = "Season one is in the works. Get a link when the first film is out."
 
 [scene]
-title = "Remember Tuesday"
-question = "How do you test a treatment for memory loss if you’re still trying to find out how much of it reaches the brain?"
-summary = "Our first story follows a nasal insulin trial, a troublesome sprayer and a phone call that matters more than a test score."
+title = "What can people do again?"
+question = "In each animated short, Jesse and Lara dig into one human study and argue about what the results mean in daily life."
+summary = "Jesse looks for what the researchers measured. Lara wants to know if she can make dinner plans."
 dialogue = [
-  { speaker = "Lara", line = "Imagine I’ve got a job interview next Tuesday." },
-  { speaker = "Jesse", line = "Job interview. Next Tuesday." },
-  { speaker = "Lara", line = "You’re very pleased with yourself." },
-  { speaker = "Jesse", line = "Two for two." },
-  { speaker = "Lara", line = "The test hasn’t started." }
+  { speaker = "Jesse", line = "Say you need less fluid through your IV." },
+  { speaker = "Lara", line = "Do I get an evening off?" },
+  { speaker = "Jesse", line = "Maybe you just get a smaller bag." },
+  { speaker = "Lara", line = "So I take a smaller bag to dinner?" },
+  { speaker = "Jesse", line = "Let’s see if they counted days." }
 ]
 +++
 

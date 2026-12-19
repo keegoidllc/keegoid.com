@@ -14,10 +14,11 @@
     </figure>
   </section>
   {{ with .Params.scene }}
-  <section class="feature" id="tuesday">
-    <div class="wrap pair">
-      <div class="story">
-        <p class="kicker">{{ i18n "opening" }}</p>
+  <section class="feature" id="hosts">
+    {{/* Keep links to the former opening scene pointed at the hosts. */}}
+    <div class="wrap pair" id="tuesday">
+      <div class="story" id="scene">
+        <p class="kicker">{{ i18n "meetHosts" }}</p>
         <h2>{{ .title }}</h2>
         <p>{{ .question }}</p>
         <p>{{ .summary }}</p>
