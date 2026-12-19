@@ -221,7 +221,7 @@ The audio uses standard Mandarin voices, so have a native speaker check anything
 ## Spanish
 
 {{< beside dir="language" name="cdmx-bellas-artes" alt="Colored-pencil drawing of the Palacio de Bellas Artes in Mexico City: the white marble facade under its big dome of orange and yellow tiles, white Pegasus statues on the esplanade, green lamp posts and purple-flowering jacaranda trees on the left, and the Torre Latinoamericana rising behind." caption="Palacio de Bellas Artes, Mexico City" >}}
-Picture-story lessons in Mexican Spanish, the Spanish of [Mexico City](https://en.wikipedia.org/wiki/Mexico_City) and of Mexico, home to more Spanish speakers than any other country. They tell the same stories as the Hiligaynon and Mandarin lessons.
+Picture-story lessons in the Spanish of [Mexico City](https://en.wikipedia.org/wiki/Mexico_City), the largest Spanish-speaking city in the world. They tell the same stories as the Hiligaynon and Mandarin lessons.
 
 They use everyday Mexican words, like *combi*, *fonda* and *aquí mero*. Spanish is spelled the way it sounds, so read along as you listen.
 {{< /beside >}}

@@ -214,7 +214,7 @@ El audio usa voces de mandarín estándar, así que pide a un hablante nativo qu
 ## Español {#spanish}
 
 {{< beside dir="language" name="cdmx-bellas-artes" alt="Dibujo a lápices de colores del Palacio de Bellas Artes en la Ciudad de México: la fachada de mármol blanco con su cúpula central de azulejos naranjas y amarillos, las esculturas de Pegaso en la explanada, farolas verdes y jacarandas en flor a la izquierda, y detrás la Torre Latinoamericana." caption="Palacio de Bellas Artes, Ciudad de México" >}}
-Lecciones con historias ilustradas en el español de México, el de la [Ciudad de México](https://es.wikipedia.org/wiki/Ciudad_de_M%C3%A9xico) y el país con más hablantes de español del mundo. Cuentan las mismas historias que las lecciones de hiligaynon y mandarín.
+Lecciones con historias ilustradas en el español de la [Ciudad de México](https://es.wikipedia.org/wiki/Ciudad_de_M%C3%A9xico), la ciudad hispanohablante más grande del mundo. Cuentan las mismas historias que las lecciones de hiligaynon y mandarín.
 
 Usan palabras de todos los días en México, como *combi*, *fonda* y *aquí mero*. Las lecciones están en inglés, para quien aprende español desde el inglés.
 {{< /beside >}}
