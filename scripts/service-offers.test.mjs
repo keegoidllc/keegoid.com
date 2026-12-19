@@ -855,11 +855,12 @@ test('The Guilt-Free IT landing page offers its two services and an account link
   }
 });
 
-test('The Language page has Hiligaynon and Mandarin sections and the old Hiligaynon path redirects', async () => {
+test('The Language page has Hiligaynon, Mandarin and Spanish sections and the old Hiligaynon path redirects', async () => {
   for (const path of ['/language/', '/es/idiomas/']) {
     const page = main(await html(path));
     assert.match(page, /<h2 id="hiligaynon"/, path);
     assert.match(page, /<h2 id="mandarin"/, path);
+    assert.match(page, /<h2 id="spanish"/, path);
   }
   const expected = {
     '/language/': ['https://en.wikipedia.org/wiki/Comprehensible_input', 'https://en.wikipedia.org/wiki/Iloilo', '/longevity/'],
@@ -876,19 +877,21 @@ test('The Language page has Hiligaynon and Mandarin sections and the old Hiligay
   assert.match(redirects, /^\/es\/hiligaynon\/ \/es\/idiomas\/ 301$/m);
 });
 
-for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], ['mandarin', 'Mandarin', 'Bund']]) {
+const LESSONS = [1, 2, 3, 4, 5, 6, 7, 8];
+for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], ['mandarin', 'Mandarin', 'Bund'], ['spanish', 'Spanish', 'Bellas Artes']]) {
   test(`The ${name} lessons are linked from the Language page and their audio is present`, async () => {
     for (const path of ['/language/', '/es/idiomas/']) {
       const page = await html(path);
       const links = anchors(main(page)).map(a => a.href);
-      for (const n of [1, 2, 3, 4]) assert(links.includes(`/language/${lang}/lesson-${n}/`), `${path} → ${lang} lesson ${n}`);
+      for (const n of LESSONS) assert(links.includes(`/language/${lang}/lesson-${n}/`), `${path} → ${lang} lesson ${n}`);
       const tree = [...page.matchAll(/<nav class="lesson-tree"[\s\S]*?<\/nav>/g)].map(m => m[0]).find(t => t.includes(`/language/${lang}/`)) ?? '';
-      assert.equal((tree.match(new RegExp(`<a class="lesson" href="/language/${lang}/lesson-\\d/"`, 'g')) || []).length, 4, `${path} draws four ${lang} lesson branches`);
-      assert.equal((tree.match(/<svg class="diagram-icon"/g) || []).length, 4, `${path} gives each ${lang} lesson an icon`);
+      assert.equal((tree.match(new RegExp(`<a class="lesson" href="/language/${lang}/lesson-\\d/"`, 'g')) || []).length, 8, `${path} draws eight ${lang} lesson branches`);
+      assert.equal((tree.match(/<div class="lesson-branches">/g) || []).length, 2, `${path} sets the ${lang} lessons in two rows of four`);
+      assert.equal((tree.match(/<svg class="diagram-icon"/g) || []).length, 8, `${path} gives each ${lang} lesson an icon`);
       assert.match(tree, new RegExp(`<div class="lesson-review">[\\s\\S]*?href="/language/${lang}/flashcards/"`), `${path} joins the ${lang} lessons at the flashcards`);
       assert.match(page, new RegExp(`<figure class="beside-art">\\s*<img[^>]*alt="[^"]*${drawing}`), `${path} shows the ${lang} drawing`);
     }
-    for (const n of [1, 2, 3, 4]) {
+    for (const n of LESSONS) {
       const page = await html(`/language/${lang}/lesson-${n}/`);
       assert.match(page, /src="audio\.mp3"/, `${lang} lesson ${n}`);
       assert.match(page, new RegExp(`href="/language/#${lang}"`), `${lang} lesson ${n} links back`);
@@ -902,16 +905,25 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
     assert.match(page, /'\.\.\/lesson-'\+cur\.l\.n\+'\/audio\.mp3'/);
     assert.match(page, /navigator\.locks/);
     assert.match(page, new RegExp(`All ${name} lessons`));
+    {
+      // A learner who saved progress with four lessons, one switched off, comes back to eight.
+      const KEY = page.match(/KEY='([^']+)'/)[1];
+      const saved = JSON.stringify({ c: {}, on: { 1: 1, 2: 0, 3: 1, 4: 1 } });
+      const ctx = { KEY, LS: LESSONS.map(n => ({ n })), localStorage: { getItem: () => saved } };
+      vm.createContext(ctx);
+      vm.runInContext(page.match(/function load\(\)\{[\s\S]*?return v\}/)[0] + ';var v=load()', ctx);
+      assert.deepEqual({ ...ctx.v.on }, { 1: 1, 2: 0, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 }, `${lang} flashcards turn new lessons on and keep a lesson switched off`);
+    }
     assert.match(page, /setTimeout\(\(\)=>\{if\(!document\.hidden\)show\(true\)\}/, 'the finished screen wakes quietly when the next card is due');
     assert.match(page, /\$\('play'\)\.hidden=false;if\(quiet!==true\)play\(\)/, 'a quiet wake does not start audio');
     assert.match(page, /else start\(\)/, 'without Web Locks, the deck still opens');
     const deck = JSON.parse(page.match(/\[\{"n": 1[\s\S]*?\}\](?=\s*[;,)])/)[0]);
-    assert.deepEqual(deck.map(l => l.n), [1, 2, 3, 4]);
+    assert.deepEqual(deck.map(l => l.n), LESSONS, `${lang} flashcards cover every lesson`);
     for (const l of deck) {
       const lesson = JSON.parse((await html(`/language/${lang}/lesson-${l.n}/`)).match(/const L=(\[\[[\s\S]*?\]\]);const N/)[1]);
       assert.equal(l.L.length, lesson.length, `${lang} lesson ${l.n} line count`);
       // Same words, meanings, characters and clip times; the lesson's last clip may run to the end (99).
-      const key = (L, i) => [L[i][0], L[i][1], L[i][2], L[i][4], i === L.length - 1 ? null : L[i][3]];
+      const key = (L, i) => [L[i][0], L[i][1], L[i][2], L[i][4] || null, i === L.length - 1 ? null : L[i][3]];
       l.L.forEach((_, i) => assert.deepEqual(key(l.L, i), key(lesson, i), `${lang} lesson ${l.n} line ${i + 1}`));
     }
   });
@@ -926,7 +938,7 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
     const tabs = [];
     const tab = () => {
       // stale: a snapshot this tab reads instead of storage, to interleave two tabs' read and write.
-      const ctx = { KEY, $: () => ({}), stale: null };
+      const ctx = { KEY, LS: [], $: () => ({}), stale: null };
       ctx.localStorage = {
         getItem: k => ctx.stale ?? store.get(k) ?? null,
         setItem: (k, v) => {
