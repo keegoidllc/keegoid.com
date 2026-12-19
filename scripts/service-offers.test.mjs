@@ -913,13 +913,14 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
       vm.createContext(ctx);
       vm.runInContext(page.match(/function load\(\)\{[\s\S]*?return v\}/)[0] + ';var v=load()', ctx);
       assert.deepEqual({ ...ctx.v.on }, { 1: 1, 2: 0, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 }, `${lang} flashcards turn new lessons on and keep a lesson switched off`);
-      for (const on of [true, 1, 'x', null]) {
+      for (const on of [true, 1, 'x', null, []]) {
         ctx.localStorage = { getItem: () => JSON.stringify({ on }) };
         vm.runInContext('v=load()', ctx);
         assert.deepEqual({ ...ctx.v.on }, Object.fromEntries(LESSONS.map(n => [n, 1])), `${lang} flashcards recover from a broken saved lesson list (${on})`);
         ctx.localStorage = { getItem: () => JSON.stringify(on) };
         vm.runInContext('v=load()', ctx);
         assert.deepEqual({ ...ctx.v.on }, Object.fromEntries(LESSONS.map(n => [n, 1])), `${lang} flashcards recover from broken saved progress (${on})`);
+        assert.ok(!Array.isArray(ctx.v) && !Array.isArray(ctx.v.c) && !Array.isArray(ctx.v.onAt), `${lang} progress saved after ${JSON.stringify(on)} survives JSON`);
       }
     }
     assert.match(page, /setTimeout\(\(\)=>\{if\(!document\.hidden\)show\(true\)\}/, 'the finished screen wakes quietly when the next card is due');
@@ -995,6 +996,8 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
     a.synced();
     assert.equal(disk().on[2], 1, 'the newest switch of a lesson wins');
     assert.equal(a.st.on[2], 1, 'and reaches the other tab');
+    assert.match(page, /st\.onAt\[l\.n\]=Math\.max\(Date\.now\(\),\(st\.onAt\[l\.n\]\|\|0\)\+1\)/, 'a later switch outranks an earlier one even if the clock went back');
+    assert.match(page, /c\.at=Math\.max\(now,\(c\.at\|\|0\)\+1\)/, 'a later grade outranks an earlier one even if the clock went back');
 
     // Storage events arrive late: b saves from a stale read, then a closes before b's event reaches it.
     const real = new Map(tabs.map(t => [t, t.synced]));
