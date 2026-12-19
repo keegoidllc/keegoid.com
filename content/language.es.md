@@ -217,6 +217,8 @@ El audio usa voces de mandarín estándar, así que pide a un hablante nativo qu
 Lecciones con historias ilustradas en el español de la [Ciudad de México](https://es.wikipedia.org/wiki/Ciudad_de_M%C3%A9xico), la ciudad hispanohablante más grande del mundo. Cuentan las mismas historias que las lecciones de hiligaynon y mandarín.
 
 Usan palabras de todos los días en México, como *combi*, *fonda* y *aquí mero*. Las lecciones están en inglés, para quien aprende español desde el inglés.
+
+También es el español que más se oye en Estados Unidos, desde las tiendas y la radio hasta los vecinos.
 {{< /beside >}}
 
 {{< lesson-tree set="spanish_lessons" lang="es-MX" label="Lección" aria="Lecciones de español" >}}
