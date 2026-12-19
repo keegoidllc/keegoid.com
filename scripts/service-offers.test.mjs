@@ -913,6 +913,11 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
       vm.createContext(ctx);
       vm.runInContext(page.match(/function load\(\)\{[\s\S]*?return v\}/)[0] + ';var v=load()', ctx);
       assert.deepEqual({ ...ctx.v.on }, { 1: 1, 2: 0, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 }, `${lang} flashcards turn new lessons on and keep a lesson switched off`);
+      for (const on of [true, 1, 'x', null]) {
+        ctx.localStorage = { getItem: () => JSON.stringify({ on }) };
+        vm.runInContext('v=load()', ctx);
+        assert.deepEqual({ ...ctx.v.on }, Object.fromEntries(LESSONS.map(n => [n, 1])), `${lang} flashcards recover from a broken saved lesson list (${on})`);
+      }
     }
     assert.match(page, /setTimeout\(\(\)=>\{if\(!document\.hidden\)show\(true\)\}/, 'the finished screen wakes quietly when the next card is due');
     assert.match(page, /\$\('play'\)\.hidden=false;if\(quiet!==true\)play\(\)/, 'a quiet wake does not start audio');
