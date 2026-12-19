@@ -917,6 +917,9 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
         ctx.localStorage = { getItem: () => JSON.stringify({ on }) };
         vm.runInContext('v=load()', ctx);
         assert.deepEqual({ ...ctx.v.on }, Object.fromEntries(LESSONS.map(n => [n, 1])), `${lang} flashcards recover from a broken saved lesson list (${on})`);
+        ctx.localStorage = { getItem: () => JSON.stringify(on) };
+        vm.runInContext('v=load()', ctx);
+        assert.deepEqual({ ...ctx.v.on }, Object.fromEntries(LESSONS.map(n => [n, 1])), `${lang} flashcards recover from broken saved progress (${on})`);
       }
     }
     assert.match(page, /setTimeout\(\(\)=>\{if\(!document\.hidden\)show\(true\)\}/, 'the finished screen wakes quietly when the next card is due');
@@ -954,7 +957,8 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
       };
       vm.createContext(ctx);
       vm.runInContext(`var st;${src};st=load();
-        function grade(id,at){if(!st.c[id])st.newDay=today(),st.newN=(st.newN||0)+1;st.c[id]={at,n:today()};save()}`, ctx);
+        function grade(id,at){if(!st.c[id])st.newDay=today(),st.newN=(st.newN||0)+1;st.c[id]={at,n:today()};save()}
+        function toggle(n,v,at){st.on[n]=v;st.onAt[n]=at;save()}`, ctx);
       tabs.push(ctx);
       return ctx;
     };
@@ -977,6 +981,20 @@ for (const [lang, name, drawing] of [['hiligaynon', 'Hiligaynon', 'Esplanade'], 
     b.synced();
     assert.deepEqual(Object.keys(disk().c).sort(), ['1-1', '1-2', '1-3', '1-4'], 'two tabs saving at once keep both grades');
     for (const t of [a, b]) assert.equal(t.st.newN, 4, 'each tab counts every new card seen today');
+
+    // a switches lesson 2 off while b, reading stale storage, grades a card and saves.
+    b.stale = store.get(KEY);
+    a.toggle(2, 0, 10);
+    b.grade('1-7', 11);
+    b.stale = null;
+    a.synced();
+    b.synced();
+    assert.equal(disk().on[2], 0, 'a stale save keeps the other tab\'s lesson switch');
+    assert.ok(disk().c['1-7'], 'and keeps its own grade');
+    b.toggle(2, 1, 12);
+    a.synced();
+    assert.equal(disk().on[2], 1, 'the newest switch of a lesson wins');
+    assert.equal(a.st.on[2], 1, 'and reaches the other tab');
 
     // Storage events arrive late: b saves from a stale read, then a closes before b's event reaches it.
     const real = new Map(tabs.map(t => [t, t.synced]));
