@@ -1,21 +1,24 @@
-{{- /* Lessons from a front-matter list (`set`, default `lessons`), branching out and joining at a review box (the inner Markdown). */ -}}
+{{- /* Lessons from a front-matter list (`set`, default `lessons`), four to a row: each row branches out and joins, and the last row joins at a review box (the inner Markdown). */ -}}
 {{- $label := .Get "label" | default "Lesson" -}}
 {{- $set := .Get "set" | default "lessons" -}}
 {{- $lang := .Get "lang" | default "hil" -}}
 {{- $lessons := index .Page.Params $set -}}
 {{- if not $lessons }}{{ errorf "lesson-tree: no %q list in %s" $set .Page.File.Path }}{{ end -}}
 <nav class="lesson-tree" aria-label="{{ .Get "aria" | default "Lessons" }}">
+  {{- range $row := seq 0 4 (sub (len $lessons) 1) }}
   <div class="lesson-branches">
-    {{- range $i, $l := $lessons }}
+    {{- range $i, $l := first 4 (after $row $lessons) }}
     <a class="lesson" href="{{ $l.url }}">
       {{ partial "diagrams/icon.html" $l.icon }}
-      <span class="lesson-num">{{ $label }} {{ add $i 1 }}</span>
+      <span class="lesson-num">{{ $label }} {{ add $row $i 1 }}</span>
       <strong>{{ $l.title }} <span aria-hidden="true">→</span></strong>
-      <span class="lesson-line">{{ with $l.script }}<span class="lesson-script" lang="zh-Hans">{{ . }}</span> {{ end }}<i lang="{{ $lang }}">{{ $l.line }}</i> · {{ $l.meaning }}</span>
+      <span class="lesson-line">{{ with $l.script }}<span class="lesson-script" lang="zh-Hans">{{ . }}</span> {{ end }}<i lang="{{ $lang }}">{{ $l.line }}</i>{{ with $l.meaning }} · {{ . }}{{ end }}</span>
     </a>
     {{- end }}
-    <div class="lesson-review">
-      {{ .Inner | .Page.RenderString (dict "display" "block") }}
-    </div>
+    <span class="lesson-join" aria-hidden="true"></span>
+  </div>
+  {{- end }}
+  <div class="lesson-review">
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
   </div>
 </nav>

@@ -1,9 +1,10 @@
 +++
 title = "Idiomas"
 slug = "idiomas"
-description = "Lecciones para aprender idiomas con Keegan Mullaney: lecciones con historias ilustradas, audio y tarjetas de repaso en hiligaynon y mandarín."
+description = "Lecciones para aprender idiomas con Keegan Mullaney: lecciones con historias ilustradas, audio y tarjetas de repaso en hiligaynon, mandarín y español."
 outputs = ["HTML"]
 content_offer = "reserved"
+heading_links = true
 
 [[lessons]]
 url = "/language/hiligaynon/lesson-1/"
@@ -32,6 +33,34 @@ icon = "lesson-money"
 title = "¿Cuánto cuesta? Números y dinero"
 line = "Tagpila ini?"
 meaning = "¿cuánto cuesta?"
+
+[[lessons]]
+url = "/language/hiligaynon/lesson-5/"
+icon = "lesson-market"
+title = "En el mercado: grande, chico, barato"
+line = "Barato ini!"
+meaning = "¡esto está barato!"
+
+[[lessons]]
+url = "/language/hiligaynon/lesson-6/"
+icon = "lesson-food"
+title = "La comida: hambre, rico, lleno"
+line = "Namit gid!"
+meaning = "¡muy rico!"
+
+[[lessons]]
+url = "/language/hiligaynon/lesson-7/"
+icon = "lesson-ride"
+title = "Jeepney y triciclo"
+line = "Para, palihog!"
+meaning = "¡pare, por favor!"
+
+[[lessons]]
+url = "/language/hiligaynon/lesson-8/"
+icon = "lesson-places"
+title = "Lugares y direcciones"
+line = "Diin ang simbahan?"
+meaning = "¿dónde está la iglesia?"
 
 [[mandarin_lessons]]
 url = "/language/mandarin/lesson-1/"
@@ -64,9 +93,91 @@ title = "¿Cuánto cuesta? Números y dinero"
 script = "多少钱？"
 line = "Duōshao qián?"
 meaning = "¿cuánto cuesta?"
+
+[[mandarin_lessons]]
+url = "/language/mandarin/lesson-5/"
+icon = "lesson-market"
+title = "En el mercado: grande, chico, barato"
+script = "这个很便宜！"
+line = "Zhège hěn piányi!"
+meaning = "¡esto está muy barato!"
+
+[[mandarin_lessons]]
+url = "/language/mandarin/lesson-6/"
+icon = "lesson-food"
+title = "La comida: hambre, rico, lleno"
+script = "真好吃！"
+line = "Zhēn hǎochī!"
+meaning = "¡qué rico!"
+
+[[mandarin_lessons]]
+url = "/language/mandarin/lesson-7/"
+icon = "lesson-ride"
+title = "Autobús y triciclo"
+script = "师傅，请停车！"
+line = "Shīfu, qǐng tíng chē!"
+meaning = "¡chofer, pare por favor!"
+
+[[mandarin_lessons]]
+url = "/language/mandarin/lesson-8/"
+icon = "lesson-places"
+title = "Lugares y direcciones"
+script = "教堂在哪儿？"
+line = "Jiàotáng zài nǎr?"
+meaning = "¿dónde está la iglesia?"
+
+[[spanish_lessons]]
+url = "/language/spanish/lesson-1/"
+icon = "lesson-face"
+title = "Mr. Spock: las partes de la cara"
+line = "Dos ojos"
+
+[[spanish_lessons]]
+url = "/language/spanish/lesson-2/"
+icon = "lesson-greet"
+title = "Saludos"
+line = "¡Buenos días!"
+
+[[spanish_lessons]]
+url = "/language/spanish/lesson-3/"
+icon = "lesson-fruit"
+title = "En el puesto de frutas: sí, no, por favor"
+line = "Sí, quiero"
+
+[[spanish_lessons]]
+url = "/language/spanish/lesson-4/"
+icon = "lesson-money"
+title = "¿Cuánto cuesta? Números y dinero"
+line = "¿Cuánto cuesta?"
+
+[[spanish_lessons]]
+url = "/language/spanish/lesson-5/"
+icon = "lesson-market"
+title = "En el mercado: grande, chico, barato"
+line = "¡Este está barato!"
+
+[[spanish_lessons]]
+url = "/language/spanish/lesson-6/"
+icon = "lesson-food"
+title = "La comida: hambre, rico, lleno"
+line = "¡Está muy rico!"
+
+[[spanish_lessons]]
+url = "/language/spanish/lesson-7/"
+icon = "lesson-ride"
+title = "Combi y mototaxi"
+line = "¡Bajan, por favor!"
+
+[[spanish_lessons]]
+url = "/language/spanish/lesson-8/"
+icon = "lesson-places"
+title = "Lugares y direcciones"
+line = "¿Dónde está la iglesia?"
 +++
 
 Lecciones que preparo mientras aprendo, con imágenes y audio que puedes repetir.
+
+{{< jump-links "hiligaynon=Hiligaynon" "mandarin=Mandarín" "spanish=Español" >}}
 
 ## Hiligaynon {#hiligaynon}
 
@@ -79,7 +190,7 @@ También ayuda a la [longevidad](/es/longevity/). Hablar otro idioma se asocia c
 {{< /beside >}}
 
 {{< lesson-tree label="Lección" aria="Lecciones de hiligaynon" >}}
-**[Tarjetas de repaso](/language/hiligaynon/flashcards/)** con frases de las cuatro lecciones. Las tarjetas que ya sabes aparecen con menos frecuencia, y tu progreso se guarda en tu navegador.
+**[Tarjetas de repaso](/language/hiligaynon/flashcards/)** con frases de las ocho lecciones. Las tarjetas que ya sabes aparecen con menos frecuencia, y tu progreso se guarda en tu navegador.
 {{< /lesson-tree >}}
 
 El audio usa voces filipinas porque todavía no hay voces en hiligaynon, así que el acento puede sonar a tagalo.
@@ -95,7 +206,21 @@ Los locales también hablan [shanghainés](https://es.wikipedia.org/wiki/Chino_s
 {{< /beside >}}
 
 {{< lesson-tree set="mandarin_lessons" lang="zh-Latn" label="Lección" aria="Lecciones de mandarín" >}}
-**[Tarjetas de repaso](/language/mandarin/flashcards/)** con frases de las cuatro lecciones. Las tarjetas que ya sabes aparecen con menos frecuencia, y tu progreso se guarda en tu navegador.
+**[Tarjetas de repaso](/language/mandarin/flashcards/)** con frases de las ocho lecciones. Las tarjetas que ya sabes aparecen con menos frecuencia, y tu progreso se guarda en tu navegador.
 {{< /lesson-tree >}}
 
 El audio usa voces de mandarín estándar, así que pide a un hablante nativo que revise lo que suene raro.
+
+## Español {#spanish}
+
+{{< beside dir="language" name="cdmx-bellas-artes" alt="Dibujo a lápices de colores del Palacio de Bellas Artes en la Ciudad de México: la fachada de mármol blanco con su cúpula central de azulejos naranjas y amarillos, las esculturas de Pegaso en la explanada, farolas verdes y jacarandas en flor a la izquierda, y detrás la Torre Latinoamericana." caption="Palacio de Bellas Artes, Ciudad de México" >}}
+Lecciones con historias ilustradas en el español de México, el de la [Ciudad de México](https://es.wikipedia.org/wiki/Ciudad_de_M%C3%A9xico) y el país con más hablantes de español del mundo. Cuentan las mismas historias que las lecciones de hiligaynon y mandarín.
+
+Usan palabras de todos los días en México, como *combi*, *fonda* y *aquí mero*. Las lecciones están en inglés, para quien aprende español desde el inglés.
+{{< /beside >}}
+
+{{< lesson-tree set="spanish_lessons" lang="es-MX" label="Lección" aria="Lecciones de español" >}}
+**[Tarjetas de repaso](/language/spanish/flashcards/)** con frases de las ocho lecciones. Las tarjetas que ya sabes aparecen con menos frecuencia, y tu progreso se guarda en tu navegador.
+{{< /lesson-tree >}}
+
+El audio usa voces de español mexicano, así que pide a un hablante nativo que revise lo que suene raro.

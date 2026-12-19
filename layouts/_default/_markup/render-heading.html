@@ -1,8 +1,13 @@
 {{- /* Namespace post heading IDs. The blog renderer adjusts heading levels
-     for a paginated feed; standalone post bodies keep their Markdown levels. */ -}}
+     for a paginated feed; standalone post bodies keep their Markdown levels.
+     Pages with `heading_links = true` link each h2 to itself. */ -}}
 {{- $level := .Level -}}
 {{- $anchor := .Anchor -}}
 {{- if eq .Page.Section "posts" -}}
   {{- $anchor = printf "%s-%s" .Page.File.TranslationBaseName .Anchor -}}
 {{- end -}}
+{{- if and .Page.Params.heading_links (eq $level 2) -}}
+<h{{ $level }} id="{{ $anchor | safeURL }}"><a class="heading-link" href="#{{ $anchor | safeURL }}">{{ .Text }}</a></h{{ $level }}>
+{{- else -}}
 <h{{ $level }} id="{{ $anchor | safeURL }}">{{ .Text }}</h{{ $level }}>
+{{- end -}}
