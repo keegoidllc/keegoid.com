@@ -416,6 +416,7 @@ const spanish = {
   '/terms/guilt-free-it/': '/es/condiciones/soporte-informatico/',
   '/longevity/': '/es/longevity/',
   '/language/': '/es/idiomas/',
+  '/picks/': '/es/lo-que-uso/',
   '/guilt-free-it/': '/es/guilt-free-it/',
   '/terms/longevity/': '/es/terms/longevity/',
 };

@@ -15,6 +15,7 @@
     <nav aria-label="{{ i18n "footer" }}">
       <a href="{{ relref . "/services" }}">{{ i18n "services" }}</a>
       <a href="{{ relref . "/account" }}">{{ i18n "billingAutopay" }}</a>
+      <a href="{{ relref . "/picks" }}">{{ i18n "picksNav" }}</a>
       <a href="{{ relref . "/terms" }}">{{ i18n "terms" }}</a>
       <a href="{{ relref . "/terms/licensing" }}">{{ i18n "licensing" }}</a>
       <a href="{{ if eq .Language.Lang "es" }}{{ partial "contact-url.html" . }}{{ else }}mailto:support@keegoid.com{{ end }}">support@keegoid.com</a>

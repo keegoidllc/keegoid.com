@@ -726,3 +726,15 @@ html { overflow-x:clip; }
 .heading-link:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .heading-link:is(:hover, :focus-visible)::after { content: " #"; color: var(--ink-soft); font-weight: 400; }
 .lesson-script { display: block; font-size: 1.05rem; color: var(--ink); }
+
+/* Things I use (Amazon picks): category sections of brand cards. */
+.picks .pick-group { margin: 2.5rem 0 0; scroll-margin-top: 5rem; }
+.picks .pick-group h2 { margin: 0 0 1rem; }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.pick-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.1rem; }
+.pick-card h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.pick-card ul { list-style: none; margin: 0; padding: 0; }
+.pick-card li { padding: .4rem 0; border-top: 1px solid var(--rule); line-height: 1.35; }
+.pick-card li:first-child { border-top: 0; }
+.pick-card a { font-weight: 600; text-underline-offset: .2em; }
+.pick-repeat { display: block; color: var(--ink-soft); font-size: .85rem; margin-top: .15rem; }
