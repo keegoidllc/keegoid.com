@@ -191,3 +191,6 @@ aiTreeTrainingDetail = "We agree on one workflow. I build it, test it with you a
 aiTreeQuoteLink = "After quote setup"
 aiTreeAssessmentLink = "After assessment"
 aiTreeCurrency = "Prices in USD, plus applicable tax. Custom projects are quoted individually."
+
+[picksCount]
+other = "{{ . }} products"
