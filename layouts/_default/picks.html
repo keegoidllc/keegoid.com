@@ -1,0 +1,40 @@
+{{ define "main" }}
+{{ $picks := hugo.Data.amazon_picks }}
+{{ $tag := hugo.Data.affiliate_links.amazon.tag }}
+{{ if not $tag }}{{ errorf "Amazon picks need the verified tag in data/affiliate_links.toml" }}{{ end }}
+{{ $es := eq .Language.Lang "es" }}
+<main class="page" id="main-content" tabindex="-1">
+  <article class="post picks rise">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <div class="post-content">
+      {{ .Content }}
+      <aside class="callout affiliate" aria-label="{{ i18n "affiliateLabel" }}"><p>{{ i18n "amazonDisclosurePicks" }}</p></aside>
+      <nav class="jump-links" aria-label="{{ cond $es "En esta página" "On this page" }}">
+        {{- range $picks.categories }}
+        <a href="#{{ .id }}">{{ cond $es .title_es .title }}</a>
+        {{- end }}
+      </nav>
+    </div>
+    {{ range $picks.categories }}
+    <section class="pick-group" id="{{ .id }}" aria-labelledby="{{ .id }}-heading">
+      <h2 id="{{ .id }}-heading">{{ cond $es .title_es .title }}</h2>
+      <div class="pick-grid">
+        {{ range .brands }}
+        <div class="pick-card">
+          <h3>{{ with .brand }}{{ . }}{{ else }}{{ i18n "picksOther" }}{{ end }}</h3>
+          <ul>
+            {{ range .items }}
+            <li>
+              <a href="{{ printf "https://www.amazon.com/dp/%s?tag=%s" .asin ($tag | urlquery) }}" rel="sponsored noopener"><span lang="en">{{ .name }}</span></a>
+              {{ if gt .times 1 }}<small class="pick-repeat">{{ i18n "picksBoughtTimes" .times }}</small>{{ end }}
+            </li>
+            {{ end }}
+          </ul>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+  </article>
+</main>
+{{ end }}
