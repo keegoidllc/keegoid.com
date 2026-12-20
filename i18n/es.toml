@@ -192,3 +192,6 @@ aiTreeTrainingDetail = "Acordamos un flujo de trabajo. Lo configuro, lo probamos
 aiTreeQuoteLink = "Después de configurar las cotizaciones"
 aiTreeAssessmentLink = "Después de la evaluación"
 aiTreeCurrency = "Precios en USD más los impuestos aplicables. Cada proyecto a medida se cotiza por separado."
+
+[picksCount]
+other = "{{ . }} productos"

@@ -3,21 +3,28 @@
 {{ $tag := hugo.Data.affiliate_links.amazon.tag }}
 {{ if not $tag }}{{ errorf "Amazon picks need the verified tag in data/affiliate_links.toml" }}{{ end }}
 {{ $es := eq .Language.Lang "es" }}
+{{/* One of the site's four accent colors per category, same as the brand picker. */}}
+{{ $colors := dict "health" "#00a05a" "kitchen" "#e6261f" "personal-care" "#0a5cff" "home" "#ffb400" "sleep" "#0a5cff" "tech" "#0a5cff" "outdoors" "#00a05a" "garden" "#00a05a" "tools" "#ffb400" "fitness" "#e6261f" "clothing" "#e6261f" }}
 <main class="page" id="main-content" tabindex="-1">
   <article class="post picks rise">
     <h1 class="post-title">{{ .Title }}</h1>
+    <div class="pick-stripe" aria-hidden="true"></div>
     <div class="post-content">
       {{ .Content }}
       <aside class="callout affiliate" aria-label="{{ i18n "affiliateLabel" }}"><p>{{ i18n "amazonDisclosurePicks" }}</p></aside>
-      <nav class="jump-links" aria-label="{{ cond $es "En esta página" "On this page" }}">
+      <nav class="jump-links pick-nav" aria-label="{{ cond $es "En esta página" "On this page" }}">
         {{- range $picks.categories }}
-        <a href="#{{ .id }}">{{ cond $es .title_es .title }}</a>
+        <a href="#{{ .id }}" style="--k: {{ index $colors .id | default "#2B00A6" | safeCSS }}">{{ cond $es .title_es .title }}</a>
         {{- end }}
       </nav>
     </div>
     {{ range $picks.categories }}
-    <section class="pick-group" id="{{ .id }}" aria-labelledby="{{ .id }}-heading">
-      <h2 id="{{ .id }}-heading">{{ cond $es .title_es .title }}</h2>
+    {{ $n := 0 }}{{ range .brands }}{{ $n = add $n (len .items) }}{{ end }}
+    <section class="pick-group" id="{{ .id }}" aria-labelledby="{{ .id }}-heading" style="--k: {{ index $colors .id | default "#2B00A6" | safeCSS }}">
+      <div class="pick-head">
+        <h2 id="{{ .id }}-heading">{{ cond $es .title_es .title }}</h2>
+        <span class="pick-count">{{ i18n "picksCount" $n }}</span>
+      </div>
       <div class="pick-grid">
         {{ range .brands }}
         <div class="pick-card">
@@ -26,7 +33,7 @@
             {{ range .items }}
             <li>
               <a href="{{ printf "https://www.amazon.com/dp/%s?tag=%s" .asin ($tag | urlquery) }}" rel="sponsored noopener"><span lang="en">{{ .name }}</span></a>
-              {{ if gt .times 1 }}<small class="pick-repeat">{{ i18n "picksBoughtTimes" .times }}</small>{{ end }}
+              {{ if gt .times 1 }}<span class="pick-repeat"><span aria-hidden="true">{{ .times }}×</span><span class="visually-hidden">{{ i18n "picksBoughtTimes" .times }}</span></span>{{ end }}
             </li>
             {{ end }}
           </ul>
