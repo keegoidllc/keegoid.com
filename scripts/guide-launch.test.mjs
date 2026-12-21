@@ -51,6 +51,8 @@ test('Launch preview is offline, uses both languages and rejects ambiguous instr
   const result = await launch(['show-sell']);
   assert.match(result.preview.en.subject, /Keegoid Show & Sell/);
   assert.match(result.preview.es.text, /https:\/\/keegoid.com\/es\/show-sell\//);
+  assert.match(result.preview.en.text, /If you didn’t request it/);
+  assert.match(result.preview.es.text, /Si no lo pediste/);
   for (const args of [[], ['all'], ['daily','--force'], ['daily','--send','front-desk'], ['daily','--send']]) {
     await assert.rejects(launch(args, {}, () => assert.fail('unexpected request')), /Choose|Missing/);
   }

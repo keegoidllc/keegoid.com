@@ -93,11 +93,26 @@ test('Preview accepts only test requests and cannot fall through to the producti
   assert.equal(count(), 1);
 });
 
+test('A missing network identifier or full guide never yields a false confirmation', async t => {
+  const { request, count, sql } = fixture(t);
+  assert.equal((await request({}, { headers: { 'CF-Connecting-IP': '' } })).status, 503);
+  assert.equal(count(), 0);
+  sql.exec(`WITH RECURSIVE seq(n) AS (VALUES(1) UNION ALL SELECT n + 1 FROM seq WHERE n < 9999)
+    INSERT INTO guide_requests (guide,email,lang,requested_at)
+    SELECT 'daily', n || '@example.org', 'en', 1 FROM seq`);
+  assert.equal((await request()).status, 200);
+  assert.equal((await request()).status, 503);
+  assert.equal((await request({ email: 'overflow@example.org' })).status, 503);
+  assert.equal(count(), 10000);
+  assert.equal((await request({ guide: 'front-desk' })).status, 200);
+  assert.equal(count(), 10001);
+});
+
 test('Closed guides, busy senders and failed transactions never report a saved request', async t => {
   const { request, count, sql } = fixture(t);
   sql.exec("UPDATE guide_launches SET closed_at=unixepoch() WHERE guide='show-sell'");
   assert.equal((await request({ guide: 'show-sell' })).status, 410);
-  for (let i = 0; i < 11; i++) assert.equal((await request()).status, 200);
+  for (let i = 0; i < 29; i++) assert.equal((await request()).status, 200);
   const busy = await request({ email: 'another@example.org' });
   assert.equal(busy.status, 429);
   assert.ok(busy.headers.get('Retry-After'));

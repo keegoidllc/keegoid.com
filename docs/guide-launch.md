@@ -2,9 +2,17 @@
 
 Each request covers one guide in one language. The public form only queues requests. The release command is private to the operator and never runs on deployment. No guide is enabled for launch by this change.
 
+## Single opt-in and abuse checks
+
+The reader requests one message in one click. No confirmation email goes out. An address could be mistyped or entered by someone else, so this is an unverified request. Never treat it as proof of identity, account access or permission for further mail. The launch copy explains why it arrived and how to disregard it.
+
+The form accepts up to 30 attempts per network address in each ten-minute window. Shared networks share that allowance. Repeats count equally to keep signup status private. Missing network information stops intake. Each guide has space for 10,000 requests. At capacity, both new and repeat requests show an error. Other guides remain open.
+
+Before dispatch, check aggregate counts by day and language in D1. Investigate spikes and complaints, hold suspicious requests for review and exclude unverified batches that look automated. Remove unwanted records privately. If a guide is abandoned, close intake and delete its pending requests. Revisit address confirmation if abuse becomes a problem.
+
 ## Preview
 
-Run from the site repository with Node.js 24 or newer. Use exactly one of `daily`, `front-desk` or `show-sell`.
+Run from the site repository with Node.js 24.2 or newer. Use exactly one of `daily`, `front-desk` or `show-sell`.
 
 ```sh
 node scripts/guide-launch.mjs daily

@@ -2,7 +2,9 @@
 const guides = new Set(['daily', 'front-desk', 'show-sell']);
 const formLimit = 2048;
 const interval = 600;
-const maxAttempts = 12;
+// Count attempts equally, including repeats, so throttling does not expose membership.
+const maxAttempts = 30;
+const maxPendingPerGuide = 10000;
 
 const messages = {
   200: ['Request received. We’ll email you when the guide is ready.', 'Solicitud recibida. Te avisaremos cuando la guía esté disponible.'],
@@ -74,19 +76,23 @@ async function save(db, ip, guide, email, lang) {
   const start = Math.floor(Date.now() / 1000 / interval) * interval;
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(start + ':' + ip));
   const bucket = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+  const pending = '(SELECT count(*) FROM guide_requests WHERE guide = guide_launches.guide)';
   const results = await db.batch([
     db.prepare('DELETE FROM guide_throttle WHERE interval_start < ?').bind(start),
     db.prepare(`INSERT INTO guide_throttle (bucket, interval_start, hits) VALUES (?, ?, 1)
       ON CONFLICT(bucket) DO UPDATE SET hits = min(hits + 1, ?) RETURNING hits`).bind(bucket, start, maxAttempts + 1),
-    db.prepare('SELECT closed_at FROM guide_launches WHERE guide = ?').bind(guide),
+    db.prepare(`SELECT closed_at, ${pending} AS pending FROM guide_launches WHERE guide = ?`).bind(guide),
     db.prepare(`INSERT INTO guide_requests (guide, email, lang, requested_at)
       SELECT guide, ?, ?, unixepoch() FROM guide_launches
       WHERE guide = ? AND closed_at IS NULL AND (SELECT hits FROM guide_throttle WHERE bucket = ?) <= ?
-      ON CONFLICT(guide, email) DO NOTHING`).bind(email, lang, guide, bucket, maxAttempts),
+        AND ${pending} < ?
+      ON CONFLICT(guide, email) DO NOTHING`).bind(email, lang, guide, bucket, maxAttempts, maxPendingPerGuide),
   ]);
   if (results.length !== 4 || !results.every(r => r.success) || !results[2].results.length) return 503;
   if (results[1].results[0].hits > maxAttempts) return 429;
-  return results[2].results[0].closed_at === null ? 200 : 410;
+  const state = results[2].results[0];
+  if (state.closed_at !== null) return 410;
+  return state.pending < maxPendingPerGuide ? 200 : 503;
 }
 
 export async function onRequest({ request, env }) {
@@ -104,9 +110,10 @@ export async function onRequest({ request, env }) {
     return reply(request, 400, lang, guide);
   }
   const db = preview ? env.GUIDE_NOTICES_PREVIEW : env.GUIDE_NOTICES;
-  if (!db) return reply(request, 503, lang, guide);
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (!db || !ip) return reply(request, 503, lang, guide);
   try {
-    const status = await save(db, request.headers.get('CF-Connecting-IP') || 'unknown', guide, email, lang);
+    const status = await save(db, ip, guide, email, lang);
     return reply(request, status, lang, guide);
   } catch {
     return reply(request, 503, lang, guide);

@@ -11,10 +11,10 @@ function notice(guide, lang) {
   const es = lang === 'es';
   const url = 'https://keegoid.com/' + (es ? 'es/' : '') + guide + '/';
   const subject = es ? 'Ya está disponible ' + title : title + ' is available';
-  const intro = es ? 'Me pediste que te avisara cuando saliera la guía. Ya puedes consultarla aquí.'
-    : 'You asked me to let you know when the guide was ready. Here’s where to find it.';
-  const end = es ? 'Este es el único aviso que recibirás por esta solicitud.'
-    : 'This is the only email you’ll receive for this request.';
+  const intro = es ? 'Ya está disponible la guía ' + title + '. Puedes verla aquí.'
+    : title + ' is ready. Here’s where to find the guide.';
+  const end = es ? 'Se solicitó un único aviso para esta dirección. Si no lo pediste, puedes ignorar este correo.'
+    : 'A one-time notice was requested for this address. If you didn’t request it, you can ignore this email.';
   return { url, subject, text: [intro, url, end, 'Keegan · Keegoid LLC'].join('\r\n\r\n') };
 }
 
