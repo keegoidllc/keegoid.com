@@ -111,34 +111,69 @@
   grid-column: 1 / -1;
   min-width: 0;
 }
-.guide-actions {
-  display: flex;
-  flex-wrap: wrap;
+.guide-actions, .guide-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
   gap: 10px;
 }
-.guide-actions a {
+#guide-notice label {
   display: block;
+  margin-bottom: 6px;
+  font-weight: 650;
+  font-size: 16px;
+}
+#guide-email {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+  color: var(--ink);
+}
+.guide-actions :is(input, button):focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+.guide-notice, .guide-inquiry {
+  display: block;
+  min-height: 50px;
   padding: 13px 18px;
   border-radius: 8px;
+  border: 0;
   background: var(--paper);
   color: var(--accent);
-  font-weight: 680;
+  font: 680 17px/1.3 var(--sans);
   text-align: center;
-  line-height: 1.3;
 }
-.guide-actions .guide-notice {
+.guide-notice {
+  cursor: pointer;
   color: white;
   background: var(--accent);
 }
-.guide-actions a:hover {
+.guide-notice:disabled { opacity: .75; cursor: progress; }
+.guide-notice:enabled:hover, .guide-inquiry:hover {
   background: var(--ink);
   color: white;
 }
+.guide-status:not(:empty) {
+  margin-top: 12px;
+  color: var(--accent);
+  font-weight: 650;
+}
+.guide-status[data-state="error"] { color: #9a281e; }
 .guide-contact .guide-tip {
   margin-top: 12px;
   overflow-wrap: anywhere;
 }
 .guide-contact .guide-tip strong { display: block; font-weight: 650; }
+@media (max-width: 1000px) {
+  .guide-actions { grid-template-columns: minmax(0, 1fr); }
+  .guide-inquiry { justify-self: start; }
+}
 @media (max-width: 850px) {
   .guide-next { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .guide-resource { gap: 4%; }
@@ -147,13 +182,14 @@
   .guide-resource { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 26px; }
   .guide-resource h1 { font-size: clamp(39px, 10vw, 52px); }
   .guide-files { max-width: none; }
-  .guide-actions { flex-direction: column; }
-  .guide-actions a { padding-inline: 12px; font-size: 16px; }
+  .guide-fields { grid-template-columns: minmax(0, 1fr); }
+  .guide-inquiry { justify-self: stretch; }
+  .guide-notice, .guide-inquiry { padding-inline: 12px; font-size: 16px; }
   .guide-files a { font-size: 16px; padding-inline: 14px; }
   .guide-paper { padding: 20px; }
   .guide-paper img { width: 150px; }
 }
 
 @media (max-width: 380px) {
-  .guide-actions a { font-size: 15px; padding-inline: 8px; }
+  .guide-notice, .guide-inquiry { font-size: 15px; padding-inline: 8px; }
 }
