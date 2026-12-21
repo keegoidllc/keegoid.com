@@ -531,8 +531,8 @@ test('Each guide has localized public downloads and a separate inquiry for the p
 
 test('Guide prices cover both editions and launch requests are separate from inquiries', async () => {
   const offers = [
-    ['daily', 'Keegoid Daily', 39],
-    ['front-desk', 'Keegoid Front Desk', 149],
+    ['daily', 'Keegoid Daily', 99],
+    ['front-desk', 'Keegoid Front Desk', 299],
     ['show-sell', 'Keegoid Show & Sell', 79],
   ];
   for (const es of [false, true]) {
