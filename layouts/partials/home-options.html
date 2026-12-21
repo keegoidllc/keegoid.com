@@ -1,0 +1,11 @@
+<div class="home-options">
+  {{ range .items }}
+    <details>
+      <summary>{{ .title }}</summary>
+      <p>{{ .text }}</p>
+      {{ with .path }}
+        <a href="{{ relref $.page . }}">{{ (site.GetPage .).Title }} <span aria-hidden="true">→</span></a>
+      {{ end }}
+    </details>
+  {{ end }}
+</div>

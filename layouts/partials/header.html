@@ -1,30 +1,62 @@
+{{- $home := .Site.Home.RelPermalink -}}
+{{- $guides := partial "guide-links.html" "header" -}}
+{{- $account := relref . "/account" -}}
+{{- $page := .RelPermalink -}}
+{{- $contact := partial "contact-url.html" . -}}
 <a class="skip" href="#main-content">{{ i18n "skip" }}</a>
 <header class="site-top">
   <nav class="wrap bar" aria-label="{{ i18n "main" }}">
-    <a class="brand" href="{{ .Site.Home.RelPermalink }}" aria-label="{{ i18n "home" }}"><img src="{{ partial "logo-url.html" . }}" width="168" height="36" alt="Keegoid LLC"></a>
+    <a class="brand" href="{{ $home }}"{{ if .IsHome }} aria-current="page"{{ end }} aria-label="{{ i18n "home" }}"><img src="{{ partial "logo-url.html" . }}" width="168" height="36" alt="Keegoid LLC"></a>
+    <div class="topics" id="site-menu" popover>
+      <details name="site-topic" id="menu-living">
+        <summary>{{ i18n "series" }}</summary>
+        <div class="nav-links">
+          <a href="{{ $guides.daily }}"><strong lang="en">Keegoid Daily</strong><small>{{ i18n "navDaily" }}</small></a>
+          {{ $longevity := relref . "/longevity" }}
+          <a href="{{ $longevity }}"{{ if eq $page $longevity }} aria-current="page"{{ end }}><strong lang="en">Longevity, Reconsidered</strong><small>{{ i18n "navSeries" }}</small></a>
+        </div>
+      </details>
+      <details name="site-topic" id="menu-business">
+        <summary>{{ i18n "navBusiness" }}</summary>
+        <div class="nav-links">
+          <a href="{{ index $guides "front-desk" }}"><strong lang="en">Keegoid Front Desk</strong><small>{{ i18n "navDesk" }}</small></a>
+          <a class="nav-try" href="{{ $home }}#delegation">{{ i18n "navBakery" }} <span aria-hidden="true">→</span></a>
+          <a href="{{ index $guides "show-sell" }}"><strong lang="en">Keegoid Show &amp; Sell</strong><small>{{ i18n "navCreator" }}</small></a>
+        </div>
+      </details>
+      {{ $help := relref . "/guilt-free-it" }}
+      <a href="{{ $help }}"{{ if eq $page $help }} aria-current="page"{{ end }}>{{ .Site.Home.Params.help }}</a>
+      <details name="site-topic" id="menu-more">
+        <summary>{{ i18n "navMore" }}</summary>
+        <div class="nav-links">
+          <a href="{{ $home }}#overview">{{ i18n "navCompare" }}</a>
+          <a href="{{ $home }}#posts">{{ i18n "posts" }}</a>
+          {{ range slice
+            (dict "path" "/ai" "label" "navAI")
+            (dict "path" "/services" "label" "navServices")
+            (dict "path" "/language" "label" "navLessons")
+            (dict "path" "/picks" "label" "navPicks")
+          }}
+            {{ $target := relref $ .path }}
+            <a href="{{ $target }}"{{ if eq $target $page }} aria-current="page"{{ end }}>{{ i18n .label }}</a>
+          {{ end }}
+        </div>
+      </details>
+      <a class="mail" aria-label="{{ i18n "contact" }}" href="{{ $contact }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+        <span>{{ i18n "contact" }}</span>
+      </a>
+    </div>
+    <a class="account" href="{{ $account }}"{{ if eq $page $account }} aria-current="page"{{ end }} aria-label="{{ i18n "navAccount" }}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 7 0 0 1 16 0v2Z"/></svg>
+      {{ i18n "account" }}
+    </a>
     {{ range .Translations }}
       <a class="language" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" href="{{ .RelPermalink }}">{{ .Language.Label }}</a>
     {{ end }}
-    <div class="topics">
-      {{ $topics := slice
-        (dict "page" "/guilt-free-it" "label" "help")
-        (dict "page" "/ai" "label" "ai")
-        (dict "page" "/longevity" "label" "series")
-        (dict "page" "/language" "label" "language")
-      }}
-      {{ range $topics }}
-        {{ $url := relref $ .page }}
-        <a href="{{ $url }}"{{ if eq $.RelPermalink $url }} aria-current="page"{{ end }}>{{ i18n .label }}</a>
-      {{ end }}
-      <a href="{{ .Site.Home.RelPermalink }}#posts">{{ i18n "posts" }}</a>
-    </div>
-    <a class="account" href="{{ relref . "/account" }}"{{ if eq .Layout "account" }} aria-current="page"{{ end }}>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 7 0 0 1 16 0v2Z"/></svg>
-      {{ i18n "account" }}
-    </a>
-    <a class="mail" aria-label="{{ i18n "contact" }}" href="{{ partial "contact-url.html" . }}">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
-      <span>{{ i18n "contact" }}</span>
-    </a>
+    <button type="button" class="nav-trigger" popovertarget="site-menu" aria-controls="site-menu">
+      {{ i18n "navMenu" }}
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" stroke="currentColor" stroke-width="1.7"><path d="M1 4h18M1 10h18M1 16h18"/></svg>
+    </button>
   </nav>
 </header>

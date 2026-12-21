@@ -85,13 +85,17 @@ The [public summary](https://keegoid.com/terms/licensing/) is brief. [LICENSING.
 
 **Note**: This repository is intended as a template for building your own site. Please replace the content with your own.
 
-## Blog publishing
+## Homepage and blog publishing
 
-The homepage leads to computer support, the AI guide and Longevity, Reconsidered. Edit the choices and the featured story in `data/home.toml`. The service comparison, prices and checkout links remain under `/services/`. The guides in `content/ai.md` and `content/longevity.md` use the landing page styles. The series page currently invites readers to subscribe free. Use verified public episode and article links when the first film is released.
+Edit the promises, examples and service choices in `content/_index.md` and `content/_index.es.md`. Daily and Front Desk lead both homepages. Edit the five linked outcomes in `data/home.toml`. The detailed guide comparison expands below them. The scripted Guilt-Free IT example shows three routine conversations before a request for a Saturday call. Edit the conversations and owner choices in the homepage’s `delegation` section. Computer care highlights the existing annual terms.
 
-Both homepages feature AI for Quotes, at `/services/ai-for-quotes/` and `/es/servicios/ia-para-cotizaciones/`. AI for Quotes ($125) and the Business AI Assessment ($250) have distinct Stripe products, prices and payment links in `data/service_links.json`. Only the optional $500 Workflow Implementation & Training service uses a shared checkout via `follow_up_service`.
+The shared menu in `layouts/partials/header.html` uses labels from `i18n/` and the same guide destinations as the homepage and comparison tables. Edit the guide targets in `layouts/partials/guide-links.html`. Keep the homepage sections and menu in the same release. Both account pages use native disclosures and stay script-free.
 
-The Spanish homepage is at `/es/`. Edit its routes and featured example in `content/_index.es.md`. Hugo pairs translations by source filename. Spanish slugs and section permalinks produce `/es/ia/`, `/es/servicios/` and `/es/condiciones/`. Keep English and Spanish scope, prices, terms and `i18n/` strings in sync. Publish a matching translation for every indexable page and register both paths in the sitemap test. Posts are at `/es/#posts` and licensing at `/es/condiciones/licencias/`.
+A normal build links to examples on the homepage. An optional private Hugo config can set `params.guideSignups.en` and `params.guideSignups.es` for `daily`, `front-desk` and `show-sell` to test the local signup flows. Keep the config and review builds outside this repo.
+
+The AI guide and the services catalog still feature AI for Quotes. AI for Quotes ($125) and the Business AI Assessment ($250) have distinct Stripe products, prices and payment links in `data/service_links.json`. Only the optional $500 Workflow Implementation & Training service uses a shared checkout via `follow_up_service`. The series page invites readers to subscribe free. Use verified public episode and article links when the first film is released.
+
+The Spanish homepage is at `/es/`. Hugo pairs translations by source filename. Spanish slugs and section permalinks produce `/es/ia/`, `/es/servicios/` and `/es/condiciones/`. Keep English and Spanish scope, prices, terms and `i18n/` strings in sync. Publish a matching translation for every indexable page and register both paths in the sitemap test. Posts are at `/es/#posts` and licensing at `/es/condiciones/licencias/`.
 
 The account pages at `/account/` and `/es/cuenta/` are excluded from search and use one public Stripe login. Keep the privacy headers in sync. Computer care and autopay are served separately on exact paths without a trailing slash. Spanish links set `#es` in the browser. The original reports, authorization text and some Stripe content can remain in English. Do not embed customer records or session URLs in Hugo.
 
@@ -103,7 +107,7 @@ The Posts section at `/#posts` links to dated posts and a pinned introduction. M
 
 Build with `hugo`, then run `node --test scripts/*.test.mjs`. Set `KEEGOID_PUBLIC_DIR` for a custom Hugo destination.
 
-For service layout changes, run `KEEGOID_VERIFY_LAYOUT=1 node --test scripts/service-offers.test.mjs` with Chrome and the `playwright` Node module available. This optional check renders local Hugo output at phone, tablet and desktop widths in both languages. It checks for gaps beside prices, overlapping sections and horizontal overflow.
+For navigation and service layout changes, run `KEEGOID_VERIFY_LAYOUT=1 node --test scripts/*.test.mjs` with Chrome and the `playwright` Node module available. This optional check renders local Hugo output at phone, tablet and desktop widths in both languages. It checks keyboard navigation, mobile menus, script-free account links, spacing beside prices, overlapping sections and horizontal overflow.
 
 The Red Rising affiliate destination and existing tag are recorded in `data/affiliate_links.toml`. The tag was verified from the prior site's short-link redirect; no Amazon account settings changed. A disclosure appears near the beginning of the post and the footnote labels the Amazon link “paid link.” Qualifying purchases may earn commission; clicks alone do not. [Amazon's official disclosure guidance](https://affiliate-program.amazon.com/help/node/topic/GHQNZAU6669EZS98) and [Operating Agreement](https://affiliate-program.amazon.com/help/operating/agreement) provide the source requirements. Add the `amazon-disclosure` shortcode whenever using the `amazon-book` shortcode.
 

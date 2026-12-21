@@ -43,6 +43,12 @@
   <!-- Fonts -->
   <link rel="preload" href="/fonts/Figtree-Variable.woff2" as="font" type="font/woff2" crossorigin>
 
+  {{/* Keep both account pages script-free. Native disclosures work there too. */}}
+  {{ if ne .Layout "account" }}
+    {{ $menu := resources.Get "js/navigation.js" | minify | fingerprint }}
+    <script defer src="{{ $menu.RelPermalink }}" integrity="{{ $menu.Data.Integrity }}"></script>
+  {{ end }}
+
   <!-- CSS Styles -->
   {{ $navigation := resources.Get "css/navigation.css" }}
   {{ $sheets := slice (resources.Get "css/syntax.css") (resources.Get "css/style.css") $navigation }}
@@ -50,6 +56,10 @@
   {{ if .Params.landing }}
     {{ $sheets = slice (resources.Get "css/landing.css") $navigation }}
     {{ $bundle = "css/welcome.css" }}
+    {{ if .IsHome }}
+      {{ $sheets = $sheets | append (resources.Get "css/systems.css") (resources.Get "css/home.css") }}
+      {{ $bundle = "css/welcome-home.css" }}
+    {{ end }}
     {{ if eq .Layout "care" }}
       {{ $sheets = $sheets | append (resources.Get "css/care-cycle.css") }}
       {{ $bundle = "css/welcome-care.css" }}

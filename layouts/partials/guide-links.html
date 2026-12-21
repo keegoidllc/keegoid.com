@@ -1,0 +1,12 @@
+{{- /* Body links on the homepage stay relative for portable previews. The
+      shared header resolves both samples and preview files from any depth. */ -}}
+{{- $samples := dict "daily" "#daily" "front-desk" "#front" "show-sell" "#more" -}}
+{{- $signups := index (site.Params.guideSignups | default dict) site.Language.Lang | default dict -}}
+{{- $links := merge $samples $signups -}}
+{{- if eq . "header" -}}
+  {{- range $key, $href := $links -}}
+    {{- $dest := cond (hasPrefix $href "#") (printf "%s%s" site.Home.RelPermalink $href) (relURL $href) -}}
+    {{- $links = merge $links (dict $key $dest) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $links -}}

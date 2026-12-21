@@ -269,7 +269,9 @@ test('Header and footer lead directly to the account page in both languages', as
     const labels = part => anchors(part).filter(a => a.href === account).map(a => a.label);
     assert.deepEqual(labels(header), [es ? 'Cuenta' : 'Account'], route);
     assert.deepEqual(labels(footer), [es ? 'Facturación y pago automático' : 'Billing &amp; autopay'], route);
-    assert.equal(header.includes('href="' + account + '" aria-current="page"'), route === account);
+    const accountTag = header.match(new RegExp('<a\\b[^>]*href="' + account + '"[^>]*>'))?.[0] ?? '';
+    assert.match(accountTag, /aria-label="[^"]*Guilt-Free IT[^"]*"/, route);
+    assert.equal(accountTag.includes('aria-current="page"'), route === account);
     assert(anchors(header).some(a => a.href === (es ? '/es/#posts' : '/#posts')));
     assert(anchors(footer).some(a => a.href === (es ? '/es/condiciones/licencias/' : '/terms/licensing/')));
   }
@@ -421,23 +423,53 @@ const spanish = {
   '/terms/longevity/': '/es/terms/longevity/',
 };
 
-test('Main navigation and homepage shortcuts keep the same order in both languages', async () => {
+// Header links must work from nested pages. The comparison uses fragments
+// in ordinary builds and relative filenames in the private signup preview.
+function guideDestinations(home, page) {
+  const links = [...main(page).matchAll(/<th class="systems-name"[^>]*>\s*<a [^>]*href="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(links.length, 3, home);
+  if (links[0].startsWith('#')) {
+    assert.deepEqual(links, ['#daily', '#front', '#more'], home);
+    return links.map(hash => home + hash);
+  }
+  for (const href of links) assert.match(href, /^[a-z-]+\.html$/, home);
+  return links.map(file => '/' + file);
+}
+
+test('The shared menu resolves each guide and destination from every bilingual page', async () => {
   const pairs = { ...spanish, '/account/': '/es/cuenta/' };
   for (const es of [false, true]) {
     const local = path => es ? pairs[path] : path;
-    const topics = ['/guilt-free-it/', '/ai/', '/longevity/', '/language/'].map(local);
+    const home = local('/');
+    const homepage = await html(home);
+    const [daily, front, show] = guideDestinations(home, homepage);
+    const topics = [
+      daily, local('/longevity/'),
+      front, home + '#delegation', show,
+      local('/guilt-free-it/'),
+      home + '#overview', home + '#posts', local('/ai/'), local('/services/'), local('/language/'), local('/picks/'),
+    ];
     const account = local('/account/');
     for (const [enPath, esPath] of Object.entries(pairs)) {
       const [path, alternate] = es ? [esPath, enPath] : [enPath, esPath];
-      const header = (await html(path)).match(/<header class="site-top">[\s\S]*?<\/header>/)?.[0] ?? '';
-      const links = anchors(header).map(a => a.href);
-      assert.deepEqual(links.slice(0, -1), [local('/'), alternate, ...topics, local('/') + '#posts', account], path);
-      assert(links.at(-1).startsWith('mailto:'), path);
+      const page = await html(path);
+      const header = page.match(/<header class="site-top">[\s\S]*?<\/header>/)?.[0] ?? '';
+      const links = anchors(header);
+      const routes = links.map(a => a.href);
+      const utilities = [home, alternate, account];
+      for (const href of utilities) assert.equal(routes.filter(route => route === href).length, 1, path + ' → ' + href);
+      assert(links.some(a => a.href === alternate && a.label === (es ? 'English' : 'Español')), path);
+      const mail = routes.filter(href => href.startsWith('mailto:'));
+      assert(mail.length && mail.every(href => href.startsWith('mailto:support@keegoid.com')), path);
+      assert.deepEqual(routes.filter(href => !utilities.includes(href) && !mail.includes(href)), topics, path);
       const current = anchors((header.match(/<a\b[^>]*aria-current="page"[^>]*>[\s\S]*?<\/a>/g) ?? []).join(''));
-      assert.deepEqual(current.map(a => a.href), [...topics, account].filter(href => href === path), path);
+      assert.deepEqual(current.map(a => a.href), [home, ...topics, account].filter(href => href === path), path);
     }
-    const shortcuts = main(await html(local('/'))).match(/<section[^>]*id="home-services"[\s\S]*?<\/section>/)?.[0] ?? '';
-    assert.deepEqual(anchors(shortcuts).map(a => a.href.split('#')[0]), topics.filter(path => path !== local('/language/')));
+    for (const id of ['daily', 'front', 'care', 'overview', 'delegation', 'posts', 'more']) {
+      assert(main(homepage).includes('id="' + id + '"'), home + '#' + id);
+    }
+    const shortcuts = main(homepage).match(/<section[^>]*id="home-services"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.deepEqual(anchors(shortcuts).map(a => a.href.split('#')[0]), ['/guilt-free-it/', '/ai/', '/longevity/'].map(local));
   }
 });
 
@@ -599,7 +631,8 @@ test('Spanish Posts and the IT tip open published Spanish posts and return to th
   }
 });
 
-test('Spanish pages lead with AI for Quotes and preserve local links, including terms and fragments', async () => {
+test('Spanish homepage leads with computer care, AI and service catalogs with Quotes, preserving local links and fragments', async () => {
+  const previewFiles = guideDestinations('/es/', await html('/es/')).filter(href => href.endsWith('.html'));
   for (const path of Object.values(spanish)) {
     const page = await html(path);
     assert.doesNotMatch(page, /buy\.stripe\.com|checkout\.stripe\.com|<form\b/i, path);
@@ -610,10 +643,13 @@ test('Spanish pages lead with AI for Quotes and preserve local links, including 
     for (const href of destinations) assert(!Object.hasOwn(spanish, href), path + ' should link to ' + spanish[href]);
     if (['/es/', '/es/ia/', '/es/servicios/'].includes(path)) {
       const first = destinations.find(href => href.startsWith('/es/servicios/'));
-      assert.equal(first, spanish['/services/ai-for-quotes/'], path);
+      const expected = path === '/es/' ? '/services/guilt-free-it/' : '/services/ai-for-quotes/';
+      assert.equal(first, spanish[expected], path);
     }
     for (const { href } of anchors(page)) {
       if (!href.startsWith('/') && !href.startsWith('#')) continue;
+      // The three private preview files live outside the Hugo output.
+      if (previewFiles.includes(href)) continue;
       const [route, id] = href.split('#');
       const target = route ? await html(route) : page;
       if (id) assert(target.includes(`id="${decodeURIComponent(id)}"`), `${path} → ${href}`);
@@ -736,9 +772,11 @@ test('Business assessments, quote preparation and custom projects stay distinct 
         assert(anchors(nav).some(a => a.href === path && a.label === shortLabel), path);
       }
     }
-    const featured = anchors(main(await html(route('/'))))[0];
-    assert.equal(featured.href, quotePath);
-    assert(featured.label.includes(quoting));
+    const home = main(await html(route('/')));
+    const more = home.match(/<section[^>]*id="more"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const options = anchors(more).filter(a => a.href.startsWith(route('/services/')));
+    assert.deepEqual(options.map(a => a.href), [quotePath, route('/services/personal-ai-session/'), businessPath, projectPath]);
+    assert(options[0].label.includes(quoting));
     for (const [slug, path, detail] of [['business-ai-assessment', businessPath, business], ['ai-for-quotes', quotePath, quote]]) {
       const { initial, minutes } = offers.find(offer => offer.slug === slug);
       const section = terms.split('id="' + slug + '"')[1]?.split('<h2')[0] ?? '';
@@ -915,12 +953,28 @@ test('language pages link to each language section from the intro and from its h
   }
 });
 
-test('main nav uses single-word labels, with Blog for the posts section', async () => {
-  for (const [path, labels] of [['/', ['Guilt-Free IT', 'AI', 'Longevity', 'Language', 'Blog']], ['/es/', ['Guilt-Free IT', 'IA', 'Longevidad', 'Idiomas', 'Blog']]]) {
+test('Homepage and inner pages share localized menu controls and topic labels', async () => {
+  for (const [path, es] of [['/', false], ['/es/', true], ['/ai/', false], ['/es/ia/', true]]) {
     const page = await html(path);
-    const topics = page.match(/<div class="topics">([\s\S]*?)<\/div>/)[1];
-    assert.deepEqual([...topics.matchAll(/<a [^>]*>([^<]*)<\/a>/g)].map(m => m[1].trim()), labels, `${path} nav labels`);
-    assert.match(page, /<h2 id="posts-heading">Blog<\/h2>/, `${path} posts section is headed Blog`);
+    const header = page.match(/<header class="site-top">[\s\S]*?<\/header>/)?.[0] ?? '';
+    assert.match(header, /id="site-menu"/, path);
+    const controls = [...header.matchAll(/<(summary|button)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(m => text(m[2]));
+    const menu = es ? 'Menú' : 'Menu';
+    assert(controls.includes(menu), path + ' ' + menu);
+    assert.deepEqual(controls.filter(label => label !== menu), es
+      ? ['Longevidad', 'Para tu negocio', 'Más']
+      : ['Longevity', 'For business', 'More'], path);
+    const labels = anchors(header).map(a => a.label);
+    for (const label of [
+      'Keegoid Daily', 'Longevity, Reconsidered', 'Keegoid Front Desk', 'Keegoid Show &amp; Sell', 'Blog',
+      ...(es ? ['Prueba el ejemplo de la panadería', 'Soporte informático', 'Compara las cinco opciones',
+        'Consultoría de IA', 'Todos los servicios', 'Clases de idiomas', 'Lo que uso']
+        : ['Try the bakery example', 'Computer help', 'Compare all five offerings',
+          'AI consulting', 'All services', 'Language lessons', 'What I use']),
+    ]) assert(labels.some(value => value.startsWith(label)), path + ' ' + label);
+    if (path === '/' || path === '/es/') {
+      assert.match(page, /<h2 id="posts-heading">Blog<\/h2>/, path + ' posts section is headed Blog');
+    }
   }
 });
 

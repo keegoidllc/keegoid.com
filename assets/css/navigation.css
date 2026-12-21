@@ -62,7 +62,7 @@
   left: 5%;
   top: -20rem;
   background: white;
-  z-index: 3;
+  z-index: 4;
   padding: 10px 18px;
 }
 .skip:focus {
@@ -72,57 +72,19 @@
   border-bottom: 1px solid var(--rule);
   background: white;
 }
-.bar,
 .foot,
-.bar .topics,
-.foot nav,
-.mail {
+.foot nav {
   display: flex;
   align-items: center;
 }
-.bar,
 .foot {
   justify-content: space-between;
 }
-.bar {
-  min-height: 82px;
-  gap: clamp(14px, 6vw - 55px, 32px);
-}
-.bar .topics {
-  gap: clamp(16px, 6vw - 50px, 32px);
-  margin-left: auto;
-}
-.bar .topics a,
-.account,
-.mail {
-  font-size: 16px;
-  font-weight: 640;
-}
-.bar .topics a {
-  padding-block: 14px;
-}
-:is(.site-top, .site-bottom) nav a:hover,
-.site-top nav a[aria-current] {
+.site-bottom nav a:hover {
   color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 7px;
   text-decoration-thickness: 1.5px;
-}
-.account {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-}
-.mail {
-  gap: 9px;
-  line-height: 1.2;
-  padding: 11px 17px;
-  border: 1px solid #8fa09a;
-  border-radius: 7px;
-}
-.mail:hover {
-  border-color: currentColor;
 }
 .site-bottom {
   border-top: 1px solid var(--rule);
@@ -200,53 +162,10 @@
   .wrap {
     width: 90%;
   }
-  .bar .topics a,
-  .account,
-  .mail {
-    font-size: 15px;
-  }
-  .bar .brand img {
-    max-width: 136px;
-  }
-  .bar .mail {
-    padding-inline: 12px;
-  }
-}
-@media (max-width: 1024px) {
-  .bar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 0 16px;
-    padding-top: 15px;
-  }
-  .bar .topics {
-    grid-row: 2;
-    grid-column: 1/-1;
-    margin: 2px 0 0;
-    justify-content: space-between;
-    gap: 4px;
-  }
-  .mail {
-    padding: 10px 12px;
-  }
 }
 @media (max-width: 720px) {
   .wrap {
     width: 89%;
-  }
-  .bar .brand img {
-    width: 131px;
-  }
-  .bar .topics a,
-  .account,
-  .mail {
-    font-size: 14px;
-  }
-  .mail {
-    gap: 7px;
-  }
-  .bar .topics a {
-    padding-block: 13px;
   }
   .foot nav {
     display: grid;
@@ -258,50 +177,256 @@
     grid-column: 1/-1;
   }
 }
-@media (max-width: 370px) {
-  .bar .topics a {
-    font-size: 13px;
+
+/* The same destinations serve wide and narrow layouts. Keep account and
+   translation links outside the menu so returning visitors can go straight in. */
+.bar {
+  --nav-green: #12604c;
+  --nav-ink: #112e39;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 24px);
+  min-height: 86px;
+  position: relative;
+  z-index: 3;
+  color: var(--nav-ink);
+  font: 650 16px/1.26 Figtree, system-ui, sans-serif;
+}
+.bar :is(a, summary, button) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+}
+.bar :is(summary, button) {
+  cursor: pointer;
+  list-style: none;
+  border: none;
+  background: none;
+  padding: 0;
+}
+.bar summary::-webkit-details-marker {
+  display: none;
+}
+.bar summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.7px solid;
+  border-bottom: 1.7px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+.bar details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.bar :is(summary:hover, details[open] summary, a:hover, .language, [aria-current]),
+.bar details:has([aria-current]) summary {
+  color: var(--nav-green);
+}
+.bar a:not(.brand):is(:hover, [aria-current]),
+.bar details:has([aria-current]) summary {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.bar :focus-visible {
+  outline: 3px solid #ac540f;
+  outline-offset: 3px;
+}
+.bar .brand img {
+  width: 160px;
+}
+.bar .nav-trigger,
+.bar .mail span {
+  display: none;
+}
+.bar .topics {
+  position: static;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: inherit;
+  color: inherit;
+  font: inherit;
+}
+.bar .account, .bar .mail, .bar .language {
+  font-size: 15px;
+}
+.bar .mail {
+  justify-content: center;
+  width: 44px;
+}
+.bar details {
+  position: relative;
+}
+.bar .nav-links {
+  position: absolute;
+  top: calc(100% + 5px);
+  inset-inline-start: -20px;
+  width: 335px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: #fffefa;
+  padding: 9px;
+  box-shadow: 0 13px 38px #102f4022;
+}
+#menu-more .nav-links {
+  width: 264px;
+  inset-inline: auto -32px;
+}
+.bar .nav-links a {
+  display: block;
+  padding: 13px;
+  border-radius: 9px;
+}
+.bar .nav-links strong {
+  font-weight: 720;
+}
+.bar .nav-links small {
+  display: block;
+  color: #3d595b;
+  margin-top: 4px;
+  font: 460 15px/1.35 Figtree, system-ui, sans-serif;
+}
+.bar .nav-links a:hover {
+  background: #eef6ef;
+  text-decoration: none;
+}
+.bar .nav-links .nav-try {
+  display: flex;
+  gap: 5px;
+  font-size: 15px;
+  color: var(--nav-green);
+  margin-top: -6px;
+  padding-top: 10px;
+}
+.bar .nav-try + a, #menu-living .nav-links a + a {
+  border-top: 1px solid var(--rule);
+  border-radius: 0 0 9px 9px;
+}
+@media not all and (max-width: 990px) {
+  .bar .topics {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.3vw, 34px);
+  }
+}
+@media (max-width: 1130px) {
+  .bar {
+    font-size: 15px;
+    gap: 14px;
   }
   .bar .brand img {
-    width: 117px;
+    width: 134px;
+  }
+  .bar .topics {
+    gap: 18px;
   }
 }
-
-.site-top .language {
-  color: var(--brand);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font-size: 15px;
-  font-weight: 640;
-  padding-block: 12px;
-}
-@media (max-width: 1024px) {
-  .bar:has(.language) {
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
-  }
-}
-@media (max-width: 560px) {
+@media (max-width: 990px) {
   .bar {
-    column-gap: 10px;
+    min-height: 73px;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding-block: 9px;
   }
-  .bar .language {
-    font-size: 14px;
+  .bar .brand {
+    margin-right: auto;
   }
-  .bar .mail {
-    min-height: 44px;
+  .bar .topics {
+    color: var(--nav-ink);
+    width: 100%;
+    font-size: 17px;
+    order: 5;
+    margin: 0;
+    padding: 8px 0 12px;
+  }
+  /* Older browsers simply show the links inline. */
+  @supports selector(:popover-open) {
+    .bar .nav-trigger {
+      display: flex;
+      order: 4;
+      padding: 0 12px;
+      background: var(--nav-green);
+      color: white;
+      border-radius: 8px;
+      gap: 6px;
+    }
+    .bar .topics:popover-open {
+      position: absolute;
+      /* The trigger's implicit anchor can resolve offscreen in WebKit. */
+      inset: 73px 0 auto;
+      width: min(96%, 850px);
+      max-height: 75dvh;
+      overflow: auto;
+      margin: 0 auto;
+      padding-inline: 16px;
+      background: #fffefa;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      box-shadow: 0 13px 38px #102f4022;
+    }
+  }
+  .bar .topics > * {
+    border-top: 1px solid var(--rule);
+  }
+  .bar .topics > :first-child {
+    border: 0;
+  }
+  .bar .topics > a, .bar summary {
+    justify-content: space-between;
+    min-height: 50px;
+    padding-inline: 4px;
+  }
+  .bar .nav-links, #menu-more .nav-links {
+    position: static;
+    width: auto;
+    padding: 4px;
+    margin-bottom: 10px;
+    background: #f0f3e9;
+    border: none;
+    box-shadow: none;
+    border-radius: 8px;
   }
   .bar .mail span {
-    display: none;
+    display: inline;
   }
-  .bar .brand img {
-    max-width: 100%;
+  .bar .topics .mail {
+    width: 100%;
+    justify-content: flex-start;
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 540px) {
   .bar {
-    column-gap: 7px;
+    gap: 0 11px;
+    min-height: 69px;
   }
-  .account {
-    gap: 3px;
+  .bar .brand img {
+    width: clamp(92px, 26vw, 126px);
+  }
+  .bar .account svg {
+    display: none;
+  }
+  .bar :is(.nav-trigger, .language, .account) {
+    font-size: 14px;
+  }
+  .bar .nav-trigger {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 362px) {
+  .bar {
+    column-gap: 8px;
+  }
+  .bar .brand img {
+    width: 86px;
+  }
+  .bar .nav-trigger svg {
+    display: none;
+  }
+  .bar .nav-trigger {
+    padding-inline: 8px;
   }
 }

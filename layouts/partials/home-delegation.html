@@ -1,0 +1,91 @@
+{{ $demo := .Params.delegation }}
+{{ with $demo }}
+  <section class="home-columns practice-case" id="delegation" aria-labelledby="delegation-title">
+    <div>
+      <p class="home-label" lang="en">Keegoid Front Desk</p>
+      <h2 id="delegation-title">{{ .title }}</h2>
+      <p>{{ .intro }}</p>
+      <p>{{ .practice }}</p>
+      <div class="case-resolved">
+        <h3>{{ .handled }}</h3>
+        {{ range .routine }}
+          <details class="routine-request" name="routine-request">
+            <summary>
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>
+              <span><strong>{{ .question }}</strong>{{ .outcome }}</span>
+            </summary>
+            <div class="routine-thread">
+              <p class="case-message"><strong>{{ $demo.customer }}</strong>{{ .question }}</p>
+              <p class="case-message case-outgoing"><strong>{{ $demo.outgoing }}</strong>{{ .answer }}</p>
+              {{ if .clarification }}
+                <p class="case-message"><strong>{{ $demo.customer }}</strong>{{ .clarification }}</p>
+                <p class="case-message case-outgoing"><strong>{{ $demo.outgoing }}</strong>{{ .resolution }}</p>
+              {{ end }}
+            </div>
+          </details>
+        {{ end }}
+      </div>
+      <p class="home-note">{{ .status }}</p>
+    </div>
+    <aside class="case-window" aria-labelledby="case-title">
+      <div class="case-header">
+        <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4V4Z"/><path d="M7 9h10M7 13h6"/></svg>
+        <h3 id="case-title" lang="en">Guilt-Free IT</h3>
+        <span>{{ .simulation }}</span>
+      </div>
+      <div class="case-incoming">
+        <h4><span>{{ .decision }}</span><span>{{ .decided }}</span></h4>
+        <p class="case-message"><strong>{{ .customer }}</strong>{{ .request }}</p>
+      </div>
+      <div class="case-private">
+        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>
+        {{ .private }}
+      </div>
+
+      {{/* Each choice links to a local transcript. No messages or account operations. */}}
+      <div class="case-panel" id="case-start" tabindex="-1">
+        <p class="case-message"><strong>{{ .agent }}</strong>{{ .question }}</p>
+        <div class="case-actions">
+          <a class="case-button" href="#case-book">{{ .book }}</a>
+          <a class="case-button case-secondary" href="#case-decline">{{ .decline }}</a>
+          <a class="case-button case-secondary" href="#case-chat">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4V4Z"/><path d="M7 10h.1M12 10h.1M17 10h.1" stroke-width="2.6"/></svg>
+            {{ .chat }}
+          </a>
+        </div>
+        <a class="case-link" href="#case-takeover">{{ .takeover }}</a>
+      </div>
+
+      <div class="case-panel" id="case-chat" tabindex="-1">
+        <p class="case-message case-owner"><strong>{{ .owner }}</strong>{{ .chat_question }}</p>
+        <p class="case-message"><strong>{{ .agent }}</strong>{{ .chat_answer }}</p>
+        {{ range where .results "key" "approved" }}
+          <p class="case-message case-draft"><strong>{{ $demo.draft }}</strong>{{ .reply }}</p>
+        {{ end }}
+        <p class="case-status">{{ .waiting }}</p>
+        <div class="case-actions">
+          <a class="case-button" href="#case-approved">{{ .approve }}</a>
+          <a class="case-link" href="#case-takeover">{{ .takeover }}</a>
+        </div>
+        <a class="case-link" href="#case-start">{{ .again }}</a>
+      </div>
+
+      {{ range .results }}
+        <div class="case-panel" id="case-{{ .key }}" data-result tabindex="-1">
+          <p class="case-message case-owner"><strong>{{ $demo.owner }}</strong>{{ .instruction }}</p>
+          {{ if eq .key "takeover" }}
+            <p class="case-message"><strong>{{ $demo.agent }}</strong>{{ $demo.takeover_answer }}</p>
+          {{ else }}
+            <div class="case-destination">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+              {{ $demo.destination }}
+            </div>
+            <p class="case-message case-outgoing"><strong>{{ $demo.outgoing }}</strong>{{ .reply }}</p>
+          {{ end }}
+          <p class="case-status"><strong>{{ $demo.result }}</strong>{{ .effect }}</p>
+          <a class="case-link" href="#case-start">{{ $demo.again }}</a>
+        </div>
+      {{ end }}
+    </aside>
+  </section>
+{{ end }}
