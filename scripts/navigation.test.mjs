@@ -144,11 +144,17 @@ test('Shared navigation supports keyboard use, same-page jumps and script-free a
           await checkBar(page, path, width);
           const files = page.locator('main a[download]');
           assert.equal(await files.count(), slug === 'daily' ? 1 : 2, path);
-          assert.ok(await page.locator('main a[download], main .guide-inquiry').evaluateAll(links =>
+          const contact = page.locator('.guide-actions a');
+          assert.equal(await contact.count(), 2, path);
+          const boxes = await contact.evaluateAll(links => links.map(a => a.getBoundingClientRect().top));
+          if (width === 1280) assert.equal(boxes[0], boxes[1], path);
+          else assert.ok(boxes[0] < boxes[1], path);
+          assert.ok(await page.locator('main a[download], main .guide-inquiry, main .guide-notice').evaluateAll(links =>
             links.every(link => {
               const box = link.getBoundingClientRect();
-              return box.height >= 44 && box.left >= 0 && box.right <= innerWidth && link.tabIndex >= 0;
-            })), 'Download or inquiry clipped on ' + path + ' at ' + width);
+              return box.height >= 44 && box.left >= 0 && box.right <= innerWidth &&
+                link.scrollWidth <= link.clientWidth + 1 && link.tabIndex >= 0;
+            })), 'Guide action clipped on ' + path + ' at ' + width);
           assert.ok(await page.locator('.guide-paper img').evaluate(img => img.naturalWidth > 0), path);
         }
         await checkBar(page, service, width);

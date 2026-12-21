@@ -5,6 +5,10 @@
 {{ $sheet := printf "%s-%s" $key .Language.Lang }}
 {{ $preview := resources.Get (printf "images/guides/%s.webp" $sheet) }}
 {{ $subject := printf (cond $es "[ES] Consulta sobre la guía de pago %s" "Question about the %s paid guide") .Title }}
+{{ $notice := printf (cond $es "[ES] Aviso de lanzamiento · %s" "Launch notice · %s") .Title }}
+{{ $request := printf (cond $es "Quisiera recibir un solo correo en español cuando esté disponible la guía de pago %s. Gracias." "Please email me once in English when the %s paid guide is available. Thank you.") .Title }}
+{{ $price := index hugo.Data.guide_prices $key }}
+{{ if not $price }}{{ errorf "Missing guide price for %s" $key }}{{ end }}
 <main class="wrap guide-page {{ $key }}" id="main-content" tabindex="-1">
   <section class="guide-resource" aria-labelledby="resource-name">
     <div>
@@ -38,7 +42,23 @@
       <h2 id="paid-guide">{{ .Params.promise }}</h2>
       <p>{{ .Params.pitch }}</p>
     </div>
-    <a class="guide-inquiry" href="{{ partial "inquiry-url.html" (dict "subject" $subject) }}">{{ if $es }}Pregunta por{{ else }}Ask about{{ end }} <span lang="en">{{ .Title }}</span> <span aria-hidden="true">↗</span></a>
+    <div class="guide-price">
+      <p><strong>${{ $price }}</strong> USD · {{ if $es }}Pago único{{ else }}One-time payment{{ end }}</p>
+      <p>{{ if $es }}Incluye las versiones en inglés y español.{{ else }}Includes English and Spanish editions.{{ end }}</p>
+    </div>
+    <div class="guide-contact">
+      <div class="guide-actions">
+        <a class="guide-notice" href="{{ partial "inquiry-url.html" (dict "subject" $notice "body" $request) }}" aria-describedby="notice-terms">
+          {{ if $es }}Avísame cuando esté disponible{{ else }}Let me know when it’s available{{ end }} <span aria-hidden="true">↗</span>
+        </a>
+        <a class="guide-inquiry" href="{{ partial "inquiry-url.html" (dict "subject" $subject) }}">{{ if $es }}Pregunta por{{ else }}Ask about{{ end }} <span lang="en">{{ .Title }}</span> <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="guide-tip" id="notice-terms">
+        <strong>{{ if $es }}Un solo correo cuando la guía esté lista. Nada más.{{ else }}One email when the guide is ready. That’s it.{{ end }}</strong>
+        {{ if $es }}Para pedir el aviso, envía el borrador o escribe a support@keegoid.com con el nombre de la guía.
+        {{ else }}To request it, send the draft or email support@keegoid.com with the guide name.{{ end }}
+      </p>
+    </div>
   </section>
   {{ partial "system-comparison.html" . }}
 </main>

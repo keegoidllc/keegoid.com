@@ -528,6 +528,42 @@ test('Each guide has localized public downloads and a separate inquiry for the p
   }
 });
 
+test('Guide prices cover both editions and launch requests are separate from inquiries', async () => {
+  const offers = [
+    ['daily', 'Keegoid Daily', 39],
+    ['front-desk', 'Keegoid Front Desk', 149],
+    ['show-sell', 'Keegoid Show & Sell', 79],
+  ];
+  for (const es of [false, true]) {
+    for (const [slug, title, price] of offers) {
+      const path = (es ? '/es/' : '/') + slug + '/';
+      const page = main(await html(path));
+      const offer = page.match(/<section class="guide-next"[^>]*>([\s\S]+?)<\/section>/)?.[1];
+      assert(offer, path);
+      const copy = text(offer);
+      assert(copy.includes('$' + price + ' USD · ' + (es ? 'Pago único' : 'One-time payment')), path);
+      assert(copy.includes(es ? 'inglés y español' : 'English and Spanish'), path);
+      assert(copy.includes(es ? 'Guía de pago en desarrollo' : 'Paid guide in development'), path);
+      assert(copy.includes(es ? 'Un solo correo' : 'One email'), path);
+      assert(copy.includes(es ? 'envía el borrador' : 'send the draft'), path);
+      assert.doesNotMatch(page.split('<section class="guide-next"')[0], /\$\d|guide-notice/);
+      const actions = anchors(offer);
+      assert.equal(actions.length, 2, path);
+      assert(actions[0].label.startsWith(es ? 'Avísame cuando esté disponible' : 'Let me know when it’s available'), path);
+      const [notice, inquiry] = actions.map(a => new URL(a.href.replaceAll('&amp;', '&')));
+      assert.equal(notice.protocol, 'mailto:');
+      assert.equal(notice.pathname, 'support@keegoid.com');
+      assert.deepEqual([...notice.searchParams.keys()], ['subject', 'body']);
+      const subject = notice.searchParams.get('subject');
+      assert.equal(subject, (es ? '[ES] Aviso de lanzamiento · ' : 'Launch notice · ') + title);
+      const body = notice.searchParams.get('body');
+      assert(body.includes(title) && body.includes(es ? 'un solo correo en español' : 'once in English'), path);
+      assert.notEqual(subject, inquiry.searchParams.get('subject'));
+      assert(!inquiry.searchParams.has('body'), path);
+    }
+  }
+});
+
 test('The shared menu resolves each guide and destination from every bilingual page', async () => {
   const pairs = { ...spanish, '/account/': '/es/cuenta/' };
   for (const es of [false, true]) {
