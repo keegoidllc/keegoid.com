@@ -125,27 +125,21 @@ title = "¿Puedo hablar con una persona?"
 text = "Sí. Puedes pedirme ayuda directamente. Te explico qué necesito revisar y te pido permiso antes de conectarme a tu computadora."
 
 [more]
-title = "Más guías y servicios."
+title = "Muestra cómo lo haces."
+emphasis = "Vende tu método."
 intro = "¿Enseñas algo que haces tú? Mira cómo convierto un video en un recurso gratuito y una guía de pago."
 sample = "Empieza con un video útil. Ofrece una plantilla gratuita, muestra tu propio sistema, vende el método para crear uno personalizado y da acceso privado en tu sitio."
+note = "Precios en USD más impuestos aplicables. Las sesiones son en inglés. Escríbenos en español para confirmar el idioma antes de pagar. La implementación se cobra aparte."
 
 [[more.items]]
-title = "IA para cotizaciones"
-text = "La IA prepara un borrador y señala qué información falta. Tú decides el precio y qué enviar."
+text = "45 min · Configura tu chat para preparar cotizaciones."
 path = "/services/ai-for-quotes"
 
 [[more.items]]
-title = "Sesión personal de IA"
-text = "Elige una tarea que sueles posponer. Pruébala con IA y llévate una guía para repetir el proceso."
-path = "/services/personal-ai-session"
-
-[[more.items]]
-title = "Evaluación de IA para negocios"
-text = "Elige una tarea repetitiva, mira una demostración y decide si vale la pena cambiar el proceso."
+text = "90 min · Evalúa una tarea y llévate un plan."
 path = "/services/business-ai-assessment"
 
 [[more.items]]
-title = "Proyectos de IA a medida"
-text = "Conecta las herramientas que ya usas. Por ejemplo, dirige cada solicitud de un buzón compartido a la persona adecuada."
+text = "Conecta tus herramientas. Acordamos el alcance y el precio contigo."
 path = "/services/ai-implementation"
 +++

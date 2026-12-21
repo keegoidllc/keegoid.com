@@ -125,27 +125,21 @@ title = "Can I talk to a person?"
 text = "Yes. You can ask me for help directly. I’ll explain what I need to check and ask before connecting to your computer."
 
 [more]
-title = "More guides and services."
+title = "Show how you do it."
+emphasis = "Sell the method."
 intro = "Teaching something you do yourself? See how I turn one video into a free resource and a paid guide."
 sample = "Start with one useful video. Give viewers a free worksheet, show them your own system, sell the method for building theirs and deliver it privately through your site."
+note = "One-time sessions in English. Prices in USD plus applicable tax. Pay through Stripe, then email Keegan to schedule. Implementation is sold separately."
 
 [[more.items]]
-title = "AI for Quotes"
-text = "Let AI draft a quote and flag missing details. You set the price and decide what to send."
+text = "45 min · Set up your AI chat to draft quotes."
 path = "/services/ai-for-quotes"
 
 [[more.items]]
-title = "Personal AI session"
-text = "Bring one task you keep putting off. Try it with AI and take home a guide you can use again."
-path = "/services/personal-ai-session"
-
-[[more.items]]
-title = "Business AI assessment"
-text = "Pick a recurring task, see a demonstration and decide whether changing the process is worth it."
+text = "90 min · Try one task and leave with a plan."
 path = "/services/business-ai-assessment"
 
 [[more.items]]
-title = "Custom AI projects"
-text = "Connect tools you already use. For example, route requests from a shared inbox to the right person."
+text = "Connect your tools. We agree on scope and price first."
 path = "/services/ai-implementation"
 +++

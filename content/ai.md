@@ -1,17 +1,18 @@
 +++
 title = "AI consulting"
-description = "Compare AI for Quotes, the Business AI Assessment, Custom AI Projects and personal AI sessions with Keegan Mullaney."
+description = "Compare AI for Quotes, a Business AI Assessment and Custom AI Projects. See prices and choose what fits your business."
 layout = "ai"
 landing = true
 outputs = ["HTML"]
 content_offer = "reserved"
-intro = "Tell me what ate up your afternoon. We’ll walk through it together, pick a part worth trying with AI and decide how you’ll check the result."
+intro = "Which part of running your business ate up your afternoon? Bring me a customer request, a repetitive task or two tools that don’t talk to each other."
+booking = "Sessions are in English. After payment, [email Keegoid](mailto:support@keegoid.com?subject=Schedule%20my%20AI%20session) to schedule. Implementation and training are optional and billed separately."
 
 [[choices]]
 service = "/services/ai-for-quotes"
 icon = "quote-request"
 heading = "Prepare quotes faster"
-summary = "I set up your AI app to draft questions and quotes for one type of job in English or Spanish."
+summary = "I set up your AI app to draft quotes for one type of job in English or Spanish. You set the price. App fees are separate."
 detail = "45 minutes"
 
 [[choices]]
@@ -25,13 +26,6 @@ detail = "90 minutes"
 service = "/services/ai-implementation"
 icon = "crm"
 heading = "Connect my tools"
-summary = "Send sales inquiries from your inbox to your customer database, for example."
+summary = "I can connect your inbox to your customer database so your team can follow up on new inquiries."
 detail = "Typical range"
-
-[[choices]]
-service = "/services/personal-ai-session"
-icon = "demo"
-heading = "Help with my own work"
-summary = "Try a writing, research or organizing task and keep a guide to use again."
-detail = "60 minutes"
 +++

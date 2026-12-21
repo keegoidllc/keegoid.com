@@ -2,6 +2,7 @@
 content_offer = "reserved"
 landscape_art = "hurricane-ridge"
 outputs = ["HTML"]
+unlisted = true
 slug = "evaluacion-ia-personal"
 title = "Evaluación personal de IA"
 linkTitle = "IA personal"

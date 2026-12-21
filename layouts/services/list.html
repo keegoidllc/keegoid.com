@@ -1,7 +1,19 @@
 {{ define "main" }}
-<main class="page" id="main-content" tabindex="-1">
-  <header class="section-intro"><p class="eyebrow">{{ i18n "servicesIntro" }}</p><h1>{{ i18n "choose" }}</h1><div class="hero-intro">{{ .Content }}</div></header>
-  <section aria-labelledby="available-services"><h2 id="available-services" class="visually-hidden">{{ i18n "available" }}</h2>{{ partial "service-cards.html" . }}</section>
+<main class="wrap pricing-page" id="main-content" tabindex="-1">
+  <header class="section-intro">
+    <h1>{{ .Title }}</h1>
+    <div class="hero-intro">{{ .Content }}</div>
+  </header>
+
+  {{ partial "service-cards.html" . }}
+
+  {{ $guides := partial "guide-links.html" "header" }}
+  <section class="price-samples" aria-labelledby="free-examples">
+    <h2 id="free-examples">{{ i18n "priceFree" }}</h2>
+    <a href="{{ $guides.daily }}" lang="en">Keegoid Daily <span aria-hidden="true">→</span></a>
+    <a href="{{ index $guides "front-desk" }}" lang="en">Keegoid Front Desk <span aria-hidden="true">→</span></a>
+    <a href="{{ index $guides "show-sell" }}" lang="en">Keegoid Show &amp; Sell <span aria-hidden="true">→</span></a>
+  </section>
   {{ partial "service-contact.html" . }}
 </main>
 {{ end }}

@@ -62,7 +62,7 @@
   left: 5%;
   top: -20rem;
   background: white;
-  z-index: 4;
+  z-index: 6;
   padding: 10px 18px;
 }
 .skip:focus {
@@ -71,6 +71,18 @@
 .site-top {
   border-bottom: 1px solid var(--rule);
   background: white;
+}
+/* Keep the pricing and account shortcuts reachable while reading. On
+   small, short screens leave room for the content and on-screen keyboard. */
+@supports selector(:popover-open) {
+  @media (min-height: 560px) {
+    .site-top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    html { scroll-padding-top: 88px; }
+  }
 }
 .foot,
 .foot nav {
@@ -251,8 +263,17 @@
   color: inherit;
   font: inherit;
 }
-.bar .account, .bar .mail, .bar .language {
+.bar .pricing, .bar .account, .bar .mail, .bar .language {
   font-size: 15px;
+}
+.bar .pricing {
+  color: var(--nav-green);
+  padding-inline: 14px;
+  border: 1px solid #aac5b9;
+  border-radius: 8px;
+}
+.bar .pricing:is(:hover, [aria-current]) {
+  background: #edf5ed;
 }
 .bar .mail {
   justify-content: center;
@@ -302,7 +323,7 @@
   margin-top: -6px;
   padding-top: 10px;
 }
-.bar .nav-try + a, #menu-living .nav-links a + a {
+.bar .nav-links a + a:not(.nav-try) {
   border-top: 1px solid var(--rule);
   border-radius: 0 0 9px 9px;
 }
@@ -313,7 +334,7 @@
     gap: clamp(18px, 2.3vw, 34px);
   }
 }
-@media (max-width: 1130px) {
+@media (max-width: 1180px) {
   .bar {
     font-size: 15px;
     gap: 14px;
@@ -324,6 +345,12 @@
   .bar .topics {
     gap: 18px;
   }
+}
+@media (min-width: 991px) and (max-width: 1079px) {
+  .bar { gap: 10px; }
+  .bar .topics { gap: 14px; }
+  .bar .pricing { padding-inline: 9px; }
+  .bar .account svg { display: none; }
 }
 @media (max-width: 990px) {
   .bar {
@@ -355,11 +382,11 @@
       gap: 6px;
     }
     .bar .topics:popover-open {
-      position: absolute;
+      position: fixed;
       /* The trigger's implicit anchor can resolve offscreen in WebKit. */
       inset: 73px 0 auto;
       width: min(96%, 850px);
-      max-height: 75dvh;
+      max-height: min(75dvh, 100dvh - 84px);
       overflow: auto;
       margin: 0 auto;
       padding-inline: 16px;
@@ -398,7 +425,7 @@
     justify-content: flex-start;
   }
 }
-@media (max-width: 540px) {
+@media (max-width: 630px) {
   .bar {
     gap: 0 11px;
     min-height: 69px;
@@ -409,24 +436,25 @@
   .bar .account svg {
     display: none;
   }
-  .bar :is(.nav-trigger, .language, .account) {
+  .bar .pricing {
+    padding-inline: 0;
+    border: 0;
+  }
+  .bar :is(.nav-trigger, .language, .account, .pricing) {
     font-size: 14px;
   }
   .bar .nav-trigger {
     padding-inline: 9px;
   }
 }
-@media (max-width: 362px) {
-  .bar {
-    column-gap: 8px;
-  }
-  .bar .brand img {
-    width: 86px;
-  }
-  .bar .nav-trigger svg {
-    display: none;
-  }
-  .bar .nav-trigger {
-    padding-inline: 8px;
-  }
+@media (max-width: 460px) {
+  .bar { column-gap: 8px; }
+  .bar .brand img { width: clamp(74px, 23vw, 92px); }
+  .bar .nav-trigger svg { display: none; }
+  .bar .nav-trigger { padding-inline: 8px; }
+}
+@media (max-width: 359px) {
+  .bar { column-gap: 6px; }
+  .bar :is(.nav-trigger, .language, .account, .pricing) { font-size: 13px; }
+  .bar .nav-trigger { padding-inline: 6px; }
 }

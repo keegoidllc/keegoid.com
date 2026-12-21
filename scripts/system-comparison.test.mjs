@@ -69,6 +69,10 @@ for (const es of [false, true]) {
       assert.deepEqual(links, ['#daily', '#front', '#more']);
       assert.equal((doc.match(/<details class="guide-sample">/g) ?? []).length, 3);
     }
-    assert.doesNotMatch(doc, /<form\b|stripe\.com|\/Users\/|\/private\/business\//i);
+    assert.doesNotMatch(doc, /<form\b|\/Users\/|\/private\/business\//i);
+    for (const [, , content] of paths) assert.doesNotMatch(content, /stripe\.com|\$\d/i);
+    for (const [sample] of doc.matchAll(/<details class="guide-sample">[\s\S]*?<\/details>/g)) {
+      assert.doesNotMatch(sample, /stripe\.com|\$\d/i);
+    }
   });
 }

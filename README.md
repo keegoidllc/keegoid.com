@@ -93,7 +93,9 @@ The shared menu in `layouts/partials/header.html` uses labels from `i18n/` and t
 
 A normal build links to examples on the homepage. An optional private Hugo config can set `params.guideSignups.en` and `params.guideSignups.es` for `daily`, `front-desk` and `show-sell` to test the local signup flows. Keep the config and review builds outside this repo.
 
-The AI guide and the services catalog still feature AI for Quotes. AI for Quotes ($125) and the Business AI Assessment ($250) have distinct Stripe products, prices and payment links in `data/service_links.json`. Only the optional $500 Workflow Implementation & Training service uses a shared checkout via `follow_up_service`. The series page invites readers to subscribe free. Use verified public episode and article links when the first film is released.
+The Pricing link goes straight to the localized services catalog. The homepage’s business section, the AI consulting page and Pricing use the same initial purchase links as the service pages. AI for Quotes ($125) and the Business AI Assessment ($250) have distinct Stripe products, prices and payment links in `data/service_links.json`. Only the optional $500 Workflow Implementation & Training service uses a shared checkout via `follow_up_service`. Keep that purchase on the service detail pages after written agreement. Computer care, backups and custom projects start with an inquiry. Both personal assessment URLs and terms still work for existing customers. The `unlisted` flag removes the offer from service navigation and the pricing catalog.
+
+The series page invites readers to subscribe free. Use verified public episode and article links when the first film is released.
 
 The Spanish homepage is at `/es/`. Hugo pairs translations by source filename. Spanish slugs and section permalinks produce `/es/ia/`, `/es/servicios/` and `/es/condiciones/`. Keep English and Spanish scope, prices, terms and `i18n/` strings in sync. Publish a matching translation for every indexable page and register both paths in the sitemap test. Posts are at `/es/#posts` and licensing at `/es/condiciones/licencias/`.
 

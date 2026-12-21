@@ -1,12 +1,29 @@
-<div class="service-grid">
-{{ range (where .Site.RegularPages "Section" "services").ByWeight }}
-  <article class="service-card">
-    <p class="eyebrow">{{ .Params.eyebrow }}</p>
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    <p class="card-summary">{{ .Summary | plainify }}</p>
-    {{ partial "service-price.html" (dict "page" . "variant" "card") }}
-    {{ if .Params.inquiry_only }}<p class="card-summary">{{ .Params.format }}</p>{{ end }}
-    <a class="card-link" href="{{ .RelPermalink }}">{{ i18n "explore" }} {{ .Title }} <span aria-hidden="true">→</span></a>
-  </article>
+{{- $services := (where (where .Site.RegularPages "Section" "services") "Params.unlisted" "ne" true).ByWeight -}}
+{{- $care := slice "guilt-free-it" "backups" -}}
+{{- $groups := slice "care" "sessions" -}}
+{{- if eq .Language.Lang "es" }}{{ $groups = slice "sessions" "care" }}{{ end -}}
+{{ range $group := $groups }}
+  {{ $isCare := eq $group "care" }}
+  <section class="price-group" aria-labelledby="pricing-{{ $group }}">
+    <h2 id="pricing-{{ $group }}">{{ i18n (cond $isCare "priceCare" "priceSessions") }}</h2>
+    <p>{{ i18n (cond $isCare "priceCareNote" "priceSessionNote") }}</p>
+    {{ range $services }}
+      {{ if eq $isCare (in $care .File.TranslationBaseName) }}
+        <article class="service-card">
+          <div>
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <p class="card-summary">{{ .Summary | plainify }}</p>
+          </div>
+          {{ partial "service-price.html" (dict "page" . "variant" "card") }}
+          <div class="price-actions">
+            {{ partial "service-shortcut.html" . }}
+            <div>
+              <a href="{{ .RelPermalink }}" aria-label="{{ i18n "priceDetails" }} · {{ .Title }}">{{ i18n "priceDetails" }}</a>
+              <a href="{{ .Params.terms_url | relURL }}" aria-label="{{ i18n "scope" }} · {{ .Title }}">{{ i18n "quickTerms" }}</a>
+            </div>
+          </div>
+        </article>
+      {{ end }}
+    {{ end }}
+  </section>
 {{ end }}
-</div>

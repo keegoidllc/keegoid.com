@@ -125,8 +125,7 @@
 .guide-name,
 .home-label,
 .guide-action,
-.home-more,
-.home-directory {
+.home-more {
   display: flex;
   align-items: center;
 }
@@ -200,12 +199,6 @@
   text-decoration: none;
   background: #0a3439;
 }
-.home-directory {
-  justify-content: center;
-  gap: 4px 30px;
-  flex-wrap: wrap;
-  text-align: center;
-}
 .home-columns {
   display: grid;
   grid-template-columns: minmax(0, 1.23fr) minmax(0, 0.9fr);
@@ -230,7 +223,6 @@
 }
 .home-options,
 #more,
-#home-services,
 .system-comparison {
   border-top: 1px solid var(--rule);
 }
@@ -251,8 +243,7 @@
   font-size: 16px;
 }
 .home-options a,
-.home-more,
-.home-directory a {
+.home-more {
   font-weight: 680;
   color: var(--teal);
   width: fit-content;
@@ -273,11 +264,66 @@
 .home-overview .systems-label {
   color: var(--teal);
 }
-#home-services {
-  padding-top: 24px;
+#more {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 7%;
 }
-.home-directory a {
-  padding: 10px 0;
+#more h2 em {
+  display: block;
+  color: var(--teal);
+}
+.care-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
+.quick-services > .home-label {
+  width: fit-content;
+  margin-bottom: 12px;
+}
+.quick-service {
+  border-block-start: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 17px;
+}
+.quick-service .quick-name {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #aec1b7;
+}
+.quick-service p {
+  margin-top: 4px;
+  font-size: 16px;
+}
+.quick-terms {
+  font-size: 15px;
+  color: var(--teal);
+  text-decoration: underline;
+}
+.quick-service .service-shortcut {
+  flex: none;
+}
+.quick-services .home-note {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 900px) {
+  #more {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+@media (max-width: 520px) {
+  .quick-service {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 .home-overview .walk-line {

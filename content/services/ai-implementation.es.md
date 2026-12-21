@@ -17,7 +17,7 @@ description = "Implementación de IA a medida para empresas. Los proyectos suele
 cta_label = "Describir mi proyecto"
 cta_subject = "[ES] Proyecto de IA a medida"
 cta_note = "Puedes escribirnos en español. Evita incluir datos sensibles o credenciales. Las reuniones son en inglés. Confirmaremos el idioma contigo antes de que pagues."
-terms_url = "/es/condiciones/consultoria-ia/#ai-implementation"
+terms_url = "/es/condiciones/consultoria-ia/#larger-implementation-projects"
 [[benefits]]
 title = "Describe el proceso"
 text = "Elige una tarea concreta y explica qué quieres que cambie para tu equipo."

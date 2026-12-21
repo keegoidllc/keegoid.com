@@ -32,13 +32,18 @@ async function checkBar(page, path, width) {
   await page.evaluate(() => document.fonts.ready.then(() => true));
   const bar = page.locator('.site-top nav');
   const label = path + ' at ' + width;
-  for (const name of ['brand', 'account', 'language']) {
+  for (const name of ['brand', 'pricing', 'account', 'language']) {
     const link = bar.locator('a.' + name);
     assert.ok(await link.isVisible(), name + ' hidden on ' + label);
     assert.equal(await link.evaluate(a => !!a.closest('#site-menu')), false, label);
   }
   assert.ok(await bar.evaluate(el => el.scrollWidth <= el.clientWidth + 1 &&
     document.documentElement.scrollWidth <= innerWidth + 1), 'Header overflow on ' + label);
+  assert.ok(await bar.evaluate(el => {
+    const top = el.querySelector('.brand').getBoundingClientRect().top;
+    return [...el.querySelectorAll(':scope > a, :scope > button')].every(link =>
+      !link.offsetWidth || Math.abs(link.getBoundingClientRect().top - top) < 8);
+  }), 'Header wrapped onto a second row on ' + label);
   assert.equal(await bar.locator('.nav-trigger').isVisible(), width <= 990, label);
   assert.equal(await bar.locator('#site-menu').isVisible(), width > 990, label);
   return bar;
@@ -79,7 +84,7 @@ test('Shared navigation supports keyboard use, same-page jumps and script-free a
           return el.matches('.skip') && document.elementFromPoint(box.left + 5, box.top + 5) === el;
         }), 'Skip link obscured on ' + label);
         if (width <= 990) {
-          for (const name of ['brand', 'account', 'language', 'nav-trigger']) {
+          for (const name of ['brand', 'pricing', 'account', 'language', 'nav-trigger']) {
             await page.keyboard.press('Tab');
             assert.ok(await bar.locator('.' + name + ':focus').count(), 'Order of ' + name + ' on ' + label);
           }
@@ -97,12 +102,42 @@ test('Shared navigation supports keyboard use, same-page jumps and script-free a
         await business.press('Enter');
         await page.keyboard.press('Tab');
         await page.keyboard.press('Tab');
-        assert.ok(await bar.locator('.nav-try').evaluate(a => a === document.activeElement), label);
+        assert.ok(await bar.locator('#menu-business .nav-try').evaluate(a => a === document.activeElement), label);
         await page.keyboard.press('Enter');
         await page.waitForURL(origin + home + '#delegation');
         await page.locator('#delegation:focus').waitFor();
+        assert.ok(await page.evaluate(() => {
+          const pricing = document.querySelector('header .pricing').getBoundingClientRect();
+          return pricing.top >= 0 && pricing.bottom <= document.querySelector('#delegation').getBoundingClientRect().top;
+        }), 'Sticky header should preserve the destination on ' + label);
         assert.equal(await bar.locator('details[open]').count(), 0, label);
         assert.equal(await bar.locator('#site-menu').isVisible(), width > 990, label);
+
+        // Inspect the final links locally. Never open Stripe or a mail client in this test.
+        const english = home === '/';
+        const pricing = english ? '/services/' : '/es/servicios/';
+        const consulting = english ? '/ai/' : '/es/ia/';
+        for (const path of [home, pricing, consulting]) {
+          if (path === pricing) {
+            await bar.locator('.pricing').click();
+            await page.waitForURL(origin + pricing);
+          }
+          if (path === consulting) {
+            await openTopics(bar);
+            await business.click();
+            await bar.locator('#menu-business a[href="' + consulting + '"]').click();
+            await page.waitForURL(origin + consulting);
+          }
+          const shortcuts = page.locator('main a.service-shortcut');
+          const context = path + ' at ' + width;
+          assert.equal(await shortcuts.filter({ visible: true }).count(), path === pricing ? 5 : 3, context);
+          assert.equal(await page.locator('main a.service-shortcut.is-payment:visible').count(), english ? 2 : 0, context);
+          assert.ok(await shortcuts.evaluateAll(items => items.every(a => {
+            const box = a.getBoundingClientRect();
+            return !a.closest('details') && box.left >= 0 && box.right <= innerWidth &&
+              a.scrollWidth <= a.clientWidth + 1;
+          })), 'Hidden or clipped service actions on ' + context);
+        }
 
         await checkBar(page, service, width);
         await openTopics(bar);
@@ -129,10 +164,12 @@ test('Shared navigation supports keyboard use, same-page jumps and script-free a
         const plain = await checkBar(fallback, account, width);
         await openTopics(plain);
         await plain.locator('#menu-business summary').press('Enter');
-        await plain.locator('.nav-try').click();
+        await plain.locator('#menu-business .nav-try').click();
         await fallback.waitForURL(origin + home + '#delegation');
         assert.ok(await fallback.locator('#delegation').isVisible(), label);
       }
+      // Exercise the narrow spaces between the phone and tablet breakpoints.
+      for (const width of [406, 425, 541, 631, 991]) await checkBar(page, service, width);
       const bar = await checkBar(page, home, 390);
       await openTopics(bar);
       await bar.locator('#menu-more summary').click();

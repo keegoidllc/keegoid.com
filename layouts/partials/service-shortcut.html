@@ -1,0 +1,11 @@
+{{- $action := partial "service-action.html" . -}}
+{{- if and $action.pay (not (in (slice "ai-for-quotes" "business-ai-assessment") .File.TranslationBaseName)) -}}
+  {{- errorf "No direct payment shortcut configured for %s" .RelPermalink -}}
+{{- end -}}
+{{- $label := i18n "quickAsk" -}}
+{{- if $action.pay -}}
+  {{- $label = printf "%s %s" (i18n "quickPay") .Params.price -}}
+{{- else if eq .File.TranslationBaseName "ai-implementation" -}}
+  {{- $label = i18n "quickQuote" -}}
+{{- end -}}
+<a class="service-shortcut{{ if $action.pay }} is-payment{{ end }}" href="{{ $action.url | safeURL }}" aria-label="{{ $label }} · {{ .Title }}{{ if $action.pay }} · Stripe{{ end }}">{{ $label }} <span aria-hidden="true">↗</span></a>
