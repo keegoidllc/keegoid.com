@@ -76,15 +76,15 @@ for (const lang of ['en', 'es']) {
     ]);
     const benefits = rows.map(row => row.benefit);
     if (es) {
-      const topics = [/salud|sano|sana/i, /libertad|libre/i, /ingresos|ganar/i, /computadora|equipo/i, /recuperar|restaurar/i];
+      const topics = [/salud|sano|sana/i, /delegar.*consultas.*IA/i, /ingresos|ganar/i, /computadora|equipo/i, /recuperar|restaurar/i];
       benefits.forEach((benefit, i) => assert.match(benefit, topics[i], rows[i].name));
     } else {
       assert.match(text(overview), /How everything fits together/);
       assert.deepEqual(benefits, [
         'A personalized system for pursuing more healthy years.',
-        'More freedom to enjoy those years without constantly being on call.',
+        'A guide to delegating routine customer requests to your AI while keeping the final say on exceptions.',
         'A way to earn income from your knowledge with less dependence on selling your time.',
-        'A more reliable computer, less frustration and someone to help when needed.',
+        'A monthly plan for computer maintenance and remote help from Keegan.',
         'Peace of mind and help recovering what matters.',
       ]);
     }
@@ -134,6 +134,9 @@ for (const lang of ['en', 'es']) {
   test(lang + ' Front Desk resolves three requests before involving the owner', async () => {
     const demo = await delegation(es);
     const resolved = demo.indexOf('<div class="case-resolved">');
+    const setup = text(demo.slice(0, resolved));
+    assert.match(setup, es ? /Guilt-Free IT.*soporte informático de pago.*Front Desk/ : /Guilt-Free IT.*paid computer support.*Front Desk/);
+    assert.match(setup, es ? /al frente de Guilt-Free IT/ : /running Guilt-Free IT/);
     const incoming = demo.indexOf('<div class="case-incoming">');
     assert.ok(resolved >= 0 && resolved < incoming, 'Show completed work first');
     const routine = demo.slice(resolved, incoming);
@@ -163,6 +166,15 @@ for (const lang of ['en', 'es']) {
     assert.match(appointment.at(-1).body, topics[2]);
   });
 
+  test(lang + ' Front Desk demo offers separate guide and computer support paths', async () => {
+    const doc = await page(es ? 'es' : '');
+    const paths = doc.match(/<div class="desk-paths">([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(paths);
+    const guide = doc.match(/id="front">[\s\S]*?class="guide-action" href="([^"]+)"/)?.[1];
+    assert.deepEqual([...paths.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+      [guide, es ? '/es/guilt-free-it/' : '/guilt-free-it/']);
+  });
+
   test(lang + ' Front Desk sends only the after-hours exception to the owner', async () => {
     const demo = await delegation(es);
     assert.match(text(demo), es ? /simulación/i : /scripted/i);
@@ -171,7 +183,8 @@ for (const lang of ['en', 'es']) {
     const escalation = demo.slice(demo.indexOf('<div class="case-incoming">'));
     assert.doesNotMatch(escalation, /case-ask|laptop|computadora|portátil|qué equipo|which device/i);
     const [request] = messages(escalation);
-    assert.equal(request.role, customer);
+    assert.equal(request.role, es ? 'Dueña de la panadería · Clienta de Guilt-Free IT' : 'Bakery owner · Guilt-Free IT customer');
+    assert.match(text(demo), es ? /Guilt-Free IT · Bandeja de soporte/ : /Guilt-Free IT · Customer support inbox/);
     assert.match(request.body, es ? /sábado/i : /Saturday/i);
     assert.match(request.body, /5:30/);
     assert.match(text(escalation), es ? /panadería/i : /bakery/i);

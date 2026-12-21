@@ -439,6 +439,30 @@
   --chat: #154555;
   --edge: #c9dbdc;
 }
+.home-columns.practice-case {
+  padding-bottom: 24px;
+}
+.desk-role {
+  margin-top: 18px;
+}
+.desk-paths {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 28px;
+  padding-bottom: clamp(36px, 5vw, 72px);
+}
+.desk-paths .home-more {
+  display: inline;
+  margin: 0;
+}
+.desk-paths a, .desk-paths p {
+  font-size: 16px;
+}
+.case-header svg {
+  flex: none;
+}
 .case-resolved {
   margin-block: 24px 18px;
   border-bottom: 1px solid var(--rule);

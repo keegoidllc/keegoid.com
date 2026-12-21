@@ -511,6 +511,16 @@ test('Each guide has localized public downloads and a separate inquiry for the p
       const title = { daily: 'Keegoid Daily', 'front-desk': 'Keegoid Front Desk', 'show-sell': 'Keegoid Show & Sell' }[slug];
       assert.doesNotMatch(page, /stripe\.com|checkout\.html|\/Users\/|data-buy\b/i);
       assert.doesNotMatch(page.split('<section class="guide-next"')[0], /<form\b|<input\b|guide-notice/);
+      if (slug === 'front-desk') {
+        const resource = page.split('<section class="guide-next"')[0];
+        assert.match(text(resource), es ? /Guilt-Free IT.*soporte informático de pago.*clienta ficticia/ : /Guilt-Free IT.*paid computer support.*fictional customer/);
+        const options = anchors(resource).filter(a => a.href.endsWith('.pdf'));
+        assert.deepEqual(options.map(a => a.label), es
+          ? ['Nuestro negocio · Guilt-Free IT', 'Otro negocio · Zapatería en línea']
+          : ['Our business · Guilt-Free IT', 'Another business · Online shoe store']);
+        assert.deepEqual(anchors(resource).filter(a => !a.href.endsWith('.pdf')).map(a => a.href),
+          [home + '#delegation', home + 'guilt-free-it/']);
+      }
       const downloads = [...page.matchAll(/<a download href="([^"]+)"/g)].map(m => m[1]);
       assert.deepEqual(downloads, files.map(file => '/downloads/' + file + '-' + lang + '.pdf'), path);
       for (const file of downloads) {
@@ -1122,9 +1132,9 @@ test('Homepage and inner pages share localized menu controls and topic labels', 
     const labels = anchors(header).map(a => a.label);
     for (const label of [
       'Keegoid Daily', 'Longevity, Reconsidered', 'Keegoid Front Desk', 'Keegoid Show &amp; Sell', 'Blog',
-      ...(es ? ['Prueba el ejemplo de la panadería', 'Soporte informático', 'Compara las cinco opciones',
+      ...(es ? ['Prueba Front Desk en Guilt-Free IT', 'Soporte informático', 'Compara las cinco opciones',
         'Consultoría de IA', 'Precios', 'Clases de idiomas', 'Lo que uso']
-        : ['Try the bakery example', 'Computer help', 'Compare all five offerings',
+        : ['Try Front Desk at Guilt-Free IT', 'Computer help', 'Compare all five offerings',
           'AI consulting', 'Pricing', 'Language lessons', 'What I use']),
     ]) assert(labels.some(value => value.startsWith(label)), path + ' ' + label);
     if (path === '/' || path === '/es/') {
