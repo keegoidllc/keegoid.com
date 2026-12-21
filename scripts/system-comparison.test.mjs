@@ -46,7 +46,7 @@ for (const [language, file, labels] of [
 
 for (const es of [false, true]) {
   const lang = es ? 'es' : 'en';
-  test(lang + ' homepage leads with Daily and Front Desk, with working examples before signup is enabled', async () => {
+  test(lang + ' homepage leads with Daily and Front Desk, with consistent links to all three resources', async () => {
     const doc = await readFile(resolve(output, es ? 'es/index.html' : 'index.html'), 'utf8');
     const copy = html => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
     const heading = doc.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/g);
@@ -59,20 +59,14 @@ for (const es of [false, true]) {
       ? ['Crea tu propio sistema de longevidad.', 'Tú decides cuánto delegar.']
       : ['Build your own longevity system.', 'You decide how much to delegate.']);
     const ids = [...doc.matchAll(/<section[^>]* id="(overview|systems|delegation|care|more|posts)"/g)].map(m => m[1]);
-    assert.deepEqual(ids, ['overview', 'systems', 'delegation', 'care', 'more', 'posts']);
+    assert.deepEqual(ids, ['overview', 'systems', 'delegation', 'more', 'care', 'posts']);
     const links = [...doc.matchAll(/<th class="systems-name"[^>]*><a href="([^"]+)"/g)].map(m => m[1]);
     const actions = [...doc.matchAll(/<a class="guide-action" href="([^"]+)"/g)].map(m => m[1]);
-    if (actions.length) {
-      assert.deepEqual(actions, links.slice(0, 2));
-      assert.equal(doc.match(/id="more"[\s\S]*?<a class="home-more" href="([^"]+)"/)?.[1], links[2]);
-    } else {
-      assert.deepEqual(links, ['#daily', '#front', '#more']);
-      assert.equal((doc.match(/<details class="guide-sample">/g) ?? []).length, 3);
-    }
+    assert.match(doc, /id="more"[\s\S]*?lang="en">Keegoid Show &amp; Sell<\/p>/);
+    assert.equal(actions.length, 3);
+    assert.deepEqual(actions, links);
+    assert.doesNotMatch(doc, /class="guide-sample"/);
     assert.doesNotMatch(doc, /<form\b|\/Users\/|\/private\/business\//i);
     for (const [, , content] of paths) assert.doesNotMatch(content, /stripe\.com|\$\d/i);
-    for (const [sample] of doc.matchAll(/<details class="guide-sample">[\s\S]*?<\/details>/g)) {
-      assert.doesNotMatch(sample, /stripe\.com|\$\d/i);
-    }
   });
 }

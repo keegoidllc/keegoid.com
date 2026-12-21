@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{ $es := eq .Language.Lang "es" }}
+{{ $key := .File.TranslationBaseName }}
+{{ $options := gt (len .Params.downloads) 1 }}
+{{ $sheet := printf "%s-%s" $key .Language.Lang }}
+{{ $preview := resources.Get (printf "images/guides/%s.webp" $sheet) }}
+{{ $subject := printf (cond $es "[ES] Consulta sobre la guía de pago %s" "Question about the %s paid guide") .Title }}
+<main class="wrap guide-page {{ $key }}" id="main-content" tabindex="-1">
+  <section class="guide-resource" aria-labelledby="resource-name">
+    <div>
+      <p class="kicker"><span lang="en">{{ .Title }}</span> · {{ if $es }}PDF gratis{{ else }}Free PDF{{ end }}</p>
+      <h1 id="resource-name">{{ .Params.heading }}</h1>
+      <p>{{ .Params.intro }}</p>
+      <div class="guide-files">
+        {{ if $options }}
+          <h2>{{ if $es }}Descarga la plantilla que prefieras{{ else }}Choose a worksheet to download{{ end }}</h2>
+        {{ end }}
+        {{ range .Params.downloads }}
+          {{ $name := $key }}
+          {{ with .variant }}{{ $name = printf "%s-%s" $key . }}{{ end }}
+          {{ $file := printf "downloads/%s-%s.pdf" $name $.Language.Lang }}
+          {{ if not (fileExists (printf "static/%s" $file)) }}{{ errorf "Missing worksheet %s" $file }}{{ end }}
+          <a download href="{{ $file | relURL }}"{{ if $options }} aria-label="{{ if $es }}Descargar plantilla{{ else }}Download worksheet{{ end }} · {{ .label }} (PDF)"{{ end }}>
+            {{ .label }}
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </a>
+        {{ end }}
+      </div>
+      <p class="guide-tip">{{ if $es }}Una página. Rellénala en tu dispositivo o imprímela. No hace falta registrarse.{{ else }}One page. Fill it in on your device or print it. No signup required.{{ end }}</p>
+    </div>
+    <div class="guide-paper">
+      <img src="{{ $preview.RelPermalink }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}" alt="">
+    </div>
+  </section>
+  <section class="guide-next" aria-labelledby="paid-guide">
+    <div>
+      <p class="kicker">{{ if $es }}Guía de pago en desarrollo{{ else }}Paid guide in development{{ end }}</p>
+      <h2 id="paid-guide">{{ .Params.promise }}</h2>
+      <p>{{ .Params.pitch }}</p>
+    </div>
+    <a class="guide-inquiry" href="{{ partial "inquiry-url.html" (dict "subject" $subject) }}">{{ if $es }}Pregunta por{{ else }}Ask about{{ end }} <span lang="en">{{ .Title }}</span> <span aria-hidden="true">↗</span></a>
+  </section>
+  {{ partial "system-comparison.html" . }}
+</main>
+{{ end }}

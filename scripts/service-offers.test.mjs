@@ -134,7 +134,8 @@ test('Both languages introduce the hosts and cover health and longevity across s
     const series = await html(route);
     const terms = await html(prefix + 'terms/longevity/');
     const links = anchors(home).map(a => a.href);
-    assert(links.includes(route + '#hosts'), prefix);
+    assert(links.includes(route), prefix);
+    assert(!links.includes(route + '#hosts'), prefix);
     assert(!links.includes(route + '#tuesday'), prefix);
     for (const id of ['hosts', 'tuesday', 'scene']) {
       assert(main(series).includes(`id="${id}"`), route);
@@ -450,7 +451,15 @@ test('Guilt-Free IT explains renewal and cancellation before the contact button 
   assert.doesNotMatch(text(page) + copy, /proportional refund|refund the unused portion|end service early/i);
 });
 
+const papers = {
+  'daily': ['daily'],
+  'front-desk': ['front-desk', 'front-desk-shop'],
+  'show-sell': ['show-sell', 'show-sell-cooking'],
+};
 const spanish = {
+  '/daily/': '/es/daily/',
+  '/front-desk/': '/es/front-desk/',
+  '/show-sell/': '/es/show-sell/',
   '/': '/es/',
   '/ai/': '/es/ia/',
   '/terms/licensing/': '/es/condiciones/licencias/',
@@ -473,18 +482,51 @@ const spanish = {
   '/terms/longevity/': '/es/terms/longevity/',
 };
 
-// Header links must work from nested pages. The comparison uses fragments
-// in ordinary builds and relative filenames in the private signup preview.
+// The private signup preview alone uses filenames outside the Hugo build.
 function guideDestinations(home, page) {
   const links = [...main(page).matchAll(/<th class="systems-name"[^>]*>\s*<a [^>]*href="([^"]+)"/g)].map(m => m[1]);
   assert.equal(links.length, 3, home);
-  if (links[0].startsWith('#')) {
-    assert.deepEqual(links, ['#daily', '#front', '#more'], home);
-    return links.map(hash => home + hash);
+  if (!links[0].endsWith('.html')) {
+    assert.deepEqual(links, Object.keys(papers).map(key => home + key + '/'), home);
+    return links;
   }
-  for (const href of links) assert.match(href, /^[a-z-]+\.html$/, home);
-  return links.map(file => '/' + file);
+  const files = home === '/' ? ['index.html', 'front-desk.html', 'show-sell.html']
+    : ['es.html', 'front-desk-es.html', 'show-sell-es.html'];
+  const rooted = files.map(file => '/' + file);
+  assert.deepEqual(links, page.includes('<body class="home">') ? files : rooted, home);
+  return rooted;
 }
+
+test('Each guide has localized public downloads and a separate inquiry for the paid guide', async () => {
+  for (const lang of ['en', 'es']) {
+    const es = lang === 'es';
+    const home = es ? '/es/' : '/';
+    const destinations = guideDestinations(home, await html(home));
+    const pricing = main(await html(es ? '/es/servicios/' : '/services/'));
+    const samples = pricing.match(/<section class="price-samples"[\s\S]*?<\/section>/)?.[0];
+    assert.deepEqual(anchors(samples).map(a => a.href), destinations);
+    for (const [slug, files] of Object.entries(papers)) {
+      const path = home + slug + '/';
+      const page = main(await html(path));
+      const title = { daily: 'Keegoid Daily', 'front-desk': 'Keegoid Front Desk', 'show-sell': 'Keegoid Show & Sell' }[slug];
+      assert.doesNotMatch(page, /<form\b|stripe\.com|checkout\.html|\/Users\/|data-buy\b/i);
+      const downloads = [...page.matchAll(/<a download href="([^"]+)"/g)].map(m => m[1]);
+      assert.deepEqual(downloads, files.map(file => '/downloads/' + file + '-' + lang + '.pdf'), path);
+      for (const file of downloads) {
+        const pdf = await readFile(resolve(output, '.' + file));
+        assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', file);
+        assert(pdf.includes('/AcroForm'), 'Expected a fillable worksheet ' + file);
+      }
+      const inquiry = new URL(page.match(/<a class="guide-inquiry" href="([^"]+)"/)?.[1]);
+      assert.equal(inquiry.protocol, 'mailto:');
+      assert.equal(inquiry.pathname, 'support@keegoid.com');
+      const subject = inquiry.searchParams.get('subject');
+      assert.equal(subject.startsWith('[ES] '), es);
+      assert(subject.includes(title), path);
+      assert.deepEqual(guideDestinations(home, await html(path)), destinations);
+    }
+  }
+});
 
 test('The shared menu resolves each guide and destination from every bilingual page', async () => {
   const pairs = { ...spanish, '/account/': '/es/cuenta/' };
@@ -494,7 +536,7 @@ test('The shared menu resolves each guide and destination from every bilingual p
     const homepage = await html(home);
     const [daily, front, show] = guideDestinations(home, homepage);
     const groups = {
-      living: [daily, local('/longevity/'), local('/longevity/') + '#hosts'],
+      living: [daily, local('/longevity/')],
       business: [front, home + '#delegation', show, local('/ai/')],
       more: [home + '#overview', home + '#posts', local('/language/'), local('/picks/')],
     };
@@ -706,6 +748,8 @@ test('Spanish homepage leads with computer care, AI and service catalogs with Qu
       if (!href.startsWith('/') && !href.startsWith('#')) continue;
       // The three private preview files live outside the Hugo output.
       if (previewFiles.includes(href)) continue;
+      // Static PDF destinations are verified against the actual files above.
+      if (Object.values(papers).flat().some(name => href === '/downloads/' + name + '-es.pdf')) continue;
       const [route, id] = href.split('#');
       const target = route ? await html(route) : page;
       if (id) assert(target.includes(`id="${decodeURIComponent(id)}"`), `${path} → ${href}`);
@@ -1031,9 +1075,9 @@ test('Homepage and inner pages share localized menu controls and topic labels', 
     const labels = anchors(header).map(a => a.label);
     for (const label of [
       'Keegoid Daily', 'Longevity, Reconsidered', 'Keegoid Front Desk', 'Keegoid Show &amp; Sell', 'Blog',
-      ...(es ? ['Conoce a Jesse y Lara', 'Prueba el ejemplo de la panadería', 'Soporte informático', 'Compara las cinco opciones',
+      ...(es ? ['Prueba el ejemplo de la panadería', 'Soporte informático', 'Compara las cinco opciones',
         'Consultoría de IA', 'Precios', 'Clases de idiomas', 'Lo que uso']
-        : ['Meet Jesse and Lara', 'Try the bakery example', 'Computer help', 'Compare all five offerings',
+        : ['Try the bakery example', 'Computer help', 'Compare all five offerings',
           'AI consulting', 'Pricing', 'Language lessons', 'What I use']),
     ]) assert(labels.some(value => value.startsWith(label)), path + ' ' + label);
     if (path === '/' || path === '/es/') {

@@ -11,18 +11,17 @@
       <details name="site-topic" id="menu-living">
         <summary>{{ i18n "series" }}</summary>
         <div class="nav-links">
-          <a href="{{ $guides.daily }}"><strong lang="en">Keegoid Daily</strong><small>{{ i18n "navDaily" }}</small></a>
+          <a href="{{ $guides.daily }}"{{ if eq $page ($guides.daily) }} aria-current="page"{{ end }}><strong lang="en">Keegoid Daily</strong><small>{{ i18n "navDaily" }}</small></a>
           {{ $longevity := relref . "/longevity" }}
           <a href="{{ $longevity }}"{{ if eq $page $longevity }} aria-current="page"{{ end }}><strong lang="en">Longevity, Reconsidered</strong><small>{{ i18n "navSeries" }}</small></a>
-          <a class="nav-try" href="{{ $longevity }}#hosts">{{ i18n "navHosts" }} <span aria-hidden="true">→</span></a>
         </div>
       </details>
       <details name="site-topic" id="menu-business">
         <summary>{{ i18n "navBusiness" }}</summary>
         <div class="nav-links">
-          <a href="{{ index $guides "front-desk" }}"><strong lang="en">Keegoid Front Desk</strong><small>{{ i18n "navDesk" }}</small></a>
+          <a href="{{ index $guides "front-desk" }}"{{ if eq $page (index $guides "front-desk") }} aria-current="page"{{ end }}><strong lang="en">Keegoid Front Desk</strong><small>{{ i18n "navDesk" }}</small></a>
           <a class="nav-try" href="{{ $home }}#delegation">{{ i18n "navBakery" }} <span aria-hidden="true">→</span></a>
-          <a href="{{ index $guides "show-sell" }}"><strong lang="en">Keegoid Show &amp; Sell</strong><small>{{ i18n "navCreator" }}</small></a>
+          <a href="{{ index $guides "show-sell" }}"{{ if eq $page (index $guides "show-sell") }} aria-current="page"{{ end }}><strong lang="en">Keegoid Show &amp; Sell</strong><small>{{ i18n "navCreator" }}</small></a>
           {{ $ai := relref . "/ai" }}
           <a href="{{ $ai }}"{{ if eq $page $ai }} aria-current="page"{{ end }}><strong>{{ i18n "navAI" }}</strong><small>{{ i18n "navAIDetail" }}</small></a>
         </div>

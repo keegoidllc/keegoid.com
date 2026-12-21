@@ -20,8 +20,6 @@ promise = "Crea tu propio"
 emphasis = "sistema de longevidad."
 example = "Media hora de paseo por el parque si tienes tiempo. Una vuelta a la manzana si tienes prisa. Incluye ambas opciones en tu calendario."
 action = "Obtener el plan gratuito de 7 días"
-preview = "Ver un plan de 7 días"
-sample = "Elige una señal diaria, como terminar de desayunar. Reserva tiempo para caminar los próximos siete días y anota qué versión hiciste cada día. El domingo, ajusta el plan de la próxima semana según lo que te funcionó."
 
 [[guides]]
 key = "front-desk"
@@ -30,8 +28,6 @@ promise = "Tú decides"
 emphasis = "cuánto delegar."
 example = "Desconéctate una tarde sin dejar a tus clientes esperando. Tu IA se encarga del trabajo. Tú pones los límites, decides cuándo hacer excepciones y mantienes el control."
 action = "Plantilla gratis para delegar"
-preview = "Ver un ejemplo de delegación"
-sample = "Un cliente quiere cambiar unos zapatos un día después del plazo. Tu IA puede tramitar los cambios dentro del plazo. En este caso, puedes aceptar la excepción, rechazarla o hablarlo antes con tu agente. Después, el agente aplica tu decisión y responde al cliente."
 
 [delegation]
 title = "¿Confiarías en tu IA lo suficiente para salir a caminar?"
@@ -128,7 +124,7 @@ text = "Sí. Puedes pedirme ayuda directamente. Te explico qué necesito revisar
 title = "Muestra cómo lo haces."
 emphasis = "Vende tu método."
 intro = "¿Enseñas algo que haces tú? Mira cómo convierto un video en un recurso gratuito y una guía de pago."
-sample = "Empieza con un video útil. Ofrece una plantilla gratuita, muestra tu propio sistema, vende el método para crear uno personalizado y da acceso privado en tu sitio."
+action = "Plantilla gratis para crear tu oferta"
 note = "Precios en USD más impuestos aplicables. Las sesiones son en inglés. Escríbenos en español para confirmar el idioma antes de pagar. La implementación se cobra aparte."
 
 [[more.items]]

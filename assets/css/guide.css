@@ -1,0 +1,115 @@
+/* The sheet, its download actions and the separate paid guide inquiry. */
+.guide-page {
+  --accent: #115d4c;
+  --paper: #e7f0e7;
+  --sans: Figtree, system-ui, sans-serif;
+  max-width: 1110px;
+}
+.guide-page.front-desk {
+  --accent: #154555;
+  --paper: #e8eff0;
+}
+.guide-page.show-sell {
+  --accent: #82430e;
+  --paper: #fcf1df;
+}
+.guide-resource, .guide-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 7%;
+  padding-block: clamp(36px, 4vw, 58px);
+}
+.guide-page .kicker {
+  flex-wrap: wrap;
+  color: var(--accent);
+  gap: 4px 9px;
+  letter-spacing: .11em;
+}
+.guide-resource h1 {
+  font-size: clamp(44px, 5.2vw, 74px);
+  line-height: 1.04;
+  margin: 14px 0 18px;
+}
+.guide-resource p:not([class]), .guide-next p:not([class]) {
+  color: var(--body);
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.45;
+  max-width: 52ch;
+}
+.guide-files {
+  margin: 24px 0 14px;
+  display: grid;
+  gap: 10px;
+  max-width: 395px;
+}
+.guide-files h2 {
+  font: 680 17px/1.35 var(--sans);
+  letter-spacing: 0;
+}
+.guide-files a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 50px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  font: 680 17px/1.3 var(--sans);
+  color: white;
+  background: var(--accent);
+}
+.guide-files a + a {
+  color: var(--accent);
+  background: white;
+}
+.guide-files svg { flex: none; }
+.guide-files a:hover { background: var(--ink); color: white; }
+.guide-tip {
+  color: var(--body);
+  font-size: 15px;
+  max-width: 48ch;
+}
+.guide-paper {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 9% 15%;
+}
+.guide-paper img {
+  margin: auto;
+  transform: rotate(3deg);
+  box-shadow: 0 8px 22px #132f3026, 0 1px 4px #132f3012;
+}
+.guide-next {
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-top: 1px solid var(--rule);
+}
+.guide-next h2 {
+  margin: 10px 0;
+  font-size: clamp(32px, 3.3vw, 45px);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+.guide-next p:not([class]) { font-size: 17px; max-width: 68ch; }
+.guide-inquiry {
+  background: var(--paper);
+  padding: 13px 18px;
+  border-radius: 8px;
+  color: var(--accent);
+  font-weight: 680;
+  line-height: 1.3;
+}
+.guide-inquiry:hover { text-decoration: underline; }
+@media (max-width: 850px) {
+  .guide-next { grid-template-columns: 1fr; gap: 18px; justify-items: start; }
+  .guide-resource { gap: 4%; }
+}
+@media (max-width: 680px) {
+  .guide-resource { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 26px; }
+  .guide-resource h1 { font-size: clamp(39px, 10vw, 52px); }
+  .guide-files { max-width: none; }
+  .guide-files a { font-size: 16px; padding-inline: 14px; }
+  .guide-paper { padding: 20px; }
+  .guide-paper img { width: 150px; }
+}

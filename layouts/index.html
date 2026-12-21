@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $es := eq .Language.Lang "es" }}
-{{ $signups := index (site.Params.guideSignups | default dict) .Language.Lang | default dict }}
+{{ $guides := partial "guide-links.html" "body" }}
 <main id="main-content" tabindex="-1">
   <div class="wrap home-overview">
     <section class="home-intro" aria-labelledby="title">
@@ -23,14 +23,7 @@
           </div>
           <h3>{{ .promise }} <em>{{ .emphasis }}</em></h3>
           <p>{{ .example }}</p>
-          {{ if index $signups .key }}
-            <a class="guide-action" href="{{ index $signups .key }}">{{ .action }} <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-          {{ else }}
-            <details class="guide-sample">
-              <summary class="guide-action">{{ .preview }}</summary>
-              <p>{{ .sample }}</p>
-            </details>
-          {{ end }}
+          {{ partial "guide-action.html" (dict "url" (index $guides .key) "text" .action) }}
         </article>
       {{ end }}
     </section>
@@ -38,35 +31,12 @@
     {{ partial "home-outcomes.html" . }}
     {{ partial "home-delegation.html" . }}
 
-    <section class="home-columns" id="care" aria-labelledby="care-title">
-      <div>
-        <p class="home-label" lang="en">Guilt-Free IT</p>
-        <h2 id="care-title">{{ .Params.care.title }}</h2>
-        <p>{{ .Params.care.intro }}</p>
-        <p class="annual-care"><strong>{{ .Params.care.annual }}</strong> {{ .Params.care.terms }}</p>
-        <div class="care-links">
-          <a class="home-more" href="{{ relref . "/guilt-free-it" }}">{{ .Params.care.action }} <span aria-hidden="true">→</span></a>
-          {{ with .Site.GetPage "/services/guilt-free-it" }}
-            <a class="home-more" href="{{ partial "inquiry-url.html" (dict "subject" .Params.cta_subject) }}">{{ i18n "priceContact" }} <span aria-hidden="true">↗</span></a>
-          {{ end }}
-        </div>
-      </div>
-      {{ partial "home-options.html" (dict "page" . "items" .Params.care.items) }}
-    </section>
-
     <section class="home-columns" id="more" aria-labelledby="more-title">
       <div>
-        <p class="home-label" lang="en">Keegoid Tech</p>
+        <p class="home-label" lang="en">Keegoid Show &amp; Sell</p>
         <h2 id="more-title">{{ .Params.more.title }} <em>{{ .Params.more.emphasis }}</em></h2>
         <p>{{ .Params.more.intro }}</p>
-        {{ with index $signups "show-sell" }}
-          <a class="home-more" href="{{ . }}" lang="en">Keegoid Show &amp; Sell <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-        {{ else }}
-          <details class="guide-sample">
-            <summary class="home-more" lang="en">Keegoid Show &amp; Sell</summary>
-            <p>{{ .Params.more.sample }}</p>
-          </details>
-        {{ end }}
+        {{ partial "guide-action.html" (dict "url" (index $guides "show-sell") "text" .Params.more.action) }}
       </div>
       <div id="home-services" class="quick-services">
         <a class="home-label" href="{{ relref . "/ai" }}">{{ i18n "navAI" }} <span aria-hidden="true">→</span></a>
@@ -83,6 +53,22 @@
         {{ end }}
         <p class="home-note">{{ .Params.more.note }}</p>
       </div>
+    </section>
+
+    <section class="home-columns" id="care" aria-labelledby="care-title">
+      <div>
+        <p class="home-label" lang="en">Guilt-Free IT</p>
+        <h2 id="care-title">{{ .Params.care.title }}</h2>
+        <p>{{ .Params.care.intro }}</p>
+        <p class="annual-care"><strong>{{ .Params.care.annual }}</strong> {{ .Params.care.terms }}</p>
+        <div class="care-links">
+          <a class="home-more" href="{{ relref . "/guilt-free-it" }}">{{ .Params.care.action }} <span aria-hidden="true">→</span></a>
+          {{ with .Site.GetPage "/services/guilt-free-it" }}
+            <a class="home-more" href="{{ partial "inquiry-url.html" (dict "subject" .Params.cta_subject) }}">{{ i18n "priceContact" }} <span aria-hidden="true">↗</span></a>
+          {{ end }}
+        </div>
+      </div>
+      {{ partial "home-options.html" (dict "page" . "items" .Params.care.items) }}
     </section>
   </div>
 
