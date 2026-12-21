@@ -1,12 +1,12 @@
-{{- /* Body links on the homepage stay relative for portable previews. The
-      shared header resolves both samples and preview files from any depth. */ -}}
-{{- $samples := dict "daily" "#daily" "front-desk" "#front" "show-sell" "#more" -}}
+{{- /* Public links always resolve to the localized download page. Only the
+      portable signup rehearsal uses relative filenames in homepage content. */ -}}
 {{- $signups := index (site.Params.guideSignups | default dict) site.Language.Lang | default dict -}}
-{{- $links := merge $samples $signups -}}
-{{- if eq . "header" -}}
-  {{- range $key, $href := $links -}}
-    {{- $dest := cond (hasPrefix $href "#") (printf "%s%s" site.Home.RelPermalink $href) (relURL $href) -}}
-    {{- $links = merge $links (dict $key $dest) -}}
+{{- $links := dict -}}
+{{- range $key := slice "daily" "front-desk" "show-sell" -}}
+  {{- $href := relref site.Home (printf "/%s" $key) -}}
+  {{- with index $signups $key -}}
+    {{- $href = cond (eq $ "header") (relURL .) . -}}
   {{- end -}}
+  {{- $links = merge $links (dict $key $href) -}}
 {{- end -}}
 {{- return $links -}}

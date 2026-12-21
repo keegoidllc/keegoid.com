@@ -173,14 +173,6 @@
 .home-overview details[open] summary:after {
   content: "−";
 }
-.guide-sample {
-  margin-top: auto;
-  max-width: 100%;
-}
-.guide-sample p {
-  margin-top: 14px;
-  font-size: 16px;
-}
 .guide-action {
   justify-content: space-between;
   gap: 16px;
@@ -267,6 +259,11 @@
 #more {
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   gap: 7%;
+}
+#more .guide-action {
+  --accent: #82430e;
+  width: fit-content;
+  margin-top: 20px;
 }
 #more h2 em {
   display: block;
@@ -796,11 +793,8 @@
     margin-bottom: 20px;
     font-size: 17px;
   }
-  .guide-action,
-  .guide-sample {
-    width: 100%;
-  }
   .guide-action {
+    width: 100%;
     font-size: clamp(14px, 3.9vw, 16px);
     padding-inline: 13px;
   }

@@ -139,6 +139,18 @@ test('Shared navigation supports keyboard use, same-page jumps and script-free a
           })), 'Hidden or clipped service actions on ' + context);
         }
 
+        for (const slug of ['daily', 'front-desk', 'show-sell']) {
+          const path = home + slug + '/';
+          await checkBar(page, path, width);
+          const files = page.locator('main a[download]');
+          assert.equal(await files.count(), slug === 'daily' ? 1 : 2, path);
+          assert.ok(await page.locator('main a[download], main .guide-inquiry').evaluateAll(links =>
+            links.every(link => {
+              const box = link.getBoundingClientRect();
+              return box.height >= 44 && box.left >= 0 && box.right <= innerWidth && link.tabIndex >= 0;
+            })), 'Download or inquiry clipped on ' + path + ' at ' + width);
+          assert.ok(await page.locator('.guide-paper img').evaluate(img => img.naturalWidth > 0), path);
+        }
         await checkBar(page, service, width);
         await openTopics(bar);
         for (const group of ['living', 'business', 'more']) {

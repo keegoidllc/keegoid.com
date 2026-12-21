@@ -20,8 +20,6 @@ promise = "Build your own"
 emphasis = "longevity system."
 example = "A half-hour walk in the park on a quiet morning. Five minutes around the block on a busy one. Put both versions on your calendar."
 action = "Get the free 7-day planner"
-preview = "See a 7-day plan"
-sample = "Choose a daily cue, like finishing breakfast. Put a walk on your calendar for the next seven days. Each day, mark which version you did. On Sunday, adjust next week’s plan to what actually worked."
 
 [[guides]]
 key = "front-desk"
@@ -30,8 +28,6 @@ promise = "You decide"
 emphasis = "how much to delegate."
 example = "Take an afternoon away from the customer inbox. Your AI handles the work. You set the boundaries, make the exceptions and stay in control."
 action = "Get the free delegation worksheet"
-preview = "See a delegation example"
-sample = "A customer wants to exchange shoes a day late. Your AI can handle exchanges within the return window. For this one, you can approve an exception, decline it or chat about it first. Your agent then follows your decision and replies to the customer."
 
 [delegation]
 title = "Would you trust your AI enough to take that walk?"
@@ -128,7 +124,7 @@ text = "Yes. You can ask me for help directly. I’ll explain what I need to che
 title = "Show how you do it."
 emphasis = "Sell the method."
 intro = "Teaching something you do yourself? See how I turn one video into a free resource and a paid guide."
-sample = "Start with one useful video. Give viewers a free worksheet, show them your own system, sell the method for building theirs and deliver it privately through your site."
+action = "Get the free creator worksheet"
 note = "One-time sessions in English. Prices in USD plus applicable tax. Pay through Stripe, then email Keegan to schedule. Implementation is sold separately."
 
 [[more.items]]

@@ -60,6 +60,10 @@
       {{ $sheets = $sheets | append (resources.Get "css/systems.css") (resources.Get "css/home.css") }}
       {{ $bundle = "css/welcome-home.css" }}
     {{ end }}
+    {{ if eq .Layout "guide" }}
+      {{ $sheets = $sheets | append (resources.Get "css/systems.css") (resources.Get "css/guide.css") }}
+      {{ $bundle = "css/welcome-guide.css" }}
+    {{ end }}
     {{ if eq .Layout "care" }}
       {{ $sheets = $sheets | append (resources.Get "css/care-cycle.css") }}
       {{ $bundle = "css/welcome-care.css" }}

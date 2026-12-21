@@ -1,6 +1,6 @@
 {{- $es := eq .Language.Lang "es" -}}
 {{- $guides := slice "daily" "front-desk" "show-sell" -}}
-{{- $links := partial "guide-links.html" "body" -}}
+{{- $links := partial "guide-links.html" (cond .IsHome "body" "header") -}}
 {{- $rows := slice
   (slice "The paid guide" "Keegoid Daily" "Keegoid Front Desk" "Keegoid Show & Sell")
   (slice "The promise" "Build your own longevity system." "You decide how much to delegate." "Show how you do\u00a0it. Sell the method.")
