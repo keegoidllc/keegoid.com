@@ -1,48 +1,81 @@
 {{ define "main" }}
-{{ $home := hugo.Data.home }}
-{{ if eq .Language.Lang "es" }}{{ $home = .Params }}{{ end }}
+{{ $es := eq .Language.Lang "es" }}
+{{ $signups := index (site.Params.guideSignups | default dict) .Language.Lang | default dict }}
 <main id="main-content" tabindex="-1">
-  <section class="wrap hero" aria-labelledby="title">
-    <div class="hero-copy">
-      <p class="kicker"><svg width="15" height="17" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 8c0 5-7 11.5-7 11.5S2 13 2 8a7 7 0 0 1 14 0Z"/><circle cx="9" cy="8" r="2.6"/></svg>{{ i18n "region" }}</p>
-      {{ if eq .Language.Lang "es" }}
-      <h1 id="title">{{ .Params.heading }} <em>{{ .Params.emphasis }}</em></h1>
-      <p class="lead">{{ .Params.intro }}</p>
-      {{ else }}
-      <h1 id="title">Hi, I’m <em>Keegan.</em></h1>
-      <p class="lead">I help people with their computers, set up AI to draft quotes for small businesses, and make short films about the science of living well for longer.</p>
-      {{ end }}
-      <a class="button" href="{{ relref . $home.destination }}">{{ $home.action }} <span aria-hidden="true">→</span></a>
-      {{ if eq .Language.Lang "es" }}<p class="quiet">{{ i18n "sessionLanguage" }}</p>{{ end }}
-    </div>
-    <figure>
-      {{ partial "home-scene.html" (dict "hero" true "name" "hood-canal-olympics" "alt" (i18n "mountainAlt") "sizes" "(max-width: 720px) 100vw, (max-width: 1360px) 64vw, 850px") }}
-      <figcaption>{{ i18n "mountainCaption" }}</figcaption>
-    </figure>
-  </section>
-  <section class="wrap paths" id="home-services" aria-label="{{ i18n "exploreKeegoid" }}">
-    {{ range $i, $route := $home.routes }}
-      <a class="route" aria-labelledby="route-{{ $i }} route-action-{{ $i }}" href="{{ relref $ .destination }}">
-        {{ partial "home-scene.html" (dict "name" .image "alt" "" "sizes" "(max-width: 720px) 190px, (max-width: 1360px) 26vw, 360px") }}
-        <h2 id="route-{{ $i }}">{{ .title }}</h2>
-        <p>{{ .summary }}</p>
-        <strong id="route-action-{{ $i }}">{{ .action }} <span aria-hidden="true">→</span></strong>
-      </a>
-    {{ end }}
-  </section>
-  {{ with $home.feature }}
-  <section class="feature">
-    <div class="wrap pair">
-      <div class="story">
-        <p class="kicker">{{ .status }} &nbsp;·&nbsp; {{ .series }}</p>
-        <h2>{{ .title }}</h2>
-        <p>{{ .summary }}</p>
-        <a class="action" href="{{ relref $ .destination }}">{{ .action }} <span aria-hidden="true">→</span></a>
+  <div class="wrap home-overview">
+    <section class="home-intro" aria-labelledby="title">
+      {{ partial "home-scene.html" (dict "hero" true "name" "hood-canal-olympics" "alt" (i18n "mountainAlt") "sizes" "(max-width: 740px) 91vw, (max-width: 1324px) 62vw, 811px") }}
+      <div>
+        <h1 id="title">{{ .Params.heading }}<br><em>{{ .Params.emphasis }}</em></h1>
+        <p>{{ .Params.question }}<br>{{ .Params.answer }}</p>
       </div>
-      {{ partial "home-scene.html" (dict "name" .image "alt" .alt "class" "scene" "sizes" "(max-width: 720px) 89vw, (max-width: 1360px) 47vw, 632px" "lazy" true) }}
+    </section>
+    <section class="home-paths" aria-label="{{ .Params.tools }}">
+      {{ range .Params.guides }}
+        <article class="home-path" id="{{ if eq .key "daily" }}daily{{ else }}front{{ end }}">
+          <div class="guide-name">
+            {{ if eq .key "daily" }}
+              <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 23h28M7 27h18M7 20a9 9 0 0 1 18 0M16 3v4M3 9l3 3m20 0 3-3M1 17h3m24 0h3"/><path stroke="#cc8528" d="M11 20a5 5 0 0 1 10 0"/></svg>
+            {{ else }}
+              <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H11l-6 5v-5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3ZM28 12h1v13h-1v4l-6-4h-8"/><path d="m8.5 13 3 3 6-6" stroke="#247e72" stroke-width="2.1"/></svg>
+            {{ end }}
+            <h2 lang="en">{{ .name }}</h2>
+          </div>
+          <h3>{{ .promise }} <em>{{ .emphasis }}</em></h3>
+          <p>{{ .example }}</p>
+          {{ if index $signups .key }}
+            <a class="guide-action" href="{{ index $signups .key }}">{{ .action }} <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          {{ else }}
+            <details class="guide-sample">
+              <summary class="guide-action">{{ .preview }}</summary>
+              <p>{{ .sample }}</p>
+            </details>
+          {{ end }}
+        </article>
+      {{ end }}
+    </section>
+    <p class="walk-line"><span>{{ .Params.walk_daily }}</span> <span>{{ .Params.walk_front }}</span></p>
+    {{ partial "home-outcomes.html" . }}
+    {{ partial "home-delegation.html" . }}
+
+    <section class="home-columns" id="care" aria-labelledby="care-title">
+      <div>
+        <p class="home-label" lang="en">Guilt-Free IT</p>
+        <h2 id="care-title">{{ .Params.care.title }}</h2>
+        <p>{{ .Params.care.intro }}</p>
+        <p class="annual-care"><strong>{{ .Params.care.annual }}</strong> {{ .Params.care.terms }}</p>
+        <a class="home-more" href="{{ relref . "/guilt-free-it" }}">{{ .Params.care.action }} <span aria-hidden="true">→</span></a>
+      </div>
+      {{ partial "home-options.html" (dict "page" . "items" .Params.care.items) }}
+    </section>
+
+    <section class="home-columns" id="more" aria-labelledby="more-title">
+      <div>
+        <p class="home-label" lang="en">Keegoid Tech</p>
+        <h2 id="more-title">{{ .Params.more.title }}</h2>
+        <p>{{ .Params.more.intro }}</p>
+        {{ with index $signups "show-sell" }}
+          <a class="home-more" href="{{ . }}" lang="en">Keegoid Show &amp; Sell <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        {{ else }}
+          <details class="guide-sample">
+            <summary class="home-more" lang="en">Keegoid Show &amp; Sell</summary>
+            <p>{{ .Params.more.sample }}</p>
+          </details>
+        {{ end }}
+        {{ if $es }}<p class="home-note">{{ i18n "sessionLanguage" }}</p>{{ end }}
+      </div>
+      {{ partial "home-options.html" (dict "page" . "items" .Params.more.items) }}
+    </section>
+    <section class="home-directory" id="home-services" aria-label="{{ i18n "exploreKeegoid" }}">
+      <a href="{{ relref . "/guilt-free-it" }}">{{ .Params.help }}</a>
+      <a href="{{ relref . "/ai" }}">{{ if $es }}Consultoría de IA{{ else }}AI consulting{{ end }}</a>
+      <a href="{{ relref . "/longevity" }}" lang="en">Longevity, Reconsidered</a>
+    </section>
+    <div class="home-directory">
+      <a href="{{ relref . "/longevity#hosts" }}">{{ if $es }}Conoce a Jesse y Lara{{ else }}Meet Jesse and Lara{{ end }}</a>
+      <a href="{{ relref . "/language" }}">{{ i18n "language" }}</a>
     </div>
-  </section>
-  {{ end }}
+  </div>
 
   {{ $posts := (where (where .Site.RegularPages "Section" "posts") "Params.demo" "ne" true).ByDate.Reverse }}
   {{ $selectedPin := first 1 (where $posts "Params.pinned" true) }}

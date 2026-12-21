@@ -193,5 +193,21 @@ aiTreeQuoteLink = "Después de configurar las cotizaciones"
 aiTreeAssessmentLink = "Después de la evaluación"
 aiTreeCurrency = "Precios en USD más los impuestos aplicables. Cada proyecto a medida se cotiza por separado."
 
+# Navegación principal
+navMenu = "Menú"
+navBusiness = "Para tu negocio"
+navMore = "Más"
+navDaily = "Planifica una semana de hábitos saludables."
+navSeries = "Explora los estudios con Jesse y Lara."
+navDesk = "Delega la atención al cliente a tu manera."
+navBakery = "Prueba el ejemplo de la panadería"
+navCreator = "Genera ingresos con lo que enseñas."
+navCompare = "Compara las cinco opciones"
+navAI = "Consultoría de IA"
+navServices = "Todos los servicios"
+navLessons = "Clases de idiomas"
+navPicks = "Lo que uso"
+navAccount = "Cuenta de Guilt-Free IT"
+
 [picksCount]
 other = "{{ . }} productos"

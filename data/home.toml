@@ -1,33 +1,31 @@
-destination = "/services/ai-for-quotes"
-action = "Explore AI for Quotes"
+# Homepage overview. Guide links use the same destinations as the full comparison.
+[[offerings]]
+name = "Keegoid Daily"
+guide = "daily"
+en = "A personalized system for pursuing more healthy years."
+es = "Un sistema a tu medida para vivir más años con buena salud."
 
-[[routes]]
-title = "Get computer help"
-summary = "Remote support and regular maintenance for home or work. Ask the small questions, too."
-action = "Explore Guilt-Free IT"
-destination = "/guilt-free-it"
-image = "hood-canal-shore"
+[[offerings]]
+name = "Keegoid Front Desk"
+guide = "front-desk"
+en = "More freedom to enjoy those years without constantly being on call."
+es = "Más libertad para disfrutar de esos años sin estar siempre pendiente del negocio."
 
-[[routes]]
-title = "Put AI to work"
-summary = "Compare a personal session, a business assessment, help preparing quotes and a custom build."
-action = "Compare AI sessions"
-destination = "/ai"
-image = "hurricane-ridge"
+[[offerings]]
+name = "Keegoid Show & Sell"
+guide = "show-sell"
+en = "A way to earn income from your knowledge with less dependence on selling your time."
+es = "Una forma de generar ingresos con lo que sabes y depender menos de cobrar por tu tiempo."
 
-[[routes]]
-title = "Follow health and longevity research"
-summary = "Meet Jesse and Lara in a new animated series about what people can do again."
-action = "Explore the series"
-destination = "/longevity"
-image = "sol-duc-river"
+[[offerings]]
+name = "Guilt-Free IT"
+path = "/services/guilt-free-it"
+en = "A more reliable computer, less frustration and someone to help when needed."
+es = "Una computadora más confiable, menos frustración y alguien que te ayude cuando lo necesites."
 
-[feature]
-status = "Meet the hosts"
-series = "Longevity, Reconsidered"
-title = "What would you do with an evening off?"
-summary = "Jesse wants to know how much less fluid went through the IV. Lara wants to know if anyone got to go out for dinner."
-action = "Meet Jesse and Lara"
-destination = "/longevity#hosts"
-image = "lake-crescent-ferns"
-alt = "A colored-pencil view across Lake Crescent framed by ferns"
+[[offerings]]
+name = "Managed Backups"
+name_es = "Copias de seguridad gestionadas"
+path = "/services/backups"
+en = "Peace of mind and help recovering what matters."
+es = "Tranquilidad y ayuda para recuperar lo que te importa."

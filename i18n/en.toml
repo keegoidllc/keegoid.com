@@ -192,5 +192,21 @@ aiTreeQuoteLink = "After quote setup"
 aiTreeAssessmentLink = "After assessment"
 aiTreeCurrency = "Prices in USD, plus applicable tax. Custom projects are quoted individually."
 
+# Main navigation
+navMenu = "Menu"
+navBusiness = "For business"
+navMore = "More"
+navDaily = "Plan a week of healthy habits."
+navSeries = "Explore the research with Jesse and Lara."
+navDesk = "Delegate support on your terms."
+navBakery = "Try the bakery example"
+navCreator = "Earn from what you teach."
+navCompare = "Compare all five offerings"
+navAI = "AI consulting"
+navServices = "All services"
+navLessons = "Language lessons"
+navPicks = "What I use"
+navAccount = "Account for Guilt-Free IT"
+
 [picksCount]
 other = "{{ . }} products"

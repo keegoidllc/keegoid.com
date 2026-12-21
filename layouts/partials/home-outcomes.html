@@ -1,0 +1,36 @@
+{{- $es := eq .Language.Lang "es" -}}
+{{- $links := partial "guide-links.html" "body" -}}
+<section id="overview" aria-labelledby="overview-title">
+  <h2 id="overview-title">{{ if $es }}Cómo encaja todo{{ else }}How everything fits together{{ end }}</h2>
+  <table class="outcomes" aria-labelledby="overview-title" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">{{ if $es }}Qué ofrecemos{{ else }}Offering{{ end }}</th>
+        <th scope="col" role="columnheader">{{ if $es }}Qué obtienes{{ else }}What you get{{ end }}</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {{ range hugo.Data.home.offerings }}
+        {{ $href := "" }}
+        {{ if .guide }}
+          {{ $href = index $links .guide }}
+        {{ else }}
+          {{ $href = relref $ .path }}
+        {{ end }}
+        <tr role="row">
+          <th scope="row" role="rowheader">
+            <a href="{{ $href }}"{{ if and $es (not .name_es) }} lang="en"{{ end }}>
+              {{ if and $es .name_es }}{{ .name_es }}{{ else }}{{ .name }}{{ end }}
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+            </a>
+          </th>
+          <td role="cell">{{ index . $.Language.Lang }}</td>
+        </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</section>
+<details class="guide-comparison">
+  <summary>{{ if $es }}Compara las tres guías de Keegoid{{ else }}Compare the three Keegoid guides{{ end }}</summary>
+  {{ partial "system-comparison.html" . }}
+</details>

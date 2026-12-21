@@ -1,0 +1,111 @@
+.system-comparison {
+  --systems-color: var(--teal, #116455);
+  --systems-border: var(--rule, #d4d8cc);
+  border-top: 1px solid var(--systems-border);
+  padding-block: clamp(32px, 4.3vw, 62px);
+  scroll-margin-top: 12px;
+}
+.systems-label {
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--systems-color);
+}
+.system-comparison h2 {
+  margin: 12px 0 clamp(22px, 2.6vw, 36px);
+  line-height: 1.12;
+  font-size: clamp(33px, 3.5vw, 50px);
+}
+.system-comparison em {
+  color: var(--systems-color);
+  font-weight: 400;
+}
+.system-comparison table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  font-size: clamp(15px, 1.26vw, 17px);
+  line-height: 1.4;
+  text-align: left;
+}
+.system-comparison :is(th,td) {
+  padding: 17px clamp(13px, 1.55vw, 24px);
+  vertical-align: top;
+  text-align: left;
+}
+.systems-key {width: 16%}
+.system-comparison tr > :first-child {padding-left: 0}
+.system-comparison thead th {
+  font: 400 clamp(21px, 2vw, 28px)/1.12 var(--serif);
+  letter-spacing: -.035em;
+  color: #fffef8;
+  vertical-align: middle;
+  background: #165949;
+  border-radius: 12px 0 0;
+}
+.system-comparison thead th:last-child {
+  background: #143744;
+  border-radius: 0 12px 0 0;
+}
+.system-comparison tbody :is(th,td) {border-bottom: 1px solid var(--systems-border)}
+.system-comparison tbody tr:first-child th:first-child {border-top: 1px solid var(--systems-border)}
+.system-comparison tbody [scope=row] {font-size: .94em; font-weight: 680}
+.system-comparison tbody tr > :nth-child(n+3) {border-left: 1px solid var(--systems-border)}
+.systems-name {
+  color: #165949;
+  background: #e8f2eb;
+  font-size: 1.12em;
+  letter-spacing: -.02em;
+  font-weight: 750;
+  text-wrap: balance;
+}
+.systems-name:nth-child(3) {background: #e6eff1; color: #143744}
+.systems-name:last-child {background: #fff0d5; color: #74370d}
+.systems-name a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4em;
+  padding-block: 10px;
+  margin-block: -10px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.systems-name a svg {flex: none}
+.systems-name a:is(:hover,:focus-visible) {text-decoration-thickness: 2px}
+.systems-name a:focus-visible {outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px}
+.system-comparison .systems-promises td {
+  font: 400 clamp(19px, 1.65vw, 24px)/1.17 var(--serif);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.system-comparison .systems-benefits :is(th,td) {font-weight: 750}
+.systems-mobile {display: none}
+@media (max-width: 760px) {
+  /* Stack each guide under its channel, keeping the shared row labels for screen readers. */
+  .system-comparison table {display: grid; grid-template-columns: minmax(0,1fr); position: relative}
+  .system-comparison :is(thead,tbody,tr) {display: contents}
+  .system-comparison colgroup,.system-comparison thead td {display: none}
+  .system-comparison tbody [scope=row] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .system-comparison thead th {font-size: 22px; padding: 14px; order: 1}
+  .system-comparison thead th:last-child {order: 3; margin-top: 22px}
+  .system-comparison thead th, .system-comparison thead th:last-child {border-radius: 10px 10px 0 0}
+  .system-comparison tbody tr > :nth-child(2) {order: 2}
+  .system-comparison tbody tr > :nth-child(3) {order: 4; border-left: none}
+  .system-comparison tbody tr > :nth-child(4) {order: 5; border-left: none}
+  .system-comparison .systems-name {padding: 12px 14px; font-size: 18px}
+  .system-comparison .systems-name:last-child {margin-top: 16px}
+  .system-comparison tbody td {display: grid; grid-template-columns: 29% 1fr; gap: 12px; font-size: 15px; padding: 12px 6px}
+  .system-comparison .systems-promises td {font-size: 19px}
+  .systems-mobile {display: block; color: var(--systems-color); font: 700 13px/1.4 var(--sans, sans-serif); letter-spacing: normal}
+}
