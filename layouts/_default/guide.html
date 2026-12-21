@@ -5,8 +5,6 @@
 {{ $sheet := printf "%s-%s" $key .Language.Lang }}
 {{ $preview := resources.Get (printf "images/guides/%s.webp" $sheet) }}
 {{ $subject := printf (cond $es "[ES] Consulta sobre la guía de pago %s" "Question about the %s paid guide") .Title }}
-{{ $notice := printf (cond $es "[ES] Aviso de lanzamiento · %s" "Launch notice · %s") .Title }}
-{{ $request := printf (cond $es "Quisiera recibir un solo correo en español cuando esté disponible la guía de pago %s. Gracias." "Please email me once in English when the %s paid guide is available. Thank you.") .Title }}
 {{ $price := index hugo.Data.guide_prices $key }}
 {{ if not $price }}{{ errorf "Missing guide price for %s" $key }}{{ end }}
 <main class="wrap guide-page {{ $key }}" id="main-content" tabindex="-1">
@@ -48,18 +46,31 @@
     </div>
     <div class="guide-contact">
       <div class="guide-actions">
-        <a class="guide-notice" href="{{ partial "inquiry-url.html" (dict "subject" $notice "body" $request) }}" aria-describedby="notice-terms">
-          {{ if $es }}Avísame cuando esté disponible{{ else }}Let me know when it’s available{{ end }} <span aria-hidden="true">↗</span>
-        </a>
+        <form id="guide-notice" method="post" action="/api/guide-notices" aria-labelledby="paid-guide">
+          <input type="hidden" name="guide" value="{{ $key }}">
+          <input type="hidden" name="lang" value="{{ .Language.Lang }}">
+          <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+          <label for="guide-email">{{ if $es }}Correo electrónico{{ else }}Email address{{ end }}</label>
+          <div class="guide-fields">
+            <input type="email" id="guide-email" name="email" autocomplete="email" maxlength="254" required aria-describedby="notice-terms">
+            <button type="submit" class="guide-notice">{{ if $es }}Avísame cuando esté disponible{{ else }}Let me know when it’s available{{ end }}</button>
+          </div>
+        </form>
         <a class="guide-inquiry" href="{{ partial "inquiry-url.html" (dict "subject" $subject) }}">{{ if $es }}Pregunta por{{ else }}Ask about{{ end }} <span lang="en">{{ .Title }}</span> <span aria-hidden="true">↗</span></a>
       </div>
+      <p class="guide-status" id="guide-status" role="status" aria-atomic="true"></p>
       <p class="guide-tip" id="notice-terms">
-        <strong>{{ if $es }}Un solo correo cuando la guía esté lista. Nada más.{{ else }}One email when the guide is ready. That’s it.{{ end }}</strong>
-        {{ if $es }}Para pedir el aviso, envía el borrador o escribe a support@keegoid.com con el nombre de la guía.
-        {{ else }}To request it, send the draft or email support@keegoid.com with the guide name.{{ end }}
+        <strong>{{ if $es }}Un solo correo cuando la guía esté lista. Sin suscripción al boletín.{{ else }}One email when the guide is ready. No newsletter signup.{{ end }}</strong>
+        {{ if $es }}Para cancelar el aviso, escribe a support@keegoid.com.
+        {{ else }}To cancel the notice, email support@keegoid.com.{{ end }}
       </p>
     </div>
   </section>
   {{ partial "system-comparison.html" . }}
 </main>
+{{ end }}
+
+{{ define "scripts" }}
+  {{ $script := resources.Get "js/guide-notice.js" | minify | fingerprint }}
+  <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
 {{ end }}

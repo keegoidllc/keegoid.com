@@ -509,7 +509,8 @@ test('Each guide has localized public downloads and a separate inquiry for the p
       const path = home + slug + '/';
       const page = main(await html(path));
       const title = { daily: 'Keegoid Daily', 'front-desk': 'Keegoid Front Desk', 'show-sell': 'Keegoid Show & Sell' }[slug];
-      assert.doesNotMatch(page, /<form\b|stripe\.com|checkout\.html|\/Users\/|data-buy\b/i);
+      assert.doesNotMatch(page, /stripe\.com|checkout\.html|\/Users\/|data-buy\b/i);
+      assert.doesNotMatch(page.split('<section class="guide-next"')[0], /<form\b|<input\b|guide-notice/);
       const downloads = [...page.matchAll(/<a download href="([^"]+)"/g)].map(m => m[1]);
       assert.deepEqual(downloads, files.map(file => '/downloads/' + file + '-' + lang + '.pdf'), path);
       for (const file of downloads) {
@@ -537,7 +538,8 @@ test('Guide prices cover both editions and launch requests are separate from inq
   for (const es of [false, true]) {
     for (const [slug, title, price] of offers) {
       const path = (es ? '/es/' : '/') + slug + '/';
-      const page = main(await html(path));
+      const document = await html(path);
+      const page = main(document);
       const offer = page.match(/<section class="guide-next"[^>]*>([\s\S]+?)<\/section>/)?.[1];
       assert(offer, path);
       const copy = text(offer);
@@ -545,20 +547,27 @@ test('Guide prices cover both editions and launch requests are separate from inq
       assert(copy.includes(es ? 'inglés y español' : 'English and Spanish'), path);
       assert(copy.includes(es ? 'Guía de pago en desarrollo' : 'Paid guide in development'), path);
       assert(copy.includes(es ? 'Un solo correo' : 'One email'), path);
-      assert(copy.includes(es ? 'envía el borrador' : 'send the draft'), path);
-      assert.doesNotMatch(page.split('<section class="guide-next"')[0], /\$\d|guide-notice/);
+      assert(copy.includes(es ? 'Sin suscripción al boletín' : 'No newsletter signup'), path);
+      assert(copy.includes(es ? 'Para cancelar el aviso' : 'To cancel the notice'), path);
+      assert(copy.includes('support@keegoid.com'), path);
+      assert.doesNotMatch(page.split('<section class="guide-next"')[0], /\$\d/);
+      assert.equal((document.match(/<form\b/g) || []).length, 1, path);
+      const form = offer.match(/<form id="guide-notice" method="post" action="\/api\/guide-notices"[^>]*>([\s\S]*?)<\/form>/)?.[1];
+      assert(form, path);
+      assert.equal((form.match(/<input\b/g) || []).length, 4, path);
+      assert(form.includes(`type="hidden" name="guide" value="${slug}"`), path);
+      assert(form.includes(`type="hidden" name="lang" value="${es ? 'es' : 'en'}"`), path);
+      assert.match(form, /name="website" hidden tabindex="-1" autocomplete="off"/);
+      assert(form.includes(`<label for="guide-email">${es ? 'Correo electrónico' : 'Email address'}</label>`), path);
+      assert.match(form, /type="email" id="guide-email" name="email" autocomplete="email" maxlength="254" required aria-describedby="notice-terms"/);
+      const button = form.match(/<button type="submit" class="guide-notice">([^<]+)<\/button>/)?.[1];
+      assert.equal(button, es ? 'Avísame cuando esté disponible' : 'Let me know when it’s available', path);
+      assert.match(offer, /id="guide-status" role="status"/);
+      assert.match(document, /<script defer src="\/js\/guide-notice\.min\.[a-f0-9]+\.js" integrity="sha\d+-/);
       const actions = anchors(offer);
-      assert.equal(actions.length, 2, path);
-      assert(actions[0].label.startsWith(es ? 'Avísame cuando esté disponible' : 'Let me know when it’s available'), path);
-      const [notice, inquiry] = actions.map(a => new URL(a.href.replaceAll('&amp;', '&')));
-      assert.equal(notice.protocol, 'mailto:');
-      assert.equal(notice.pathname, 'support@keegoid.com');
-      assert.deepEqual([...notice.searchParams.keys()], ['subject', 'body']);
-      const subject = notice.searchParams.get('subject');
-      assert.equal(subject, (es ? '[ES] Aviso de lanzamiento · ' : 'Launch notice · ') + title);
-      const body = notice.searchParams.get('body');
-      assert(body.includes(title) && body.includes(es ? 'un solo correo en español' : 'once in English'), path);
-      assert.notEqual(subject, inquiry.searchParams.get('subject'));
+      assert.equal(actions.length, 1, path);
+      const inquiry = new URL(actions[0].href);
+      assert.equal(inquiry.searchParams.get('subject'), (es ? '[ES] Consulta sobre la guía de pago ' : 'Question about the ') + title + (es ? '' : ' paid guide'));
       assert(!inquiry.searchParams.has('body'), path);
     }
   }
@@ -769,7 +778,9 @@ test('Spanish homepage leads with computer care, AI and service catalogs with Qu
   const previewFiles = guideDestinations('/es/', await html('/es/')).filter(href => href.endsWith('.html'));
   for (const path of Object.values(spanish)) {
     const page = await html(path);
-    assert.doesNotMatch(page, /buy\.stripe\.com|checkout\.stripe\.com|<form\b/i, path);
+    assert.doesNotMatch(page, /buy\.stripe\.com|checkout\.stripe\.com/i, path);
+    const guide = Object.keys(papers).some(slug => path === '/es/' + slug + '/');
+    assert.equal((page.match(/<form\b/g) || []).length, guide ? 1 : 0, path);
     for (const { href } of anchors(page.replace(/<main\b[\s\S]*?<\/main>/, ''))) {
       if (href.startsWith('mailto:')) assert.match(new URL(href).searchParams.get('subject') ?? '', /^\[ES\] .+/, path);
     }

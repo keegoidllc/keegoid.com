@@ -144,12 +144,16 @@ test('Shared navigation supports keyboard use, same-page jumps and script-free a
           await checkBar(page, path, width);
           const files = page.locator('main a[download]');
           assert.equal(await files.count(), slug === 'daily' ? 1 : 2, path);
-          const contact = page.locator('.guide-actions a');
-          assert.equal(await contact.count(), 2, path);
-          const boxes = await contact.evaluateAll(links => links.map(a => a.getBoundingClientRect().top));
-          if (width === 1280) assert.equal(boxes[0], boxes[1], path);
-          else assert.ok(boxes[0] < boxes[1], path);
-          assert.ok(await page.locator('main a[download], main .guide-inquiry, main .guide-notice').evaluateAll(links =>
+          const fields = page.locator('#guide-notice input:visible');
+          assert.equal(await fields.count(), 1, path);
+          assert.equal(await fields.getAttribute('type'), 'email', path);
+          assert.ok(await fields.isEditable(), path);
+          const contact = page.locator('.guide-actions :is(#guide-email, .guide-notice, .guide-inquiry)');
+          const boxes = await contact.evaluateAll(elements => elements.map(el => el.getBoundingClientRect().top));
+          assert.equal(boxes.length, 3, path);
+          if (width > 1000) assert.equal(new Set(boxes).size, 1, path);
+          if (width <= 680) assert.ok(boxes[0] < boxes[1] && boxes[1] < boxes[2], path);
+          assert.ok(await page.locator('main a[download], .guide-inquiry, .guide-notice, #guide-email').evaluateAll(links =>
             links.every(link => {
               const box = link.getBoundingClientRect();
               return box.height >= 44 && box.left >= 0 && box.right <= innerWidth &&
@@ -196,6 +200,56 @@ test('Shared navigation supports keyboard use, same-page jumps and script-free a
       assert.ok(await bar.locator('#site-menu').isVisible());
       await page.setViewportSize({ width: 390, height: 844 });
       await bar.locator('#site-menu').waitFor({ state: 'hidden' });
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test('Guide notices preserve the address on error and confirm only a successful save', {
+  skip: process.env.KEEGOID_VERIFY_LAYOUT !== '1',
+}, async () => {
+  const { chromium } = createRequire(import.meta.url)('playwright');
+  const browser = await chromium.launch({ channel: 'chrome' });
+  try {
+    const page = await localPage(browser, true);
+    const email = 'reader+guide@example.org';
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    for (const { home } of locales) {
+      await page.goto(origin + home + 'show-sell/');
+      const input = page.locator('#guide-email');
+      const button = page.locator('button.guide-notice');
+      const status = page.locator('#guide-status');
+      await input.fill(email);
+      const lang = home === '/' ? 'en' : 'es';
+      for (const response of [
+        { status: 503, json: { ok: false } },
+        { status: 200, contentType: 'text/html', body: 'Offline' },
+        { status: 200, json: { ok: true } },
+      ]) {
+        const pending = Promise.withResolvers();
+        await page.route(origin + '/api/guide-notices', route => pending.resolve(route), { times: 1 });
+        await button.click();
+        await page.locator('#guide-status[data-state="pending"]').waitFor();
+        const route = await pending.promise;
+        assert.ok(await button.isDisabled());
+        const request = route.request();
+        assert.equal(request.method(), 'POST');
+        assert.equal(request.headers().accept, 'application/json');
+        assert.deepEqual(Object.fromEntries(new URLSearchParams(request.postData())), {
+          guide: 'show-sell', email, lang, website: '',
+        });
+        await route.fulfill(response);
+        const saved = response.json?.ok === true;
+        await page.locator('#guide-status[data-state="' + (saved ? 'success' : 'error') + '"]').waitFor();
+        assert.ok(await button.isEnabled());
+        assert.ok(await input.isEditable());
+        assert.equal(await input.inputValue(), saved ? '' : email);
+        assert.ok(!(await status.innerText()).includes(email));
+        if (saved) assert.match(await status.innerText(), lang === 'en' ? /Request received/ : /Solicitud recibida/);
+      }
     }
     assert.deepEqual(errors, []);
   } finally {
