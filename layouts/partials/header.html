@@ -20,7 +20,7 @@
         <summary>{{ i18n "navBusiness" }}</summary>
         <div class="nav-links">
           <a href="{{ index $guides "front-desk" }}"{{ if eq $page (index $guides "front-desk") }} aria-current="page"{{ end }}><strong lang="en">Keegoid Front Desk</strong><small>{{ i18n "navDesk" }}</small></a>
-          <a class="nav-try" href="{{ $home }}#delegation">{{ i18n "navBakery" }} <span aria-hidden="true">→</span></a>
+          <a class="nav-try" href="{{ $home }}#delegation">{{ i18n "navDeskDemo" }} <span aria-hidden="true">→</span></a>
           <a href="{{ index $guides "show-sell" }}"{{ if eq $page (index $guides "show-sell") }} aria-current="page"{{ end }}><strong lang="en">Keegoid Show &amp; Sell</strong><small>{{ i18n "navCreator" }}</small></a>
           {{ $ai := relref . "/ai" }}
           <a href="{{ $ai }}"{{ if eq $page $ai }} aria-current="page"{{ end }}><strong>{{ i18n "navAI" }}</strong><small>{{ i18n "navAIDetail" }}</small></a>

@@ -71,6 +71,18 @@
   font-size: 15px;
   max-width: 48ch;
 }
+.desk-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+}
+.desk-links a {
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .guide-paper {
   background: var(--paper);
   border-radius: 16px;

@@ -8,8 +8,8 @@ es = "Un sistema a tu medida para vivir más años con buena salud."
 [[offerings]]
 name = "Keegoid Front Desk"
 guide = "front-desk"
-en = "More freedom to enjoy those years without constantly being on call."
-es = "Más libertad para disfrutar de esos años sin estar siempre pendiente del negocio."
+en = "A guide to delegating routine customer requests to your AI while keeping the final say on exceptions."
+es = "Una guía para delegar las consultas habituales en tu IA y decidir tú cuándo hacer excepciones."
 
 [[offerings]]
 name = "Keegoid Show & Sell"
@@ -20,8 +20,8 @@ es = "Una forma de generar ingresos con lo que sabes y depender menos de cobrar 
 [[offerings]]
 name = "Guilt-Free IT"
 path = "/services/guilt-free-it"
-en = "A more reliable computer, less frustration and someone to help when needed."
-es = "Una computadora más confiable, menos frustración y alguien que te ayude cuando lo necesites."
+en = "A monthly plan for computer maintenance and remote help from Keegan."
+es = "Un plan mensual de mantenimiento para tu computadora y asistencia remota de Keegan."
 
 [[offerings]]
 name = "Managed Backups"

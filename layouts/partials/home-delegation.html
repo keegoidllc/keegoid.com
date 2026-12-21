@@ -5,6 +5,7 @@
       <p class="home-label" lang="en">Keegoid Front Desk</p>
       <h2 id="delegation-title">{{ .title }}</h2>
       <p>{{ .intro }}</p>
+      <p class="desk-role"><strong>{{ .role }}</strong></p>
       <p>{{ .practice }}</p>
       <div class="case-resolved">
         <h3>{{ .handled }}</h3>
@@ -30,12 +31,12 @@
     <aside class="case-window" aria-labelledby="case-title">
       <div class="case-header">
         <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4V4Z"/><path d="M7 9h10M7 13h6"/></svg>
-        <h3 id="case-title" lang="en">Guilt-Free IT</h3>
+        <h3 id="case-title">{{ .inbox }}</h3>
         <span>{{ .simulation }}</span>
       </div>
       <div class="case-incoming">
         <h4><span>{{ .decision }}</span><span>{{ .decided }}</span></h4>
-        <p class="case-message"><strong>{{ .customer }}</strong>{{ .request }}</p>
+        <p class="case-message"><strong>{{ .bakery_customer }}</strong>{{ .request }}</p>
       </div>
       <div class="case-private">
         <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>
@@ -88,4 +89,8 @@
       {{ end }}
     </aside>
   </section>
+  <div class="desk-paths">
+    <a class="home-more" href="{{ index (partial "guide-links.html" "body") "front-desk" }}">{{ .build }} <span aria-hidden="true">→</span></a>
+    <p>{{ .help }} <a class="home-more" href="{{ relref $ "/guilt-free-it" }}">{{ .plans }} <span aria-hidden="true">→</span></a></p>
+  </div>
 {{ end }}
