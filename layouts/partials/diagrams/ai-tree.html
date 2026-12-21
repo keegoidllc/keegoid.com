@@ -4,17 +4,22 @@
 {{ if ne (len $training) 1 }}{{ errorf "Expected one implementation price on %s" $assessment.RelPermalink }}{{ end }}
 <section class="wrap ai-tree" aria-labelledby="ai-goal">
   <h2 id="ai-goal">{{ i18n "aiTreeHeading" }}</h2>
+  <p class="quiet ai-booking">{{ i18n "aiTreeCurrency" }} {{ .Params.booking | markdownify }}</p>
   <div class="ai-branches">
     {{ range $i, $choice := .Params.choices }}
       {{ $service := $.Site.GetPage .service }}
       {{ if not $service }}{{ errorf "Unknown AI service %q" .service }}{{ end }}
-      <a class="choice" aria-labelledby="choice-{{ $i }} price-{{ $i }}" href="{{ $service.RelPermalink }}">
-        {{ partial "diagrams/icon.html" .icon }}
-        <h3>{{ .heading }}</h3>
-        <strong id="choice-{{ $i }}">{{ $service.Title }} <span aria-hidden="true">→</span></strong>
-        <span class="choice-price" id="price-{{ $i }}">{{ $service.Params.price }} · {{ .detail }}</span>
-        <p>{{ .summary }}</p>
-      </a>
+      <article class="ai-option" aria-labelledby="choice-{{ $i }}">
+        <a class="choice" aria-labelledby="choice-{{ $i }} price-{{ $i }}" href="{{ $service.RelPermalink }}">
+          {{ partial "diagrams/icon.html" .icon }}
+          <h3>{{ .heading }}</h3>
+          <strong id="choice-{{ $i }}">{{ $service.Title }} <span aria-hidden="true">→</span></strong>
+          <span class="choice-price" id="price-{{ $i }}">{{ $service.Params.price }} · {{ .detail }}</span>
+          <p>{{ .summary }}</p>
+        </a>
+        {{ partial "service-shortcut.html" $service }}
+        <a class="choice-terms" href="{{ $service.Params.terms_url | relURL }}" aria-label="{{ i18n "scope" }} · {{ $service.Title }}">{{ i18n "scope" }}</a>
+      </article>
     {{ end }}
     <div class="ai-training">
       <p class="kicker">{{ i18n "aiTreeFollowUp" }}</p>
@@ -28,7 +33,6 @@
     <div class="assist">
       <h3>{{ i18n "unsure" }}</h3>
       <a class="action" href="{{ partial "inquiry-url.html" (dict "subject" (i18n "aiSubject")) }}">{{ i18n "tellTask" }} <span aria-hidden="true">↗</span></a>
-      <p class="quiet">{{ i18n "aiTreeCurrency" }}</p>
     </div>
   </div>
 </section>

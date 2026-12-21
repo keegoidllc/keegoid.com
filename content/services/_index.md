@@ -1,8 +1,8 @@
 +++
 content_offer = "reserved"
-title = "Services"
-description = "Practical AI consulting for people and businesses and everyday remote computer support from Keegoid LLC."
+title = "Services & pricing"
+description = "Compare annual and monthly computer care, optional backups and one-time AI consulting. Check the terms, pay for a session or ask for a quote."
 outputs = ["HTML"]
 +++
 
-Start with a focused conversation, move toward a useful workflow, or get help with the computer you already use. Choose the service that fits where you are today.
+Choose a plan for your computer or get help with a task in your business. Prices are in USD plus applicable tax.

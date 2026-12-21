@@ -5,7 +5,7 @@
 <main class="page" id="main-content" tabindex="-1">
   <nav class="service-nav" aria-label="{{ i18n "serviceNavigation" }}">
     {{/* Keep the menu in the default language's order even when a local catalog features different services. */}}
-    {{ range (where hugo.Sites.Default.RegularPages "Section" "services").ByWeight }}
+    {{ range (where (where hugo.Sites.Default.RegularPages "Section" "services") "Params.unlisted" "ne" true).ByWeight }}
       {{ with $.Site.GetPage .Path }}
         <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
       {{ end }}

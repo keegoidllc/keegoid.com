@@ -2,6 +2,7 @@
 content_offer = "reserved"
 landscape_art = "hurricane-ridge"
 outputs = ["HTML"]
+unlisted = true
 title = "Personal AI assessment"
 weight = 10
 eyebrow = "For your everyday work"

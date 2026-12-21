@@ -16,7 +16,7 @@ description = "Custom AI projects to connect your tools and automate work. Typic
 cta_label = "Describe my project"
 cta_subject = "Custom AI project"
 cta_note = "Contact Keegoid to discuss scope and a project quote."
-terms_url = "/terms/ai-consulting/#ai-implementation"
+terms_url = "/terms/ai-consulting/#larger-implementation-projects"
 [[benefits]]
 title = "Focus the project"
 text = "Begin with a concrete workflow and the result you want to work toward."

@@ -68,6 +68,11 @@
     {{ $sheets = $sheets | append (resources.Get "css/care-cycle.css") }}
     {{ $bundle = "css/site-care.css" }}
   {{ end }}
+  {{ if or .IsHome (eq .Layout "ai") (and .IsSection (eq .Section "services")) }}
+    {{ $sheets = $sheets | append (resources.Get "css/service-shortcuts.css") }}
+    {{ if .IsSection }}{{ $bundle = "css/service-pricing.css" }}{{ end }}
+    {{ if eq .Layout "ai" }}{{ $bundle = "css/welcome-ai.css" }}{{ end }}
+  {{ end }}
   {{ $styles := $sheets | resources.Concat $bundle | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
   <link rel="icon" href="/favicon.ico?v={{ readFile "static/favicon.ico" | sha256 | truncate 12 "" }}" sizes="16x16 32x32 48x48 64x64 128x128 256x256">

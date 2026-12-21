@@ -90,15 +90,25 @@ for (const lang of ['en', 'es']) {
     }
   });
 
-  test(lang + ' homepage promotes annual care without bundles, price grids or checkout', async () => {
+  test(lang + ' homepage separates free examples and annual care from the two priced AI offers', async () => {
     const doc = await page(es ? 'es' : '');
     const care = doc.match(/<section\b[^>]*\bid="care"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(care, 'Missing computer care');
     assert.match(text(care), es ? /dos meses gratis/i : /two months free/i);
     assert.match(text(care), es ? /anual|año/i : /annual|year/i);
-    assert.doesNotMatch(doc, /#bundles\b|id="bundles"|data-bundle\b|<form\b|data-buy\b|href="[^"]*(?:stripe\.com|\/checkout\b)/i);
+    const more = doc.match(/<section\b[^>]*\bid="more"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(more, 'Missing the additional services section');
+    const outside = doc.replace(more, '');
+    assert.doesNotMatch(doc, /#bundles\b|id="bundles"|data-bundle\b|<form\b|data-buy\b|\/checkout\b/i);
     assert.doesNotMatch(text(doc), /\bbundles?\b|\bpaquetes?\b|\b10\s*%/i);
-    assert.deepEqual(prices(doc), [], 'Keep prices on service pages');
+    assert.deepEqual(prices(outside), [], 'Keep prices out of guide examples, navigation and care');
+    assert.deepEqual([...new Set(prices(more))], ['125', '250']);
+    assert.doesNotMatch(es ? doc : outside, /stripe\.com|is-payment/i);
+    assert.doesNotMatch(more, /href="(?:\/services\/personal-ai-session\/|\/es\/servicios\/evaluacion-ia-personal\/)"/);
+    const serviceLinks = /href="(?:\/services\/|\/es\/servicios\/|https:\/\/buy\.stripe\.com\/)/;
+    for (const [details] of more.matchAll(/<details\b[\s\S]*?<\/details>/g)) {
+      assert.doesNotMatch(details, serviceLinks, 'Keep service links outside expandable guide examples');
+    }
   });
 }
 

@@ -1,18 +1,19 @@
 +++
 title = "Consultoría de IA"
 slug = "ia"
-description = "Compara IA para cotizaciones, la evaluación de IA para empresas, los proyectos de IA a medida y las sesiones personales con Keegan Mullaney."
+description = "Compara IA para cotizaciones, la evaluación de IA para empresas y los proyectos de IA a medida. Consulta los precios y elige según las necesidades de tu negocio."
 layout = "ai"
 landing = true
 outputs = ["HTML"]
 content_offer = "reserved"
-intro = "¿Quieres preparar cotizaciones en dos idiomas, evaluar otra tarea de tu negocio o conectar las herramientas de tu equipo? Elige según lo que quieras lograr."
+intro = "¿Qué tarea de tu negocio te llevó toda la tarde? Cuéntame qué te pidió un cliente, qué trabajo repites a diario o qué herramientas de tu equipo te gustaría conectar."
+booking = "Las sesiones son en inglés. Confirmaremos el idioma antes de que pagues. Después del pago, [escríbenos](mailto:support@keegoid.com?subject=%5BES%5D%20Programar%20mi%20sesi%C3%B3n%20de%20IA) para reservar tu sesión. La implementación y la capacitación son opcionales y se cobran aparte."
 
 [[choices]]
 service = "/services/ai-for-quotes"
 icon = "quote-request"
 heading = "Cotizar más rápido"
-summary = "Configuro tu chat para un tipo de trabajo. Obtén preguntas y borradores en español o inglés."
+summary = "Configuro tu IA para cotizar un tipo de trabajo en español o inglés. Tú fijas el precio. Las tarifas de la aplicación se pagan aparte."
 detail = "45 minutos"
 
 [[choices]]
@@ -26,13 +27,6 @@ detail = "90 minutos"
 service = "/services/ai-implementation"
 icon = "crm"
 heading = "Conectar sistemas"
-summary = "Conecta tu correo con tu sistema de clientes para asignar solicitudes a tu equipo."
+summary = "Puedo conectar tu correo con tu base de datos de clientes para que tu equipo dé seguimiento a cada consulta."
 detail = "Rango habitual"
-
-[[choices]]
-service = "/services/personal-ai-session"
-icon = "demo"
-heading = "Usar IA a diario"
-summary = "Practica con una tarea de redacción, investigación u organización y conserva una guía."
-detail = "60 minutos"
 +++

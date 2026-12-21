@@ -44,7 +44,12 @@
         <h2 id="care-title">{{ .Params.care.title }}</h2>
         <p>{{ .Params.care.intro }}</p>
         <p class="annual-care"><strong>{{ .Params.care.annual }}</strong> {{ .Params.care.terms }}</p>
-        <a class="home-more" href="{{ relref . "/guilt-free-it" }}">{{ .Params.care.action }} <span aria-hidden="true">→</span></a>
+        <div class="care-links">
+          <a class="home-more" href="{{ relref . "/guilt-free-it" }}">{{ .Params.care.action }} <span aria-hidden="true">→</span></a>
+          {{ with .Site.GetPage "/services/guilt-free-it" }}
+            <a class="home-more" href="{{ partial "inquiry-url.html" (dict "subject" .Params.cta_subject) }}">{{ i18n "priceContact" }} <span aria-hidden="true">↗</span></a>
+          {{ end }}
+        </div>
       </div>
       {{ partial "home-options.html" (dict "page" . "items" .Params.care.items) }}
     </section>
@@ -52,7 +57,7 @@
     <section class="home-columns" id="more" aria-labelledby="more-title">
       <div>
         <p class="home-label" lang="en">Keegoid Tech</p>
-        <h2 id="more-title">{{ .Params.more.title }}</h2>
+        <h2 id="more-title">{{ .Params.more.title }} <em>{{ .Params.more.emphasis }}</em></h2>
         <p>{{ .Params.more.intro }}</p>
         {{ with index $signups "show-sell" }}
           <a class="home-more" href="{{ . }}" lang="en">Keegoid Show &amp; Sell <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
@@ -62,19 +67,23 @@
             <p>{{ .Params.more.sample }}</p>
           </details>
         {{ end }}
-        {{ if $es }}<p class="home-note">{{ i18n "sessionLanguage" }}</p>{{ end }}
       </div>
-      {{ partial "home-options.html" (dict "page" . "items" .Params.more.items) }}
+      <div id="home-services" class="quick-services">
+        <a class="home-label" href="{{ relref . "/ai" }}">{{ i18n "navAI" }} <span aria-hidden="true">→</span></a>
+        {{ range .Params.more.items }}
+          {{ $service := $.Site.GetPage .path }}
+          <div class="quick-service">
+            <div>
+              <a class="quick-name" href="{{ $service.RelPermalink }}">{{ $service.Title }}</a>
+              <p>{{ .text }}{{ if and $es $service.Params.price_tiers }} <b>{{ $service.Params.price }}</b>{{ end }}</p>
+              <a class="quick-terms" href="{{ $service.Params.terms_url | relURL }}" aria-label="{{ i18n "scope" }} · {{ $service.Title }}">{{ i18n "quickTerms" }}</a>
+            </div>
+            {{ partial "service-shortcut.html" $service }}
+          </div>
+        {{ end }}
+        <p class="home-note">{{ .Params.more.note }}</p>
+      </div>
     </section>
-    <section class="home-directory" id="home-services" aria-label="{{ i18n "exploreKeegoid" }}">
-      <a href="{{ relref . "/guilt-free-it" }}">{{ .Params.help }}</a>
-      <a href="{{ relref . "/ai" }}">{{ if $es }}Consultoría de IA{{ else }}AI consulting{{ end }}</a>
-      <a href="{{ relref . "/longevity" }}" lang="en">Longevity, Reconsidered</a>
-    </section>
-    <div class="home-directory">
-      <a href="{{ relref . "/longevity#hosts" }}">{{ if $es }}Conoce a Jesse y Lara{{ else }}Meet Jesse and Lara{{ end }}</a>
-      <a href="{{ relref . "/language" }}">{{ i18n "language" }}</a>
-    </div>
   </div>
 
   {{ $posts := (where (where .Site.RegularPages "Section" "posts") "Params.demo" "ne" true).ByDate.Reverse }}
