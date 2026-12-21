@@ -22,6 +22,6 @@ En New Relic, ayudo a los equipos a empezar a usar la IA, automatizar tareas y d
 
 La novela *Red Rising* inspiró ese sueño y el nombre de Fig, mi colaborador de IA.[^red-rising]
 
-Los [servicios de IA](/es/servicios/) y el [soporte informático](/es/servicios/soporte-informatico/) de Keegoid son dos formas de empezar.
+Los [servicios de IA](/es/precios/#pricing-sessions) y el [soporte informático](/es/servicios/soporte-informatico/) de Keegoid son dos formas de empezar.
 
 [^red-rising]: {{< amazon-book "red_rising" >}} — el primer libro de la saga.

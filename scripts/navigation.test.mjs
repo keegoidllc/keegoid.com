@@ -115,12 +115,19 @@ test('Shared navigation supports keyboard use, same-page jumps and script-free a
 
         // Inspect the final links locally. Never open Stripe or a mail client in this test.
         const english = home === '/';
-        const pricing = english ? '/services/' : '/es/servicios/';
+        const pricing = english ? '/pricing/' : '/es/precios/';
         const consulting = english ? '/ai/' : '/es/ia/';
         for (const path of [home, pricing, consulting]) {
           if (path === pricing) {
             await bar.locator('.pricing').click();
             await page.waitForURL(origin + pricing);
+            const actions = page.locator('.guide-row :is(a[download], a.guide-alert)');
+            assert.equal(await actions.count(), 6, pricing);
+            assert.ok(await actions.evaluateAll(links => links.every(a => {
+              const box = a.getBoundingClientRect();
+              return box.height > 0 && box.left >= 0 && box.right <= innerWidth &&
+                a.scrollWidth <= a.clientWidth + 1 && a.tabIndex >= 0;
+            })), 'Hidden or clipped guide actions on ' + pricing + ' at ' + width);
           }
           if (path === consulting) {
             await openTopics(bar);

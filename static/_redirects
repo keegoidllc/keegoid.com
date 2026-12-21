@@ -1,7 +1,11 @@
 /about-me https://keeganmullaney.com/about-me/ 302
 /about-me/ https://keeganmullaney.com/about-me/ 302
-/services/agent-failure-test-pack /services/ 301
-/services/agent-failure-test-pack/ /services/ 301
+/services /pricing/ 301
+/services/ /pricing/ 301
+/es/servicios /es/precios/ 301
+/es/servicios/ /es/precios/ 301
+/services/agent-failure-test-pack /pricing/ 301
+/services/agent-failure-test-pack/ /pricing/ 301
 /terms/agent-failure-test-pack /terms/ 301
 /terms/agent-failure-test-pack/ /terms/ 301
 /es/account /es/cuenta/ 301

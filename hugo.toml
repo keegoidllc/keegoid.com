@@ -8,6 +8,8 @@ enableGitInfo = true
   label = 'English'
   locale = 'en-US'
   weight = 1
+  [languages.en.permalinks.section]
+    services = '/pricing/'
 [languages.es]
   label = 'Español'
   locale = 'es'
@@ -17,7 +19,7 @@ enableGitInfo = true
     services = '/servicios/:slug/'
     terms = '/condiciones/:slug/'
   [languages.es.permalinks.section]
-    services = '/servicios/'
+    services = '/precios/'
     terms = '/condiciones/'
 
 [params]
