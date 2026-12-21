@@ -22,6 +22,6 @@ At New Relic, my work includes AI onboarding, workflow automation, and helping t
 
 *Red Rising* inspired that dream, and the name Fig for my AI collaborator.[^red-rising]
 
-Keegoid's [AI services](/services/) and [computer support](/services/guilt-free-it/) are practical ways to start.
+Keegoid's [AI services](/pricing/#pricing-sessions) and [computer support](/services/guilt-free-it/) are practical ways to start.
 
 [^red-rising]: {{< amazon-book "red_rising" >}} — the first book in the series.

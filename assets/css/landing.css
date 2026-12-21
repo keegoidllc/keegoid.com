@@ -771,10 +771,24 @@ a:hover span[aria-hidden] {
   .ai-training h3 { text-wrap: balance; }
 }
 
-/* Guilt-Free IT landing: the plan button, then the monthly care cycle and a single help prompt. */
+/* Guilt-Free IT landing */
 .care .hero .button { display: inline-block; }
 .care .hero .quiet { margin-top: 4px; }
 .care .care-cycle { border-top: 1px solid var(--rule); padding-block: 34px; }
+.care-demo {
+  padding: 24px clamp(16px, 4vw, 36px) 16px;
+  background: var(--mist);
+  border-radius: 14px;
+  margin-bottom: 34px;
+  text-align: center;
+  text-wrap: balance;
+}
+.care-demo h2 { font-size: clamp(24px, 2.4vw, 31px); line-height: 1.15; }
+.care-demo p { max-width: 72ch; margin: 10px auto 6px; color: var(--body); }
+.care-demo .action { min-height: 44px; }
+@media (max-width: 720px) {
+  .care-demo { text-align: left; text-wrap: pretty; }
+}
 .care-assist { border-top: 1px solid var(--rule); padding-block: 34px 46px; }
 .care-assist .assist { grid-column: auto; }
 /* Two services, so the branch spans the two column centres and the cards sit closer together. */

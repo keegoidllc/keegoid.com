@@ -39,6 +39,12 @@
 
   <div class="wrap">{{ partial "diagrams/care-cycle.html" . }}</div>
 
+  <section class="wrap care-demo" aria-labelledby="care-demo-title">
+    <h2 id="care-demo-title">{{ .Params.demo.heading }}</h2>
+    <p>{{ .Params.demo.intro }}</p>
+    <a class="action" href="{{ .Site.Home.RelPermalink }}#delegation">{{ .Params.demo.action }} <span aria-hidden="true">→</span></a>
+  </section>
+
   <section class="wrap ai-tree care-assist" aria-labelledby="care-unsure">
     <div class="assist">
       <h3 id="care-unsure">{{ i18n "careUnsure" }}</h3>

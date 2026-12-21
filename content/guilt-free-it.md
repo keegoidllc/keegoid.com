@@ -8,6 +8,11 @@ content_offer = "reserved"
 intro = "Ask the small questions, too. I keep your computer maintained every month and help remotely when something goes wrong. Covered support has no hourly fee."
 reassurance = "Windows, Mac and Linux · Remote access only with your permission · Cancel anytime"
 
+[demo]
+heading = "We’re our own first customer."
+intro = "We’re building Keegoid Front Desk for our Guilt-Free IT support inbox. In this simulation, AI handles three routine requests. A bakery owner asks for help testing her register at 5:30 a.m. on Saturday, outside your usual hours. Would you make an exception?"
+action = "Try the interactive demo"
+
 [[choices]]
 page = "/services/guilt-free-it"
 icon = "computer"

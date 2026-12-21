@@ -71,7 +71,7 @@ for (const offer of offers) {
       assert(meta?.includes(offer.initial) && meta.includes(offer.implementation), `${tag} includes both prices`);
     }
     const routes = ['/services/' + offer.slug + '/'];
-    if (offer.slug !== 'personal-ai-session') routes.push('/services/');
+    if (offer.slug !== 'personal-ai-session') routes.push('/pricing/');
     for (const route of routes) {
       const rendered = await html(route);
       const block = route === `/services/${offer.slug}/`
@@ -91,7 +91,7 @@ for (const offer of offers) {
 }
 
 test('superseded prices and checkouts are absent from public offer pages', async () => {
-  for (const route of ['/', '/services/', ...offers.map(o => `/services/${o.slug}/`), '/terms/ai-consulting/']) {
+  for (const route of ['/', '/pricing/', ...offers.map(o => `/services/${o.slug}/`), '/terms/ai-consulting/']) {
     const rendered = await html(route);
     assert(!rendered.includes('https://buy.stripe.com/14A28r3hqaVZ5iGeAl9Zm00'), route);
     assert(!rendered.includes('https://buy.stripe.com/8x23cv7xGc03h1ogIt9Zm01'), route);
@@ -114,7 +114,7 @@ test('Homepage leads to computer help, AI consulting, the series and the blog', 
   }
   assert.match(home, /id="posts"/);
   const inquiry = 'mailto:support@keegoid.com?subject=Help%20choosing%20a%20Keegoid%20service';
-  for (const route of ['/', '/services/']) {
+  for (const route of ['/', '/pricing/']) {
     assert(anchors(await html(route)).some(a => a.href === inquiry), route);
   }
   assert(destinations.includes('/posts/more-possible-together/'), 'Keep the pinned introduction');
@@ -210,7 +210,7 @@ const serviceOrder = [
 
 test('Only the two fixed-price business sessions have direct payment shortcuts in English', async () => {
   const eligible = offers.filter(offer => offer.slug !== 'personal-ai-session');
-  for (const route of ['/', '/ai/', '/services/']) {
+  for (const route of ['/', '/ai/', '/pricing/']) {
     const doc = await html(route);
     const initial = eligible.map(offer => links[offer.slug].url);
     const stripe = anchors(doc).filter(a => a.href.includes('stripe.com'));
@@ -244,8 +244,8 @@ test('Only the two fixed-price business sessions have direct payment shortcuts i
   }
 });
 
-test('Computer care and backups precede the AI services on the Services listing', async () => {
-  const page = await html('/services/');
+test('Computer care and backups precede the AI services on Pricing', async () => {
+  const page = await html('/pricing/');
   const cards = [...page.matchAll(/<article class="service-card">[\s\S]*?<h3><a href="([^"]+)"/g)];
   assert.deepEqual(cards.map(match => match[1]), serviceOrder);
   // A missing front matter summary would turn into an automatic excerpt in Hugo.
@@ -260,8 +260,8 @@ test('Computer care and backups precede the AI services on the Services listing'
   assert.match(page, /<h3><a href="\/services\/guilt-free-it\/">Guilt-Free IT<\/a><\/h3>/);
 });
 
-test('Services pairs each care tier with its annual option before the client clicks', async () => {
-  const page = await html('/services/');
+test('Pricing pairs each care tier with its annual option before the client clicks', async () => {
+  const page = await html('/pricing/');
   const card = page.match(/<article class="service-card">[\s\S]*?<\/article>/)?.[0];
   assert(card && card.includes('href="/services/guilt-free-it/"'));
   const copy = text(card);
@@ -465,7 +465,7 @@ const spanish = {
   '/terms/licensing/': '/es/condiciones/licencias/',
   '/posts/try-a-passkey/': '/es/notas/prueba-una-clave-de-acceso/',
   '/posts/more-possible-together/': '/es/notas/por-que-cree-keegoid/',
-  '/services/': '/es/servicios/',
+  '/pricing/': '/es/precios/',
   '/services/business-ai-assessment/': '/es/servicios/evaluacion-ia-empresas/',
   '/services/ai-for-quotes/': '/es/servicios/ia-para-cotizaciones/',
   '/services/personal-ai-session/': '/es/servicios/evaluacion-ia-personal/',
@@ -502,9 +502,6 @@ test('Each guide has localized public downloads and a separate inquiry for the p
     const es = lang === 'es';
     const home = es ? '/es/' : '/';
     const destinations = guideDestinations(home, await html(home));
-    const pricing = main(await html(es ? '/es/servicios/' : '/services/'));
-    const samples = pricing.match(/<section class="price-samples"[\s\S]*?<\/section>/)?.[0];
-    assert.deepEqual(anchors(samples).map(a => a.href), destinations);
     for (const [slug, files] of Object.entries(papers)) {
       const path = home + slug + '/';
       const page = main(await html(path));
@@ -539,18 +536,68 @@ test('Each guide has localized public downloads and a separate inquiry for the p
   }
 });
 
+const guideOffers = [
+  ['daily', 'Keegoid Daily', 99],
+  ['front-desk', 'Keegoid Front Desk', 299],
+  ['show-sell', 'Keegoid Show & Sell', 79],
+];
+
+test('Old catalogs redirect permanently to the localized Pricing page without moving service details', async () => {
+  const redirects = (await readFile(resolve(output, '_redirects'), 'utf8')).split('\n');
+  for (const [old, path, heading] of [
+    ['/services', '/pricing/', 'Pricing'],
+    ['/es/servicios', '/es/precios/', 'Precios'],
+  ]) {
+    for (const alias of [old, old + '/']) assert(redirects.includes(alias + ' ' + path + ' 301'), alias);
+    assert(!redirects.some(line => line.startsWith(old + '/*')), old + ' still contains the individual services');
+    assert(main(await html(path)).includes('<h1>' + heading + '</h1>'), path);
+  }
+});
+
+test('Pricing puts the three guide prices, free downloads and notice links before care and consulting', async () => {
+  for (const lang of ['en', 'es']) {
+    const es = lang === 'es';
+    const home = es ? '/es/' : '/';
+    const path = es ? '/es/precios/' : '/pricing/';
+    const pricing = main(await html(path));
+    const guides = pricing.match(/<section class="price-group price-guides"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert(guides, path);
+    const groups = ['pricing-guides', 'pricing-care', 'pricing-sessions'];
+    assert.deepEqual([...pricing.matchAll(/<h2 id="(pricing-[^"]+)"/g)].map(m => m[1]), groups, path);
+    const jumps = anchors(pricing).filter(a => a.href.startsWith('#pricing-'));
+    assert.deepEqual(jumps.map(a => a.href), groups.map(id => '#' + id), path);
+    assert.match(guides, /id="free-examples"/, 'Preserve bookmarks to the free resources');
+    assert.doesNotMatch(guides, /stripe\.com|checkout|<form\b|data-buy\b/i, path);
+    assert.match(text(guides), es ? /en desarrollo/i : /in development/i, path);
+    assert.match(text(guides), es ? /inglés y español/i : /English and Spanish/i, path);
+    const destinations = guideDestinations(home, await html(home));
+    const rows = [...guides.matchAll(/<article class="guide-row"[^>]*>([\s\S]*?)<\/article>/g)];
+    assert.equal(rows.length, guideOffers.length, path);
+    for (const [i, [slug, title, price]] of guideOffers.entries()) {
+      const row = rows[i][1];
+      const name = row.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/)?.[1];
+      assert(name, slug);
+      assert.deepEqual(anchors(name), [{ href: destinations[i], label: title.replace('&', '&amp;') }], slug);
+      assert.deepEqual(text(row).match(/\$\d+/g), ['$' + price], slug);
+      assert.match(text(row), es ? /pago único/i : /one-time payment/i, slug);
+      const pdf = row.match(/<a\b[^>]*\sdownload\b[^>]*>[\s\S]*?<\/a>/)?.[0];
+      const notice = row.match(/<a\b[^>]*class="guide-alert"[^>]*>[\s\S]*?<\/a>/)?.[0];
+      assert(pdf && notice, slug);
+      assert.match(text(pdf), es ? /gratis/i : /free/i, slug);
+      assert.match(text(notice), es ? /avísame/i : /notify me/i, slug);
+      assert.equal(anchors(pdf)[0].href, '/downloads/' + slug + '-' + lang + '.pdf');
+      assert.equal(anchors(notice)[0].href, home + slug + '/#guide-offer');
+    }
+  }
+});
+
 test('Guide prices cover both editions and launch requests are separate from inquiries', async () => {
-  const offers = [
-    ['daily', 'Keegoid Daily', 99],
-    ['front-desk', 'Keegoid Front Desk', 299],
-    ['show-sell', 'Keegoid Show & Sell', 79],
-  ];
   for (const es of [false, true]) {
-    for (const [slug, title, price] of offers) {
+    for (const [slug, title, price] of guideOffers) {
       const path = (es ? '/es/' : '/') + slug + '/';
       const document = await html(path);
       const page = main(document);
-      const offer = page.match(/<section class="guide-next"[^>]*>([\s\S]+?)<\/section>/)?.[1];
+      const offer = page.match(/<section class="guide-next" id="guide-offer"[^>]*>([\s\S]+?)<\/section>/)?.[1];
       assert(offer, path);
       const copy = text(offer);
       assert(copy.includes('$' + price + ' USD · ' + (es ? 'Pago único' : 'One-time payment')), path);
@@ -596,7 +643,7 @@ test('The shared menu resolves each guide and destination from every bilingual p
       more: [home + '#overview', home + '#posts', local('/language/'), local('/picks/')],
     };
     const topics = [...groups.living, ...groups.business, local('/guilt-free-it/'), ...groups.more];
-    const pricing = local('/services/');
+    const pricing = local('/pricing/');
     const account = local('/account/');
     for (const [enPath, esPath] of Object.entries(pairs)) {
       const [path, alternate] = es ? [esPath, enPath] : [enPath, esPath];
@@ -604,7 +651,11 @@ test('The shared menu resolves each guide and destination from every bilingual p
       const header = page.match(/<header class="site-top">[\s\S]*?<\/header>/)?.[0] ?? '';
       const links = anchors(header);
       const routes = links.map(a => a.href);
-      assert(links.some(a => a.href === pricing && a.label === (es ? 'Precios' : 'Pricing')), path);
+      const isPricing = a => a.href === pricing && a.label === (es ? 'Precios' : 'Pricing');
+      assert(links.some(isPricing), path);
+      const footer = page.match(/<footer class="site-bottom">[\s\S]*?<\/footer>/)?.[0] ?? '';
+      assert(anchors(footer).some(isPricing), path + ' footer');
+      assert.doesNotMatch(page, /href="\/(?:services|es\/servicios)\/?(?:[?#]|")/, path + ' uses the new URL directly');
       for (const [id, destinations] of Object.entries(groups)) {
         const group = header.split('id="menu-' + id + '"')[1]?.split('</details>')[0] ?? '';
         assert.deepEqual(anchors(group).map(a => a.href), destinations, path + ' ' + id);
@@ -784,7 +835,7 @@ test('Spanish Posts and the IT tip open published Spanish posts and return to th
   }
 });
 
-test('Spanish homepage leads with computer care, AI and service catalogs with Quotes, preserving local links and fragments', async () => {
+test('Spanish home and Pricing lead the services with computer care, AI with Quotes, preserving local links and fragments', async () => {
   const previewFiles = guideDestinations('/es/', await html('/es/')).filter(href => href.endsWith('.html'));
   for (const path of Object.values(spanish)) {
     const page = await html(path);
@@ -796,9 +847,9 @@ test('Spanish homepage leads with computer care, AI and service catalogs with Qu
     }
     const destinations = anchors(main(page)).map(a => a.href.split('#')[0]);
     for (const href of destinations) assert(!Object.hasOwn(spanish, href), path + ' should link to ' + spanish[href]);
-    if (['/es/', '/es/ia/', '/es/servicios/'].includes(path)) {
+    if (['/es/', '/es/ia/', '/es/precios/'].includes(path)) {
       const first = destinations.find(href => href.startsWith('/es/servicios/'));
-      const expected = path === '/es/' ? '/services/guilt-free-it/' : '/services/ai-for-quotes/';
+      const expected = path === '/es/ia/' ? '/services/ai-for-quotes/' : '/services/guilt-free-it/';
       assert.equal(first, spanish[expected], path);
     }
     for (const { href } of anchors(page)) {
@@ -819,7 +870,7 @@ test('AI guide connects the two eligible sessions to the optional workflow servi
     const route = path => es ? spanish[path] : path;
     const page = main(await html(route('/ai/')));
     const tree = page.match(/<section class="wrap ai-tree"[\s\S]*?<\/section>/)?.[0] ?? '';
-    const options = anchors(tree).filter(link => link.href.startsWith(route('/services/')) && !link.href.includes('#'));
+    const options = anchors(tree).filter(link => link.href.startsWith(es ? '/es/servicios/' : '/services/') && !link.href.includes('#'));
     const paths = ['ai-for-quotes', 'business-ai-assessment', 'ai-implementation']
       .map(slug => route('/services/' + slug + '/'));
     assert.deepEqual(options.map(link => link.href), paths, 'The first two branches join at training');
@@ -912,7 +963,7 @@ test('Business assessments, quote preparation and custom projects stay distinct 
     const quote = main(await html(quotePath));
     const build = main(await html(projectPath));
     const guide = main(await html(route('/ai/')));
-    const catalog = main(await html(route('/services/')));
+    const catalog = main(await html(route('/pricing/')));
     const terms = main(await html(route('/terms/ai-consulting/')));
     const services = [
       [businessPath, assessment, business, es ? 'IA para empresas' : assessment],
@@ -931,7 +982,7 @@ test('Business assessments, quote preparation and custom projects stay distinct 
     }
     const home = main(await html(route('/')));
     const more = home.match(/<section[^>]*id="more"[\s\S]*?<\/section>/)?.[0] ?? '';
-    const options = anchors(more).filter(a => a.href.startsWith(route('/services/')));
+    const options = anchors(more).filter(a => a.href.startsWith(es ? '/es/servicios/' : '/services/'));
     assert.deepEqual(options.map(a => a.href), [quotePath, businessPath, projectPath]);
     assert(anchors(more).some(a => a.href === route('/ai/')), 'Keep the AI comparison accessible');
     assert(options[0].label.includes(quoting));
@@ -1012,11 +1063,11 @@ test('Spanish services show the same prices, disclose live English and collect i
   const termsLink = block => block.match(/<a class="terms-link" href="([^"]+)"/)?.[1];
   const cards = async route => [...main(await html(route)).matchAll(/<article class="service-card">[\s\S]*?<\/article>/g)]
     .map(([card]) => [anchors(card)[0].href, prices(card)]);
-  const esCards = new Map(await cards('/es/servicios/'));
-  const enCards = await cards('/services/');
+  const esCards = new Map(await cards('/es/precios/'));
+  const enCards = await cards('/pricing/');
   assert.deepEqual([...esCards.keys()], [
-    '/services/ai-for-quotes/', '/services/business-ai-assessment/', '/services/ai-implementation/',
     '/services/guilt-free-it/', '/services/backups/',
+    '/services/ai-for-quotes/', '/services/business-ai-assessment/', '/services/ai-implementation/',
   ].map(en => spanish[en]));
   // The personal session stays translated for existing links, outside both catalogs.
   const personalPanel = main(await html(personalPath)).match(/<aside class="price-panel"[\s\S]*?<\/aside>/)?.[0];
@@ -1066,7 +1117,7 @@ test('Spanish readers get the same free offer with English email and localized d
   }
 });
 
-test('The Guilt-Free IT landing page offers its two services and an account link in both languages', async () => {
+test('Guilt-Free IT puts its two services and account ahead of the localized Front Desk demo', async () => {
   for (const [path, plan, backups, account] of [
     ['/guilt-free-it/', '/services/guilt-free-it/', '/services/backups/', '/account/'],
     ['/es/guilt-free-it/', '/es/servicios/soporte-informatico/', '/es/servicios/copias-de-seguridad/', '/es/cuenta/'],
@@ -1077,7 +1128,17 @@ test('The Guilt-Free IT landing page offers its two services and an account link
     assert(links.indexOf(plan) < links.indexOf(backups), `${path} puts the plan first`);
     assert.equal((page.match(/class="choice"/g) || []).length, 2, `${path} shows one card per service`);
     assert.match(text(page), /Guilt-Free IT/, path);
-    assert.match(page, /class="care-cycle"/, path);
+    assert.match(page, /class="care-cycle"[\s\S]*class="[^"]*care-demo/, path);
+    const es = path.startsWith('/es/');
+    const demo = page.match(/<section class="wrap care-demo"[\s\S]*?<\/section>/)?.[0];
+    assert(demo, path);
+    const target = es ? '/es/#delegation' : '/#delegation';
+    assert.match(text(demo), /Front Desk/, path);
+    assert.match(text(demo), es ? /simula/i : /simulat/i, path);
+    assert.match(text(demo), es ? /panadería/i : /bakery/i, path);
+    assert.match(text(demo), /5:30/, path);
+    assert.deepEqual(anchors(demo).map(a => a.href), [target], path);
+    assert(links.indexOf(account) < links.indexOf(target), path);
     assert.match(text(page), /\$30/, path);
     assert.match(text(page), /\$50/, path);
     assert.doesNotMatch(page, /buy\.stripe\.com|checkout\.stripe\.com|<form\b/i, path);

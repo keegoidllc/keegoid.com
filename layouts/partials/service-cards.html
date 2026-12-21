@@ -1,8 +1,6 @@
 {{- $services := (where (where .Site.RegularPages "Section" "services") "Params.unlisted" "ne" true).ByWeight -}}
 {{- $care := slice "guilt-free-it" "backups" -}}
-{{- $groups := slice "care" "sessions" -}}
-{{- if eq .Language.Lang "es" }}{{ $groups = slice "sessions" "care" }}{{ end -}}
-{{ range $group := $groups }}
+{{ range $group := slice "care" "sessions" }}
   {{ $isCare := eq $group "care" }}
   <section class="price-group" aria-labelledby="pricing-{{ $group }}">
     <h2 id="pricing-{{ $group }}">{{ i18n (cond $isCare "priceCare" "priceSessions") }}</h2>
