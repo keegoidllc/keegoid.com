@@ -1,6 +1,7 @@
 {{ $page := .page }}
 {{ $panel := eq .variant "panel" }}
 {{ $annualMonths := $page.Params.annual_paid_months }}
+{{ $rate := partial "service-rate.html" $page -}}
 {{ if or $page.Params.price_tiers $annualMonths }}
   <div class="tier-price-block{{ if $panel }} tier-price-block--panel{{ end }}">
     {{ with $page.Params.price_tiers }}
@@ -8,10 +9,10 @@
       {{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .amount }}{{ if $annualMonths }}/{{ i18n "perMonth" }}{{ end }}</dd></div>{{ end }}
     </dl>
     {{ else }}
-    <p class="{{ if $panel }}price{{ else }}card-price{{ end }}">{{ i18n "monthlyRate" $page.Params.price }}</p>
+    <p class="{{ if $panel }}price{{ else }}card-price{{ end }}">{{ $rate }}</p>
     {{ end }}
     <p class="price-detail">{{ with $annualMonths }}<strong class="annual-savings">{{ i18n "annualSavings" . }}</strong> {{ end }}{{ $page.Params.price_detail }}</p>
   </div>
 {{ else }}
-  {{ if $panel }}<p class="price">{{ $page.Params.price }}</p><p class="price-detail">{{ $page.Params.price_detail }}</p>{{ else }}<p class="card-price">{{ $page.Params.price }} {{ with $page.Params.price_detail }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
+  {{ if $panel }}<p class="price">{{ $rate }}</p><p class="price-detail">{{ $page.Params.price_detail }}</p>{{ else }}<p class="card-price">{{ $rate }} {{ with $page.Params.price_detail }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
 {{ end }}

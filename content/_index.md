@@ -119,7 +119,7 @@ path = "/services/guilt-free-it"
 
 [[care.items]]
 title = "Optional backup care"
-text = "Add help setting up backups, checking that they run and practicing a file restore. Backup care is optional with Guilt-Free IT. The backup provider bills separately."
+text = "Add help setting up backups, checking that they run and practicing a file restore. This optional Guilt-Free IT add-on is available at a pilot rate. Backblaze bills separately."
 path = "/services/backups"
 
 [[care.items]]

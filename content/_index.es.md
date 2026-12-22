@@ -119,7 +119,7 @@ path = "/services/guilt-free-it"
 
 [[care.items]]
 title = "Copias de seguridad opcionales"
-text = "Si quieres, te ayudo a configurar las copias, comprobar que se hagan y practicar cómo recuperar un archivo. Es un complemento de Guilt-Free IT. El proveedor de las copias cobra por separado."
+text = "Si quieres, te ayudo a configurar las copias, comprobar que se hagan y practicar cómo recuperar un archivo. Es un complemento de Guilt-Free IT con tarifa piloto. Backblaze cobra su suscripción aparte."
 path = "/services/backups"
 
 [[care.items]]

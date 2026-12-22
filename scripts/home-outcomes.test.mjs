@@ -116,7 +116,9 @@ for (const lang of ['en', 'es']) {
     assert.deepEqual(prices(care), prices(plans), 'Monthly rates match Pricing without additional totals');
     assert.match(text(care), es ? /USD, más impuestos aplicables/ : /USD, plus applicable tax/);
     assert.match(text(care), annual);
-    assert.match(text(care), es ? /Backblaze cobra su suscripción aparte/ : /Backblaze bills separately/);
+    const terms = care.match(/<span id="care-terms">([^<]+)<\/span>/)?.[1];
+    assert.match(terms, es ? /Backblaze cobra su suscripción aparte/ : /Backblaze bills separately/);
+    assert.match(text(care), es ? /tarifa piloto/ : /pilot rate/);
   });
 
   test(lang + ' homepage keeps the two priced AI offers separate from guide and care prices', async () => {
