@@ -1,0 +1,35 @@
+{{- $page := .page -}}
+{{- $series := eq $page.Layout "longevity" -}}
+{{- $daily := eq .guide "daily" -}}
+{{- $public := where $page.Site.RegularPages "Params.private" "ne" true -}}
+{{- $films := where $public "Params.film_guide" .guide -}}
+{{- range $films -}}
+  {{- $translations := where .Translations "Params.film_guide" $.guide -}}
+  {{- if not (where $translations "Params.private" "ne" true) -}}
+    {{- errorf "Missing public film translation for %s in %s" .RelPermalink $.guide -}}
+  {{- end -}}
+{{- end -}}
+{{- if or $films (not $series) }}
+<section class="{{ if $series }}wrap lower{{ else }}guide-films{{ end }}" id="films" aria-labelledby="films-title">
+  <div>
+    <p class="kicker"><span lang="en">{{ if $daily }}Longevity, Reconsidered{{ else }}Keegoid Tech{{ end }}</span>{{ if not $films }} · {{ i18n "filmsPlanned" }}{{ end }}</p>
+    <h2 id="films-title">{{ i18n "filmsHeading" }}</h2>
+  </div>
+  <div class="copy">
+    {{ with $page.Params.film_intro }}<p>{{ . }}</p>{{ end }}
+    {{ if $films }}
+      <p>{{ i18n "filmsFree" }}</p>
+      <ul>
+        {{ range $films.ByDate.Reverse }}
+          <li><a class="action" href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      <p>{{ i18n "filmsPending" }}</p>
+    {{ end }}
+    {{ with $page.Params.film_link }}
+      <a class="action" href="{{ if $daily }}{{ relref $page "/longevity" }}#hosts{{ else }}{{ $page.Site.Home.RelPermalink }}#delegation{{ end }}">{{ . }} <span aria-hidden="true">→</span></a>
+    {{ end }}
+  </div>
+</section>
+{{- end }}

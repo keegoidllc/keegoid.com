@@ -13,4 +13,6 @@ downloads = [
 ]
 promise = "Build your own Front Desk"
 pitch = "The guide will help you set up your AI agent to handle routine customer requests and ask your permission before making exceptions."
+film_intro = "A customer wants help before you open. Should your AI offer another time or ask you to make an exception? See how a business owner sets the rules and handles the tricky calls."
+film_link = "Try the interactive demo"
 +++

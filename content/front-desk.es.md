@@ -13,4 +13,6 @@ downloads = [
 ]
 promise = "Crea tu propio Front Desk"
 pitch = "La guía te ayudará a configurar tu agente de IA para que atienda las consultas habituales de tus clientes y te pida permiso antes de hacer una excepción."
+film_intro = "Una clienta pide ayuda antes de que abras. ¿Tu IA debería proponerle otra hora o pedirte permiso para hacer una excepción? Descubre cómo fijar las reglas y decidir qué hacer en los casos difíciles."
+film_link = "Prueba la demo interactiva"
 +++

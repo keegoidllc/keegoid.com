@@ -132,8 +132,9 @@ for (const lang of ['en', 'es']) {
     assert.doesNotMatch(text(doc), /\bbundles?\b|\bpaquetes?\b|\b10\s*%/i);
     const comparison = doc.match(/<section id="systems"[\s\S]*?<\/section>/)?.[0];
     assert.ok(comparison);
-    assert.deepEqual(prices(outside.replace(comparison, '').replace(care, '')), [], 'Keep prices out of the overview, guide examples and navigation');
-    assert.deepEqual([...new Set(prices(more))], ['125', '250']);
+    const guideNote = /<small class="home-guide-price">[\s\S]*?<\/small>/g;
+    assert.deepEqual(prices(outside.replace(comparison, '').replace(care, '').replace(guideNote, '')), [], 'Keep prices out of the overview, guide examples and navigation');
+    assert.deepEqual([...new Set(prices(more.replace(guideNote, '')))], ['125', '250']);
     assert.doesNotMatch(es ? doc : outside, /stripe\.com|is-payment/i);
     assert.doesNotMatch(more, /href="(?:\/services\/personal-ai-session\/|\/es\/servicios\/evaluacion-ia-personal\/)"/);
     const serviceLinks = /href="(?:\/services\/|\/es\/servicios\/|https:\/\/buy\.stripe\.com\/)/;

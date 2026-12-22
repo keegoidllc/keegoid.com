@@ -89,6 +89,19 @@ for (const es of [false, true]) {
     assert.deepEqual(actions, links);
     assert.doesNotMatch(doc, /class="guide-sample"/);
     assert.doesNotMatch(doc, /<form\b|\/Users\/|\/private\/business\//i);
-    for (const [, , content] of paths) assert.doesNotMatch(content, /stripe\.com|\$\d/i);
+    const more = doc.match(/<section [^>]*id="more"[^>]*>([\s\S]*?)<div id="home-services"/)?.[1];
+    const sections = [...paths.map(m => m[2]), more];
+    for (const [i, price] of ['$99', '$299', '$79'].entries()) {
+      const section = sections[i];
+      const offer = section.match(/<a class="guide-action" href="([^"]+)">([\s\S]*?)<\/a>\s*<small class="home-guide-price">([\s\S]*?)<\/small>/);
+      assert.ok(offer, 'Show the guide price directly below the free action');
+      assert.equal(offer[1], links[i]);
+      assert.match(copy(offer[2]), es ? /gratis|gratuito/i : /free/i);
+      assert.deepEqual(copy(section).match(/\$\d+/g), [price]);
+      assert.equal(copy(offer[3]), es
+        ? `Guía completa en desarrollo · ${price} USD Pago único · Inglés y español`
+        : `Full guide in development · ${price} USD One-time payment · English and Spanish`);
+      assert.doesNotMatch(section, /stripe\.com|<details|checkout|data-buy/i);
+    }
   });
 }

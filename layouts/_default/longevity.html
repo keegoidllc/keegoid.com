@@ -13,6 +13,7 @@
       <figcaption>{{ i18n "lake" }}</figcaption>
     </figure>
   </section>
+  {{ partial "films.html" (dict "page" . "guide" "daily") }}
   {{ with .Params.scene }}
   <section class="feature" id="hosts">
     {{/* Keep links to the former opening scene pointed at the hosts. */}}

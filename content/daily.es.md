@@ -10,4 +10,6 @@ intro = "Un paseo por el parque cuando tienes tiempo. Una vuelta a la manzana en
 downloads = [{ label = "Descargar el plan" }]
 promise = "Crea tu propio sistema de longevidad."
 pitch = "Te mostraré cómo organicé el mío y te ayudaré a crear el tuyo con tu agente de IA."
+film_intro = "¿Qué pudieron hacer después del tratamiento que antes no podían? Jesse y Lara exploran los resultados y las limitaciones de cada estudio. Cada corto incluye enlaces a la investigación original."
+film_link = "Conoce a Jesse y Lara"
 +++

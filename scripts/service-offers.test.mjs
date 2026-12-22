@@ -153,6 +153,28 @@ test('Both languages introduce the hosts and cover health and longevity across s
   }
 });
 
+test('Free film sections distinguish the two series and link to available previews before launch', async () => {
+  for (const home of ['/', '/es/']) {
+    const es = home === '/es/';
+    for (const [slug, name, destination] of [
+      ['daily', 'Longevity, Reconsidered', 'longevity/#hosts'],
+      ['front-desk', 'Keegoid Tech', '#delegation'],
+    ]) {
+      const page = main(await html(home + slug + '/'));
+      const films = page.match(/<section class="guide-films" id="films"[\s\S]*?<\/section>/)?.[0];
+      assert.ok(films, slug);
+      assert.ok(page.indexOf('id="guide-offer"') < page.indexOf(films) && page.indexOf(films) < page.indexOf('id="systems"'));
+      assert.ok(text(films).includes(name));
+      assert.match(text(films), es ? /Próximamente.*Ver los cortos.*gratis.*sin registrarte/ : /Coming soon.*Watch the films.*free.*No signup required/);
+      assert.deepEqual(anchors(films).map(a => a.href), [home + destination]);
+      const [path, id] = (home + destination).split('#');
+      assert.ok(main(await html(path)).includes(`id="${id}"`));
+      assert.doesNotMatch(films, /<video|<iframe|<form|\.mp4|\$\d/i);
+    }
+    assert.doesNotMatch(main(await html(home + 'show-sell/')), /id="films"/);
+  }
+});
+
 test('AI guide leads to business sessions and scoped implementation, series to free signup', async () => {
   const guide = anchors(main(await html('/ai/')));
   for (const slug of ['ai-for-quotes', 'business-ai-assessment', 'ai-implementation']) {

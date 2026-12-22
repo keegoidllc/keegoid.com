@@ -191,6 +191,18 @@
   text-decoration: none;
   background: #0a3439;
 }
+.home-guide-price {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.home-guide-price strong {
+  color: var(--ink);
+  white-space: nowrap;
+}
 .home-columns {
   display: grid;
   grid-template-columns: minmax(0, 1.23fr) minmax(0, 0.9fr);
@@ -891,6 +903,9 @@
   }
 }
 @media (max-width: 380px) {
+  .home-guide-price {
+    font-size: 14px;
+  }
   .home-path {
     padding: 17px;
   }
