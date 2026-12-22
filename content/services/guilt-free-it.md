@@ -18,9 +18,11 @@ cta_note = "Email Keegoid to arrange personal or business computer support."
 terms_url = "/terms/guilt-free-it/"
 [[price_tiers]]
 label = "Personal use"
+home_label = "Personal computer care"
 amount = "$30"
 [[price_tiers]]
 label = "Business use"
+home_label = "Business computer care"
 amount = "$50"
 [[benefits]]
 title = "Ask the everyday questions"

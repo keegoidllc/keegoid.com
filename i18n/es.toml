@@ -69,6 +69,7 @@ startWith = "Consulta sobre este servicio"
 scope = "Ver alcance y condiciones"
 
 perMonth = "mes"
+monthlyRate = "{{ . }} al mes"
 annualSavings = "Plan anual · Paga {{ . }} meses y recibe 12."
 coverage = "Calcula el precio de tu plan"
 computerUse = "Uso de la computadora"

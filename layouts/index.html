@@ -55,17 +55,27 @@
       </div>
     </section>
 
+    {{ $plan := .Site.GetPage "/services/guilt-free-it" }}
+    {{ $backup := .Site.GetPage "/services/backups" }}
+    {{ if not (and $plan $backup $plan.Params.price_tiers $backup.Params.price) }}
+      {{ errorf "Missing computer care or backup rates for %s" .RelPermalink }}
+    {{ end }}
     <section class="home-columns" id="care" aria-labelledby="care-title">
       <div>
         <p class="home-label" lang="en">Guilt-Free IT</p>
         <h2 id="care-title">{{ .Params.care.title }}</h2>
         <p>{{ .Params.care.intro }}</p>
-        <p class="annual-care"><strong>{{ i18n "annualSavings" (.Site.GetPage "/services/guilt-free-it").Params.annual_paid_months }}</strong> {{ .Params.care.terms }}</p>
+        <h3 id="care-rates-title">{{ .Params.care.rates_heading }}</h3>
+        <dl class="care-rates" aria-labelledby="care-rates-title" aria-describedby="care-terms">
+          {{ range $plan.Params.price_tiers }}
+            <div><dt>{{ .home_label }}</dt><dd>{{ .amount }}</dd></div>
+          {{ end }}
+          <div><dt>{{ $backup.Params.home_label }}</dt><dd>+{{ $backup.Params.price }}</dd></div>
+        </dl>
+        <p class="annual-care"><strong>{{ i18n "annualSavings" $plan.Params.annual_paid_months }}</strong> <span id="care-terms">{{ .Params.care.terms }}</span></p>
         <div class="care-links">
           <a class="home-more" href="{{ relref . "/guilt-free-it" }}">{{ .Params.care.action }} <span aria-hidden="true">→</span></a>
-          {{ with .Site.GetPage "/services/guilt-free-it" }}
-            <a class="home-more" href="{{ partial "inquiry-url.html" (dict "subject" .Params.cta_subject) }}">{{ i18n "priceContact" }} <span aria-hidden="true">↗</span></a>
-          {{ end }}
+          <a class="home-more" href="{{ partial "inquiry-url.html" (dict "subject" $plan.Params.cta_subject) }}">{{ i18n "priceContact" }} <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       {{ partial "home-options.html" (dict "page" . "items" .Params.care.items) }}

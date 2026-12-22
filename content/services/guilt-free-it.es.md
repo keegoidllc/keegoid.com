@@ -19,9 +19,11 @@ cta_note = "Puedes escribirnos en español. No envíes contraseñas ni datos sen
 terms_url = "/es/condiciones/soporte-informatico/"
 [[price_tiers]]
 label = "Uso personal"
+home_label = "Soporte para uso personal"
 amount = "$30"
 [[price_tiers]]
 label = "Uso empresarial"
+home_label = "Soporte para uso empresarial"
 amount = "$50"
 [[benefits]]
 title = "Pregunta cuando lo necesites"

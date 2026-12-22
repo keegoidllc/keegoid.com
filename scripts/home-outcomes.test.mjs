@@ -97,12 +97,32 @@ for (const lang of ['en', 'es']) {
     }
   });
 
-  test(lang + ' homepage separates free examples and annual care from the two priced AI offers', async () => {
+  test(lang + ' homepage shows monthly care rates and the optional backup fee before the annual offer', async () => {
     const doc = await page(es ? 'es' : '');
     const care = doc.match(/<section\b[^>]*\bid="care"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(care, 'Missing computer care');
+    const list = care.match(/<dl class="care-rates"[^>]*>[\s\S]*?<\/dl>/)?.[0];
+    assert.ok(list && care.indexOf(list) < care.indexOf('class="annual-care"'));
+    assert.match(text(care), es ? /Precios mensuales por computadora/ : /Monthly prices per computer/);
+    const labels = es
+      ? ['Soporte para uso personal', 'Soporte para uso empresarial', 'Gestión opcional de copias de seguridad']
+      : ['Personal computer care', 'Business computer care', 'Optional backup care'];
+    const rows = [...list.matchAll(/<dt>([^<]+)<\/dt>\s*<dd>([^<]+)<\/dd>/g)];
+    assert.deepEqual(rows.map(m => m[1]), labels);
+    assert.deepEqual(rows.map(m => m[2]), ['$30', '$50', '+$10']);
+    const pricing = await page(es ? 'es/precios' : 'pricing');
+    const plans = pricing.match(/<section\b[^>]*aria-labelledby="pricing-care"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(plans);
+    assert.deepEqual(prices(care), prices(plans), 'Monthly rates match Pricing without additional totals');
+    assert.match(text(care), es ? /USD, más impuestos aplicables/ : /USD, plus applicable tax/);
     assert.match(text(care), annual);
     assert.match(text(care), es ? /Backblaze cobra su suscripción aparte/ : /Backblaze bills separately/);
+  });
+
+  test(lang + ' homepage keeps the two priced AI offers separate from guide and care prices', async () => {
+    const doc = await page(es ? 'es' : '');
+    const care = doc.match(/<section\b[^>]*\bid="care"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(care, 'Missing computer care');
     const more = doc.match(/<section\b[^>]*\bid="more"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(more, 'Missing the additional services section');
     const outside = doc.replace(more, '');
@@ -110,7 +130,7 @@ for (const lang of ['en', 'es']) {
     assert.doesNotMatch(text(doc), /\bbundles?\b|\bpaquetes?\b|\b10\s*%/i);
     const comparison = doc.match(/<section id="systems"[\s\S]*?<\/section>/)?.[0];
     assert.ok(comparison);
-    assert.deepEqual(prices(outside.replace(comparison, '')), [], 'Keep prices out of guide examples, navigation and care');
+    assert.deepEqual(prices(outside.replace(comparison, '').replace(care, '')), [], 'Keep prices out of the overview, guide examples and navigation');
     assert.deepEqual([...new Set(prices(more))], ['125', '250']);
     assert.doesNotMatch(es ? doc : outside, /stripe\.com|is-payment/i);
     assert.doesNotMatch(more, /href="(?:\/services\/personal-ai-session\/|\/es\/servicios\/evaluacion-ia-personal\/)"/);

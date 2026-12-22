@@ -8,7 +8,7 @@
       {{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .amount }}{{ if $annualMonths }}/{{ i18n "perMonth" }}{{ end }}</dd></div>{{ end }}
     </dl>
     {{ else }}
-    <p class="{{ if $panel }}price{{ else }}card-price{{ end }}">{{ $page.Params.price }}</p>
+    <p class="{{ if $panel }}price{{ else }}card-price{{ end }}">{{ i18n "monthlyRate" $page.Params.price }}</p>
     {{ end }}
     <p class="price-detail">{{ with $annualMonths }}<strong class="annual-savings">{{ i18n "annualSavings" . }}</strong> {{ end }}{{ $page.Params.price_detail }}</p>
   </div>

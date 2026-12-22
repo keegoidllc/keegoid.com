@@ -68,6 +68,7 @@ startWith = "Start with {{ . }}."
 scope = "Read scope & terms"
 
 perMonth = "month"
+monthlyRate = "{{ . }}/month"
 annualSavings = "Annual plan · Pay for {{ . }} months, get 12."
 coverage = "Choose your coverage"
 computerUse = "Computer use"

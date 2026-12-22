@@ -109,7 +109,8 @@ effect = "El caso queda en tus manos. No hay respuestas pendientes de envío ni 
 title = "Vuelve a lo que estabas haciendo."
 intro = "Soy Keegan. Con Guilt-Free IT, mantengo tu computadora al día, te envío un informe mensual y te ayudo a distancia cuando algo falla. También puedes añadir la gestión de copias de seguridad."
 action = "Conoce Guilt-Free IT"
-terms = "Se aplica al soporte informático y a la gestión opcional de copias de archivos. Backblaze cobra su suscripción aparte."
+rates_heading = "Precios mensuales por computadora"
+terms = "Precios en USD, más impuestos aplicables. Backblaze cobra su suscripción aparte."
 
 [[care.items]]
 title = "Mantenimiento y soporte"
