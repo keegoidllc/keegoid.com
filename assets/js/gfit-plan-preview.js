@@ -4,7 +4,6 @@
   const choices = panel.querySelector('#gfit-choices');
   const quantity = panel.querySelector('#gfit-computers');
   const monthly = panel.querySelector('#gfit-monthly');
-  const yearly = panel.querySelector('#gfit-yearly');
   const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   const contact = panel.querySelector('#gfit-contact');
   const inquiry = contact.getAttribute('href');
@@ -19,18 +18,14 @@
     const plan = choices.querySelector('input:checked');
     const count = Number(quantity.value);
     const monthTotal = Number(plan.dataset.amount) * count;
-    const annualTotal = monthTotal * Number(choices.dataset.annualMonths);
-    const savings = dollars.format(monthTotal * 12 - annualTotal);
     const selection = plan.value + ' · ' + count;
     let body;
     if (spanish) {
       monthly.textContent = dollars.format(monthTotal) + ' / mes';
-      yearly.textContent = 'O ' + dollars.format(annualTotal) + '/año · ahorra ' + savings;
       body = 'Hola, Keegan. Me interesa Guilt-Free IT. ' + selection + (count === 1 ? ' computadora.' : ' computadoras.') +
         '\r\n¿Podemos confirmar el idioma del soporte antes de contratar el plan?';
     } else {
       monthly.textContent = dollars.format(monthTotal) + ' / month';
-      yearly.textContent = 'Or ' + dollars.format(annualTotal) + '/year · save ' + savings;
       body = 'Hi Keegan, I’m interested in Guilt-Free IT for: ' + selection + (count === 1 ? ' computer.' : ' computers.');
     }
     contact.href = inquiry + '&body=' + encodeURIComponent(body);

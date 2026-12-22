@@ -6,8 +6,9 @@ weight = 7
 eyebrow = "Optional Guilt-Free IT add-on"
 headline = "Know your files are backed up. Know who to call to get them back."
 intro = "Backup software makes a copy. Keegoid helps you set it up, checks that backups are keeping up, and helps you get your files back when you need them. Choose file backup for an everyday computer or ask about full-system recovery for a Windows business PC."
-price = "$10 / month or $100 / year"
-price_detail = "Backup care pilot pricing · per computer + applicable tax · Backblaze subscription sold separately"
+price = "$10/month"
+annual_paid_months = 10
+price_detail = "Pilot rate per computer, plus applicable tax. Backblaze bills separately."
 format = "Optional with a Guilt-Free IT computer care plan"
 summary = "Get help setting up backups, checking that they run, and getting files back. Optional with Guilt-Free IT."
 description = "Compare direct Backblaze file backup with Keegoid managed file backup and separately quoted Windows business image backup."
@@ -28,9 +29,9 @@ text = "Restore a sample file during setup so you know what recovery looks like 
 
 ## Your backup account. Help when you need it.
 
-Buy [Backblaze Computer Backup](https://www.backblaze.com/cloud-backup/pricing) directly for **$99/year per computer**. If you’re comfortable setting it up, checking it, and restoring files yourself, that’s all you need.
+If you can set up backups, check them and restore files yourself, you only need a [Backblaze Computer Backup subscription](https://www.backblaze.com/cloud-backup/pricing). Backblaze bills you separately and you keep control of your account.
 
-Want help? Add **Keegoid backup care for $10/month or $100/year per computer**. The annual price is 12 months for the price of 10. If you pay both annually, that’s **$199/year per computer before tax**, not including your Guilt-Free IT computer care plan. Backblaze bills you separately and your account stays yours.
+Want help? Add **Keegoid backup care for $10/month per computer** to your Guilt-Free IT plan, plus applicable tax. If you pay for the year up front, you get 12 months of backup care for the price of 10.
 
 With backup care, we help you:
 

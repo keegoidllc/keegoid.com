@@ -260,31 +260,47 @@ test('Computer care and backups precede the AI services on Pricing', async () =>
   assert.match(page, /<h3><a href="\/services\/guilt-free-it\/">Guilt-Free IT<\/a><\/h3>/);
 });
 
-test('Pricing pairs each care tier with its annual option before the client clicks', async () => {
-  const page = await html('/pricing/');
-  const card = page.match(/<article class="service-card">[\s\S]*?<\/article>/)?.[0];
-  assert(card && card.includes('href="/services/guilt-free-it/"'));
-  const copy = text(card);
-  assert.match(copy, /Personal use \$30\/month or \$300\/year/);
-  assert.match(copy, /Business use \$50\/month or \$500\/year/);
-  assert.match(copy, /Pay for 10 months, get 12/);
-  assert.match(copy, /Per computer, plus applicable sales tax/);
-  for (const slug of ['guilt-free-it', 'backups']) {
-    const path = '/services/' + slug + '/';
-    const care = [...page.matchAll(/<article class="service-card">[\s\S]*?<\/article>/g)]
-      .map(m => m[0]).find(block => anchors(block)[0].href === path);
-    const targets = anchors(care).map(a => a.href);
-    const terms = slug === 'backups' ? path + '#access-and-cancellation' : '/terms/guilt-free-it/';
-    assert(targets.includes(terms), terms);
-    assert(targets.some(url => url.startsWith('mailto:support@keegoid.com?subject=')), path);
-    assert(targets.every(url => url === path || url === terms || url.startsWith('mailto:support@keegoid.com?')), path);
+test('Care and backups show monthly rates and the annual offer without a yearly total', async () => {
+  for (const es of [false, true]) {
+    const route = path => es ? spanish[path] : path;
+    const pricing = main(await html(route('/pricing/')));
+    const landing = main(await html(es ? '/es/guilt-free-it/' : '/guilt-free-it/'));
+    const choices = anchors(landing.match(/<section class="wrap ai-tree care-choices"[\s\S]*?<\/section>/)[0]);
+    const annual = es ? 'Plan anual · Paga 10 meses y recibe 12.' : 'Annual plan · Pay for 10 months, get 12.';
+    for (const [slug, monthly] of [['guilt-free-it', ['$30', '$50']], ['backups', ['$10']]]) {
+      const path = route('/services/' + slug + '/');
+      const card = [...pricing.matchAll(/<article class="service-card">[\s\S]*?<\/article>/g)]
+        .map(m => m[0]).find(block => anchors(block)[0].href === path);
+      const choice = choices.find(a => a.href === path);
+      assert(card && choice, path);
+      for (const copy of [text(card), choice.label]) {
+        assert.deepEqual(copy.match(/\$\d+/g), monthly, path);
+        assert(copy.includes(annual), path);
+      }
+      const detail = main(await html(path));
+      assert(text(detail).includes(annual), path);
+      assert.doesNotMatch(text(detail), /\$(?:99|100|199|300|500)\b/, path);
+      if (slug === 'guilt-free-it') {
+        assert.match(text(card), es ? /Uso personal \$30\/mes Uso empresarial \$50\/mes/ : /Personal use \$30\/month Business use \$50\/month/);
+        assert.match(text(card), es ? /Por computadora, más los impuestos/ : /Per computer, plus applicable sales tax/);
+      } else {
+        assert.match(text(card), es ? /\$10 al mes/ : /\$10\/month/);
+        assert.match(text(card), es ? /Backblaze cobra su suscripción aparte/ : /Backblaze bills separately/);
+        assert(anchors(detail).some(a => a.href === 'https://www.backblaze.com/cloud-backup/pricing'));
+      }
+      const targets = anchors(card).map(a => a.href);
+      const terms = slug === 'backups' ? path + '#access-and-cancellation' : route('/terms/guilt-free-it/');
+      assert(targets.includes(terms), terms);
+      assert(targets.some(url => url.startsWith('mailto:support@keegoid.com?subject=')), path);
+      assert(targets.every(url => url === path || url === terms || url.startsWith('mailto:support@keegoid.com?')), path);
+    }
   }
 });
 
 test('Backup care prices exclude the client-owned license and checkout stays closed', async () => {
   const page = await html('/services/backups/');
   const copy = text(page);
-  for (const amount of ['$10/month', '$100/year', '$99/year', '$199/year']) assert(copy.includes(amount), amount);
+  assert.match(copy, /\$10\/month per computer/);
   assert.match(copy, /Backblaze bills you separately/);
   assert.match(copy, /online purchase isn’t open yet/);
   assert.match(copy, /Your backup keeps running as long as you keep your Backblaze subscription active/);
@@ -296,11 +312,11 @@ test('Backup care prices exclude the client-owned license and checkout stays clo
 test('Guilt-Free IT preview separates estimates and existing-client help from payment', async () => {
   const page = await html('/services/guilt-free-it/');
   assert.match(page, /Choose your coverage/);
-  assert.match(page, /data-annual-months="10"/);
+  assert.doesNotMatch(page, /id="gfit-yearly"/);
   const fallback = text(page.split('id="gfit-fallback"')[1].split('class="gfit-total"')[0]);
-  assert.match(fallback, /Personal use \$30\/month or \$300\/year/);
-  assert.match(fallback, /Business use \$50\/month or \$500\/year/);
-  assert.match(fallback, /Pay for 10 months, get 12/);
+  assert.match(fallback, /Personal use \$30\/month/);
+  assert.match(fallback, /Business use \$50\/month/);
+  assert.match(text(page), /Pay for 10 months, get 12/);
   assert.match(page, /data-amount="30" checked/);
   assert.match(page, /data-amount="50"/);
   assert.match(page, /USD, plus applicable sales tax/);
@@ -732,6 +748,18 @@ test('Service benefits fill the column beside pricing and stack below it on phon
           if (cycle) assert(cycle.top >= benefits.bottom, context);
         }
       }
+      if (path === '/services/guilt-free-it/' || path === spanish['/services/guilt-free-it/']) {
+        const es = path.startsWith('/es/');
+        const preview = page.locator('.gfit-preview');
+        await preview.locator('#gfit-computers').selectOption('3');
+        await preview.locator('input[data-amount="50"]').check();
+        assert.equal(await preview.locator('#gfit-monthly').innerText(), es ? '$150 / mes' : '$150 / month');
+        const copy = await preview.innerText();
+        assert.deepEqual(copy.match(/\$[\d,]+/g), ['$30', '$50', '$150'], path);
+        assert.match(copy, es ? /Paga 10 meses y recibe 12/ : /Pay for 10 months, get 12/);
+        const inquiry = new URL(await preview.locator('#gfit-contact').getAttribute('href'));
+        assert.match(inquiry.searchParams.get('body'), es ? /Uso empresarial · 3 computadoras/ : /Business use · 3 computers/);
+      }
     }
   } finally {
     await browser.close();
@@ -1034,6 +1062,8 @@ test('Spanish service terms preserve the cancellation, refund and renewal condit
   assert.match(ai, /oferta anterior.*se mantienen el alcance y las condiciones/);
   assert.match(care, /se renueva automáticamente.*hasta que lo canceles/);
   assert.match(care, /cancelar la renovación automática en cualquier momento.*antes del próximo cobro/);
+  assert.match(care, /\$30 al mes o \$300 al año/);
+  assert.match(care, /\$50 al mes o \$500 al año/);
   assert.match(care, /continúa hasta el final del mes o del año que pagaste/);
   assert.match(care, /no ofrecemos reembolsos parciales.*reembolsos que exige la ley/i);
   const panel = main(await html(spanish['/services/guilt-free-it/'])).split('id="gfit-contact"')[0];

@@ -29,7 +29,9 @@
           {{ partial "diagrams/icon.html" .icon }}
           <h3>{{ .heading }}</h3>
           <strong id="care-choice-{{ $i }}">{{ .label | default $target.Title }} <span aria-hidden="true">→</span></strong>
-          <span class="choice-price" id="care-price-{{ $i }}">{{ .price | default $target.Params.price }}</span>
+          <span class="choice-price" id="care-price-{{ $i }}">{{ .price | default $target.Params.price }}{{ with .unit }} {{ . }}{{ end }}
+            {{ with $target.Params.annual_paid_months }}<br>{{ i18n "annualSavings" . }}{{ end }}
+          </span>
           <p>{{ .summary }}</p>
         </a>
       {{ end }}

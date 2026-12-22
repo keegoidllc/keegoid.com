@@ -107,9 +107,8 @@ effect = "El caso queda en tus manos. No hay respuestas pendientes de envío ni 
 
 [care]
 title = "Vuelve a lo que estabas haciendo."
-intro = "Soy Keegan. Con un plan mensual de Guilt-Free IT, mantengo tu computadora al día, te envío un informe y te ayudo a distancia cuando algo falla. También puedes añadir la gestión de copias de seguridad."
+intro = "Soy Keegan. Con Guilt-Free IT, mantengo tu computadora al día, te envío un informe mensual y te ayudo a distancia cuando algo falla. También puedes añadir la gestión de copias de seguridad."
 action = "Conoce Guilt-Free IT"
-annual = "Dos meses gratis al pagar por año."
 terms = "Se aplica al soporte informático y a la gestión opcional de copias de archivos. Backblaze cobra su suscripción aparte."
 
 [[care.items]]

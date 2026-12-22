@@ -530,9 +530,8 @@ code {
 .service-price-tiers>div { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem; margin-bottom:.35rem; }
 .service-price-tiers dt { font-size:1rem; }
 .service-price-tiers dd { margin:0; font-size:1.3rem; line-height:1.3; font-weight:700; white-space:nowrap; }
-.service-price-tiers--annual>div { flex-wrap:wrap; gap:.1rem .5rem; }
-.service-price-tiers--annual dd { font-size:1rem; white-space:normal; }
-.service-price-tiers--annual dd span { white-space:nowrap; }
+.service-price-tiers--monthly>div { flex-wrap:wrap; gap:.1rem .5rem; }
+.service-price-tiers--monthly dd { font-size:1rem; }
 .tier-price-block .price-detail { margin:0; }
 .tier-price-block--panel { margin:0 0 1.25rem; }
 .tier-price-block--panel .service-price-tiers dd { font-size:1.8rem; }
@@ -576,7 +575,7 @@ code {
 .gfit-quantity select { padding:.38rem .55rem; min-width:4.5rem; font:inherit; border:1px solid #aca0d0; border-radius:.4rem; background:#fff; }
 .gfit-total { margin-bottom:.6rem; }
 .gfit-total-row { display:flex; align-items:center; gap:.45rem; font-size:1.45rem; font-weight:750; }
-.gfit-yearly { display:block; font-size:.94rem; font-weight:600; color:var(--accent); }
+.annual-savings { display:block; margin:.35rem 0; font-size:.94rem; color:var(--accent); }
 .gfit-static-prices { margin:.5rem 0; }
 .gfit-static-prices dt { font-weight:650; }
 .gfit-static-prices dd { margin:0 0 .45rem; }

@@ -6,8 +6,8 @@ import {fileURLToPath} from 'node:url';
 
 const output = process.env.KEEGOID_PUBLIC_DIR || fileURLToPath(new URL('../public/', import.meta.url));
 for (const [language, file, labels] of [
-  ['en', 'index.html', ['The paid guide','The promise','My example','What you build','What you get','Who helps you']],
-  ['es', 'es/index.html', ['La guía de pago','La promesa','Mi ejemplo','Qué creas','Qué obtienes','Quién te ayuda']],
+  ['en', 'index.html', ['The paid guide','One-time price','The promise','My example','What you build','What you get','Who helps you']],
+  ['es', 'es/index.html', ['La guía de pago','Precio (pago único)','La promesa','Mi ejemplo','Qué creas','Qué obtienes','Quién te ayuda']],
 ]) {
   test(language + ' homepage compares three guides grouped by channel without opening sales', async () => {
     const doc = await readFile(resolve(output, file), 'utf8');
@@ -25,7 +25,7 @@ for (const [language, file, labels] of [
       ? ['Build your own longevity system.', 'You decide how much to delegate.', 'Show how you do it. Sell the method.']
       : ['Crea tu propio sistema de longevidad.', 'Tú decides cuánto delegar.', 'Muestra cómo lo haces. Vende tu método.']);
     const benefits = section.match(/<tr role="row" class="systems-benefits">\s*<th scope="row" role="rowheader">([^<]+)<\/th>/);
-    assert.equal(benefits?.[1], labels[4]);
+    assert.equal(benefits?.[1], labels[5]);
     assert.match(section, /Guilt-Free IT/);
     assert.match(section, language === 'es' ? /en desarrollo/ : /in development/);
     assert.deepEqual([...section.matchAll(/<th scope="row"[^>]*>([^<]*)<\/th>/g)].map(m => m[1]), labels);
@@ -40,7 +40,29 @@ for (const [language, file, labels] of [
       assert.equal(new Set(links.map(m => m[1])).size, 3);
     }
     assert.equal((section.match(/href=/g) || []).length, links.length, 'Only guide names can link out of the comparison');
-    assert.doesNotMatch(section, /<form|stripe\.com|\$\d/);
+  });
+
+  test(language + ' homepage and guide comparisons show the same one-time prices and both editions', async () => {
+    const note = language === 'es'
+      ? 'Pago único en USD. Incluye las versiones en inglés y español.'
+      : 'One-time payment in USD. Includes both English and Spanish editions.';
+    for (const path of ['', 'daily', 'front-desk', 'show-sell']) {
+      const page = resolve(output, language === 'es' ? 'es' : '', path, 'index.html');
+      const doc = await readFile(page, 'utf8');
+      const section = doc.match(/<section id="systems"[\s\S]*?<\/section>/)?.[0];
+      assert.ok(section, page);
+      assert.doesNotMatch(section, /<form|stripe\.com|checkout|data-buy/i);
+      assert.match(section, /<table\b[^>]*aria-describedby="systems-price-note"/);
+      const rows = [...section.matchAll(/<tr role="row" class="(systems-[^"]+)">([\s\S]*?)<\/tr>/g)];
+      assert.deepEqual(rows.slice(0, 3).map(m => m[1]), ['systems-names', 'systems-prices', 'systems-promises'], page);
+      const prices = rows[1][2];
+      assert.doesNotMatch(section.replace(prices, ''), /\$\d/, page);
+      assert.equal(prices.match(/<th scope="row" role="rowheader">([^<]+)<\/th>/)?.[1], labels[1]);
+      const cells = [...prices.matchAll(/<td role="cell"><span class="systems-mobile" aria-hidden="true">([^<]+)<\/span><strong>(\$\d+)<\/strong><\/td>/g)];
+      assert.deepEqual(cells.map(m => m[1]), [labels[1], labels[1], labels[1]], page);
+      assert.deepEqual(cells.map(m => m[2]), ['$99', '$299', '$79'], page);
+      assert.equal(section.match(/<\/table>\s*<p class="systems-price-note" id="systems-price-note">([^<]+)<\/p>/)?.[1], note, page);
+    }
   });
 }
 
