@@ -60,7 +60,7 @@
         <p class="home-label" lang="en">Guilt-Free IT</p>
         <h2 id="care-title">{{ .Params.care.title }}</h2>
         <p>{{ .Params.care.intro }}</p>
-        <p class="annual-care"><strong>{{ .Params.care.annual }}</strong> {{ .Params.care.terms }}</p>
+        <p class="annual-care"><strong>{{ i18n "annualSavings" (.Site.GetPage "/services/guilt-free-it").Params.annual_paid_months }}</strong> {{ .Params.care.terms }}</p>
         <div class="care-links">
           <a class="home-more" href="{{ relref . "/guilt-free-it" }}">{{ .Params.care.action }} <span aria-hidden="true">→</span></a>
           {{ with .Site.GetPage "/services/guilt-free-it" }}

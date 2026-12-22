@@ -1,5 +1,6 @@
 {{- $es := eq .Language.Lang "es" -}}
 {{- $guides := slice "daily" "front-desk" "show-sell" -}}
+{{- $priceLabel := cond $es "Precio (pago único)" "One-time price" -}}
 {{- $links := partial "guide-links.html" (cond .IsHome "body" "header") -}}
 {{- $rows := slice
   (slice "The paid guide" "Keegoid Daily" "Keegoid Front Desk" "Keegoid Show & Sell")
@@ -22,7 +23,7 @@
 <section id="systems" class="system-comparison" aria-labelledby="systems-heading">
   <p class="systems-label">{{ if $es }}Guías de Keegoid en desarrollo{{ else }}Keegoid guides in development{{ end }}</p>
   <h2 id="systems-heading">{{ if $es }}Compara las tres guías.{{ else }}Compare the three guides.{{ end }}</h2>
-  <table data-comparison aria-labelledby="systems-heading" role="table">
+  <table data-comparison aria-labelledby="systems-heading" aria-describedby="systems-price-note" role="table">
     <colgroup><col class="systems-key"></colgroup>
     <colgroup><col></colgroup>
     <colgroup span="2"></colgroup>
@@ -51,7 +52,18 @@
         {{- end }}
         {{- end }}
       </tr>
+      {{- if eq $i 0 }}
+      <tr role="row" class="systems-prices">
+        <th scope="row" role="rowheader">{{ $priceLabel }}</th>
+        {{- range $key := $guides }}
+        {{- $price := index hugo.Data.guide_prices $key }}
+        {{- if not $price }}{{ errorf "Missing guide price for %s" $key }}{{ end }}
+        <td role="cell"><span class="systems-mobile" aria-hidden="true">{{ $priceLabel }}</span><strong>${{ $price }}</strong></td>
+        {{- end }}
+      </tr>
+      {{- end }}
       {{- end }}
     </tbody>
   </table>
+  <p class="systems-price-note" id="systems-price-note">{{ if $es }}Pago único en USD. Incluye las versiones en inglés y español.{{ else }}One-time payment in USD. Includes both English and Spanish editions.{{ end }}</p>
 </section>

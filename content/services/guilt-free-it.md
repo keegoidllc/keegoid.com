@@ -7,7 +7,7 @@ eyebrow = "For the computer you rely on"
 headline = "Ask for computer help without watching the clock."
 intro = "Guilt-Free IT is remote computer support. The plan gives you proactive maintenance and the peace of mind of knowing who to call when something goes wrong. Covered help has no hourly fee."
 price = "Personal use $30 / Business use $50"
-price_detail = "USD / month / computer + applicable sales tax"
+price_detail = "Per computer, plus applicable sales tax."
 annual_paid_months = 10
 format = "Computer care plan · Remote support + routine maintenance"
 summary = "Everyday remote computer help and routine maintenance. Covered support has no hourly fee."
@@ -53,7 +53,7 @@ The computer care plan is part of Guilt-Free IT, separate from Keegoid’s AI co
 
 ## Optional: managed backup
 
-Want help making sure your files are backed up and getting them back when you need them? [Explore managed computer backups](/services/backups/), including optional care for your own Backblaze account at $10/month or $100/year per computer. Backblaze is billed separately. Full-system recovery for Windows business PCs is quoted separately.
+Add [managed computer backups](/services/backups/) for **$10/month per computer**, plus applicable tax. The same annual offer applies to backup care. Backblaze is billed separately. Full-system recovery for Windows business PCs is quoted separately.
 
 ## Read the service terms
 

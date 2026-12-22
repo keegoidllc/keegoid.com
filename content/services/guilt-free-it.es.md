@@ -8,7 +8,7 @@ eyebrow = "Soporte informático a distancia"
 headline = "Pide ayuda sin mirar el reloj."
 intro = "¿Tu computadora está lenta o dejó de imprimir? Con Guilt-Free IT puedes pedir ayuda para los problemas de todos los días. El plan incluye mantenimiento y soporte remoto sin cargos por hora para las tareas cubiertas."
 price = "Uso personal $30 / Uso empresarial $50"
-price_detail = "USD al mes por computadora más los impuestos sobre las ventas aplicables"
+price_detail = "Por computadora, más los impuestos sobre las ventas aplicables."
 annual_paid_months = 10
 format = "Soporte remoto y mantenimiento de tu computadora"
 summary = "Resuelve dudas y problemas cotidianos en Windows, Mac y Linux. El plan incluye mantenimiento y soporte remoto sin cargos por hora para las tareas cubiertas."
@@ -48,7 +48,7 @@ Cada mes recibirás un correo breve con lo que revisé o corregí, qué problema
 
 ## Copias de seguridad opcionales
 
-¿Quieres ayuda para proteger tus archivos y recuperarlos si los pierdes? Puedes agregar la [gestión de copias de seguridad](/es/servicios/copias-de-seguridad/) para tu cuenta de Backblaze por **$10 al mes o $100 al año por computadora**, más los impuestos aplicables. Backblaze cobra su suscripción aparte. La recuperación del sistema completo para computadoras empresariales con Windows se cotiza por separado.
+Agrega la [gestión de copias de seguridad](/es/servicios/copias-de-seguridad/) por **$10 al mes por computadora**, más los impuestos aplicables. La misma oferta anual se aplica a la gestión de copias. Backblaze cobra su suscripción aparte. La recuperación del sistema completo para computadoras empresariales con Windows se cotiza por separado.
 
 ## Renovación, cancelación y privacidad
 

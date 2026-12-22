@@ -8,8 +8,9 @@ weight = 25
 eyebrow = "Servicio opcional de Guilt-Free IT"
 headline = "Aprende a recuperar tus archivos antes de perderlos."
 intro = "Te ayudamos a configurar las copias de seguridad, comprobamos que estén al día y te acompañamos si necesitas recuperar un archivo. Si tu negocio depende de una computadora con Windows, también puedes consultar por la recuperación del sistema completo."
-price = "$10 al mes o $100 al año"
-price_detail = "USD por computadora más impuestos aplicables · Tarifa piloto de gestión · Suscripción a Backblaze por separado"
+price = "$10 al mes"
+annual_paid_months = 10
+price_detail = "Tarifa piloto por computadora más impuestos aplicables. Backblaze cobra su suscripción aparte."
 format = "Complemento opcional del plan Guilt-Free IT"
 summary = "Agrega a tu plan Guilt-Free IT la configuración y supervisión de las copias de seguridad y recibe ayuda para recuperar archivos."
 description = "Compara las copias de archivos de Backblaze, la gestión opcional de Keegoid y las copias del sistema completo para equipos empresariales con Windows."
@@ -30,11 +31,9 @@ text = "Durante la configuración recuperamos un archivo de ejemplo para que con
 
 ## Cuánto cuesta proteger tus archivos
 
-Puedes contratar [Backblaze Computer Backup](https://www.backblaze.com/cloud-backup/pricing) directamente por **$99 USD al año por computadora**. Si prefieres configurar las copias, revisarlas y recuperar tus archivos por tu cuenta, basta con esa suscripción.
+Si prefieres configurar las copias, revisarlas y recuperar tus archivos por tu cuenta, solo necesitas una [suscripción a Backblaze Computer Backup](https://www.backblaze.com/cloud-backup/pricing). Backblaze te cobra directamente y la cuenta sigue siendo tuya.
 
-Si quieres ayuda, con Guilt-Free IT puedes agregar la gestión de Keegoid por **$10 USD al mes o $100 USD al año por computadora**, más impuestos aplicables. Al pagar por año, recibes doce meses de gestión por el precio de diez.
-
-Si pagas ambas suscripciones anualmente, la suma es de **$199 USD al año por computadora antes de impuestos**. El plan de soporte Guilt-Free IT se paga aparte. Backblaze te cobra directamente y la cuenta sigue siendo tuya.
+Si quieres ayuda, agrega la gestión de Keegoid a tu plan Guilt-Free IT por **$10 USD al mes por computadora**, más los impuestos aplicables. Si pagas el año por adelantado, recibes 12 meses de gestión por el precio de 10.
 
 **Tarifa piloto.** Consulta la disponibilidad sin compromiso. Todavía no se puede comprar la gestión en línea.
 

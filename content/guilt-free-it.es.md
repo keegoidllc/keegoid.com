@@ -25,5 +25,6 @@ summary = "Mantenimiento mensual, actualizaciones y ayuda remota para las comput
 page = "/services/backups"
 icon = "restore"
 heading = "Protege tus archivos"
-summary = "Agrega a tu plan la configuración y revisión de tus copias y practica recuperar un archivo."
+unit = "por computadora"
+summary = "Te ayudamos a configurar y revisar las copias y a recuperar archivos. Backblaze cobra su suscripción aparte."
 +++

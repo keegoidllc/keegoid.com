@@ -21,6 +21,7 @@ function requirePrices(html, expected, label) {
 
 for (const lang of ['en', 'es']) {
   const es = lang === 'es';
+  const annual = es ? /Plan anual · Paga 10 meses y recibe 12/ : /Annual plan · Pay for 10 months, get 12/;
   const service = (enSlug, esSlug) => page(es ? 'es/servicios/' + esSlug : 'services/' + enSlug);
 
   test(lang + ' service pages retain individual rates and annual care savings', async () => {
@@ -32,8 +33,14 @@ for (const lang of ['en', 'es']) {
     };
     requirePrices(await panel('personal-ai-session', 'evaluacion-ia-personal'), ['100', '150'], 'Assessment and setup');
     requirePrices(await panel('business-ai-assessment', 'evaluacion-ia-empresas'), ['250'], 'Business assessment');
-    requirePrices(await panel('guilt-free-it', 'soporte-informatico'), ['30', '50', '300', '500'], 'Computer care');
-    requirePrices(await panel('backups', 'copias-de-seguridad'), ['10', '100'], 'Managed backups');
+    for (const [enSlug, esSlug, monthly] of [
+      ['guilt-free-it', 'soporte-informatico', ['30', '50']],
+      ['backups', 'copias-de-seguridad', ['10']],
+    ]) {
+      const rates = await panel(enSlug, esSlug);
+      assert.deepEqual([...new Set(prices(rates))], monthly, enSlug);
+      assert.match(text(rates), annual);
+    }
   });
 
   test(lang + ' the walk connects the two promises immediately before the overview', async () => {
@@ -94,14 +101,16 @@ for (const lang of ['en', 'es']) {
     const doc = await page(es ? 'es' : '');
     const care = doc.match(/<section\b[^>]*\bid="care"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(care, 'Missing computer care');
-    assert.match(text(care), es ? /dos meses gratis/i : /two months free/i);
-    assert.match(text(care), es ? /anual|año/i : /annual|year/i);
+    assert.match(text(care), annual);
+    assert.match(text(care), es ? /Backblaze cobra su suscripción aparte/ : /Backblaze bills separately/);
     const more = doc.match(/<section\b[^>]*\bid="more"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(more, 'Missing the additional services section');
     const outside = doc.replace(more, '');
     assert.doesNotMatch(doc, /#bundles\b|id="bundles"|data-bundle\b|<form\b|data-buy\b|\/checkout\b/i);
     assert.doesNotMatch(text(doc), /\bbundles?\b|\bpaquetes?\b|\b10\s*%/i);
-    assert.deepEqual(prices(outside), [], 'Keep prices out of guide examples, navigation and care');
+    const comparison = doc.match(/<section id="systems"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(comparison);
+    assert.deepEqual(prices(outside.replace(comparison, '')), [], 'Keep prices out of guide examples, navigation and care');
     assert.deepEqual([...new Set(prices(more))], ['125', '250']);
     assert.doesNotMatch(es ? doc : outside, /stripe\.com|is-payment/i);
     assert.doesNotMatch(more, /href="(?:\/services\/personal-ai-session\/|\/es\/servicios\/evaluacion-ia-personal\/)"/);

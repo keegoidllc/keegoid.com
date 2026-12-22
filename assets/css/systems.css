@@ -77,6 +77,12 @@
 .systems-name a svg {flex: none}
 .systems-name a:is(:hover,:focus-visible) {text-decoration-thickness: 2px}
 .systems-name a:focus-visible {outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px}
+.system-comparison .systems-prices :is(th,td) {
+  vertical-align: middle;
+  padding-block: 12px;
+}
+.systems-prices strong {font-size: 1.2em; letter-spacing: -.02em}
+.systems-price-note {margin-top: 14px; color: var(--body); font-size: 15px; line-height: 1.45}
 .system-comparison .systems-promises td {
   font: 400 clamp(19px, 1.65vw, 24px)/1.17 var(--serif);
   letter-spacing: -.03em;
@@ -106,6 +112,7 @@
   .system-comparison .systems-name {padding: 12px 14px; font-size: 18px}
   .system-comparison .systems-name:last-child {margin-top: 16px}
   .system-comparison tbody td {display: grid; grid-template-columns: 29% 1fr; gap: 12px; font-size: 15px; padding: 12px 6px}
+  .system-comparison .systems-prices td {align-items: center}
   .system-comparison .systems-promises td {font-size: 19px}
   .systems-mobile {display: block; color: var(--systems-color); font: 700 13px/1.4 var(--sans, sans-serif); letter-spacing: normal}
 }

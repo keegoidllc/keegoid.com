@@ -24,5 +24,6 @@ summary = "Monthly maintenance, updates and remote help for the computers you us
 page = "/services/backups"
 icon = "restore"
 heading = "Protect my files"
-summary = "Add backup setup and checks to your plan, and practice getting a file back."
+unit = "per computer"
+summary = "Get help setting up backups, checking them and restoring files. Backblaze bills separately."
 +++

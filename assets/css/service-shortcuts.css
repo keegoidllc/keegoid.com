@@ -106,7 +106,7 @@ a.service-shortcut:focus-visible, a.guide-alert:focus-visible {
   font-size: 15px;
   line-height: 1.4;
 }
-.price-group .service-price-tiers--annual dd {
+.price-group .service-price-tiers--monthly dd {
   font-size: 17px;
 }
 .price-actions {
