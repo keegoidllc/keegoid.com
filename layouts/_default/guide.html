@@ -72,6 +72,9 @@
       </p>
     </div>
   </section>
+  {{ if or (eq $key "daily") (eq $key "front-desk") }}
+    {{ partial "films.html" (dict "page" . "guide" $key) }}
+  {{ end }}
   {{ partial "system-comparison.html" . }}
 </main>
 {{ end }}

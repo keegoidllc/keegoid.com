@@ -23,7 +23,7 @@
           </div>
           <h3>{{ .promise }} <em>{{ .emphasis }}</em></h3>
           <p>{{ .example }}</p>
-          {{ partial "guide-action.html" (dict "url" (index $guides .key) "text" .action) }}
+          {{ partial "guide-action.html" (dict "key" .key "links" $guides "text" .action) }}
         </article>
       {{ end }}
     </section>
@@ -36,7 +36,7 @@
         <p class="home-label" lang="en">Keegoid Show &amp; Sell</p>
         <h2 id="more-title">{{ .Params.more.title }} <em>{{ .Params.more.emphasis }}</em></h2>
         <p>{{ .Params.more.intro }}</p>
-        {{ partial "guide-action.html" (dict "url" (index $guides "show-sell") "text" .Params.more.action) }}
+        {{ partial "guide-action.html" (dict "key" "show-sell" "links" $guides "text" .Params.more.action) }}
       </div>
       <div id="home-services" class="quick-services">
         <a class="home-label" href="{{ relref . "/ai" }}">{{ i18n "navAI" }} <span aria-hidden="true">→</span></a>
