@@ -109,7 +109,8 @@ effect = "You’re handling the request. No reply was queued and no call was boo
 title = "Get back to what you were doing."
 intro = "I’m Keegan. With Guilt-Free IT, I maintain your computer, send you a monthly report and help remotely when something goes wrong. You can add backup care, too."
 action = "Explore Guilt-Free IT"
-terms = "This applies to computer care and optional file backup care. Backblaze bills separately."
+rates_heading = "Monthly prices per computer"
+terms = "Prices in USD, plus applicable tax. Backblaze bills separately."
 
 [[care.items]]
 title = "Computer care"
@@ -118,7 +119,7 @@ path = "/services/guilt-free-it"
 
 [[care.items]]
 title = "Optional backup care"
-text = "Add help setting up backups, checking that they run and practicing a file restore. Backup care is optional with Guilt-Free IT. The backup provider bills separately."
+text = "Add help setting up backups, checking that they run and practicing a file restore. This optional Guilt-Free IT add-on is available at a pilot rate. Backblaze bills separately."
 path = "/services/backups"
 
 [[care.items]]

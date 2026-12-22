@@ -1,0 +1,7 @@
+{{- /* Single monthly fees, such as backup care, store the amount without a unit.
+       Tiered plans format their own rates. One-time prices keep their wording. */ -}}
+{{- $rate := .Params.price -}}
+{{- if and .Params.annual_paid_months (not .Params.price_tiers) -}}
+  {{- $rate = i18n "monthlyRate" $rate -}}
+{{- end -}}
+{{- return $rate -}}

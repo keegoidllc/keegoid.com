@@ -284,7 +284,10 @@ test('Care and backups show monthly rates and the annual offer without a yearly 
         assert.match(text(card), es ? /Uso personal \$30\/mes Uso empresarial \$50\/mes/ : /Personal use \$30\/month Business use \$50\/month/);
         assert.match(text(card), es ? /Por computadora, más los impuestos/ : /Per computer, plus applicable sales tax/);
       } else {
-        assert.match(text(card), es ? /\$10 al mes/ : /\$10\/month/);
+        const rate = es ? '$10 al mes' : '$10/month';
+        assert(text(card).includes(rate), path);
+        assert(choice.label.includes(rate + (es ? ' por computadora' : ' per computer')), path);
+        assert.equal(detail.match(/<p class="price">([^<]+)<\/p>/)?.[1], rate, path);
         assert.match(text(card), es ? /Backblaze cobra su suscripción aparte/ : /Backblaze bills separately/);
         assert(anchors(detail).some(a => a.href === 'https://www.backblaze.com/cloud-backup/pricing'));
       }
@@ -293,6 +296,19 @@ test('Care and backups show monthly rates and the annual offer without a yearly 
       assert(targets.includes(terms), terms);
       assert(targets.some(url => url.startsWith('mailto:support@keegoid.com?subject=')), path);
       assert(targets.every(url => url === path || url === terms || url.startsWith('mailto:support@keegoid.com?')), path);
+    }
+  }
+});
+
+test('One-time sessions and custom projects keep their prices without a monthly unit', async () => {
+  for (const en of ['/services/ai-for-quotes/', '/services/business-ai-assessment/', '/services/ai-implementation/']) {
+    for (const path of [en, spanish[en]]) {
+      const panel = main(await html(path)).match(/<aside class="price-panel"[\s\S]*?<\/aside>/)?.[0];
+      assert.ok(panel, path);
+      assert.doesNotMatch(text(panel), /\/month|\/mes|al mes|per month/i, path);
+      if (en === '/services/ai-implementation/') {
+        assert.equal(panel.match(/<p class="price">([^<]+)<\/p>/)?.[1], '$2,500–$5,000', path);
+      }
     }
   }
 });

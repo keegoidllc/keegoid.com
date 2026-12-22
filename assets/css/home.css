@@ -722,6 +722,32 @@
     font-size: 13px;
   }
 }
+#care-rates-title {
+  margin: 22px 0 8px;
+  font: 700 17px/1.3 var(--sans);
+  letter-spacing: normal;
+}
+.care-rates {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+  font-weight: 600;
+}
+.care-rates > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.care-rates dd {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: var(--teal);
+}
 .annual-care {
   margin-top: 18px;
   padding-left: 14px;
@@ -729,6 +755,7 @@
   font-size: 16px;
 }
 .annual-care strong {
+  display: block;
   color: var(--teal);
 }
 
