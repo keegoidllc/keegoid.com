@@ -44,15 +44,18 @@
   });
   film.addEventListener('play', () => start.remove(), { once: true });
 
-  function open() {
-    const at = location.hash.match(/^#t=(\d+(?:\.\d+)?)$/)?.[1];
+  const time = address => new URL(address).hash.match(/^#t=(\d+(?:\.\d+)?)$/)?.[1];
+  function open(address) {
+    const at = time(address);
     if (!at) return;
     history.replaceState(handled, '');
     seek(Number(at));
   }
   for (const name of ['timeupdate', 'seeked', 'play']) film.addEventListener(name, mark);
-  open();
-  // A new time in the address moves the film. Going back from a source link returns to an entry
-  // that was already handled, so the film stays where it is.
-  addEventListener('hashchange', () => { if (!history.state?.film) open(); });
+  open(location.href);
+  // A new time in the address moves the film, and so does Back from one time to another. Coming
+  // back from a source link returns to an entry already handled, so the film stays where it is.
+  addEventListener('hashchange', event => {
+    if (!history.state?.film || time(event.oldURL)) open(event.newURL);
+  });
 })();

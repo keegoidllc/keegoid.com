@@ -152,6 +152,10 @@ test('Chapters, shared times and going back move the film as expected', {
       await at(second);
       await jump('t=' + third);
       await at(third);
+      await page.goBack();
+      await at(second);
+      await page.goForward();
+      await at(third);
       await jump('t=0');
       await at(0);
 
@@ -167,6 +171,8 @@ test('Chapters, shared times and going back move the film as expected', {
       await page.waitForFunction(hash => location.hash === hash, '#t=' + second);
       await page.evaluate(() => new Promise(done => setTimeout(done, 100)));
       await at(third + 1);
+      await page.goBack();
+      await at(third);
 
       assert.equal(await page.locator('#film').getAttribute('controls'), '');
       assert.deepEqual(errors, [], lang);
