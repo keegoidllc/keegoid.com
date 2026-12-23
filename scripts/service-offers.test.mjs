@@ -934,7 +934,9 @@ test('Spanish home and Pricing lead the services with computer care, AI with Quo
       if (Object.values(papers).flat().some(name => href === '/downloads/' + name + '-es.pdf')) continue;
       const [route, id] = href.split('#');
       const target = route ? await html(route) : page;
-      if (id) assert(target.includes(`id="${decodeURIComponent(id)}"`), `${path} → ${href}`);
+      // A shared time opens the film player instead of a section.
+      const section = /^t=\d+(?:\.\d+)?$/.test(id) ? 'film' : id;
+      if (section) assert(target.includes(`id="${decodeURIComponent(section)}"`), `${path} → ${href}`);
     }
   }
 });
@@ -1175,7 +1177,10 @@ test('Spanish readers get the same free offer with English email and localized d
   const signup = 'https://longevityreconsidered.substack.com/subscribe';
   const privacy = '/es/terms/longevity/';
   const cortos = (await published('daily')).map(film => film.routes.es);
-  assert.deepEqual(anchors(main(series)).map(a => a.href), [signup, privacy, ...cortos, signup, privacy]);
+  const links = anchors(main(series)).map(a => a.href);
+  const quote = links.find(href => href.includes('#t='));
+  assert(cortos.includes(quote?.split('#')[0]), 'The hosts’ exchange links to a published film');
+  assert.deepEqual(links, [signup, privacy, ...cortos, quote, signup, privacy]);
   assert.match(series, /property="og:description"[^>]*boletín en inglés/);
   assert.match(series, /alt="Dibujo a lápiz del lago Crescent/);
   assert.match(text(main(series)), /Suscríbete gratis en Substack/);
@@ -1188,9 +1193,9 @@ test('Spanish readers get the same free offer with English email and localized d
   assert.match(text(main(terms)), /suscripción es gratuita.*nunca se convertirá en una de pago/);
   assert.match(text(main(terms)), /corrección con fecha/);
   assert.match(text(main(terms)), /No usamos tu actividad de lectura para deducir/);
-  const links = anchors(main(terms)).map(a => a.href);
+  const termsLinks = anchors(main(terms)).map(a => a.href);
   for (const href of ['/es/longevity/', '#privacy', 'mailto:support@keegoid.com', 'https://substack.com/tos', 'https://substack.com/privacy']) {
-    assert(links.includes(href), href);
+    assert(termsLinks.includes(href), href);
   }
 });
 

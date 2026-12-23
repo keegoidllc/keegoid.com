@@ -330,6 +330,9 @@ a:hover span[aria-hidden] {
     sans-serif;
   color: var(--teal);
 }
+.dialogue .action {
+  margin: 6px 0 0 72px;
+}
 .dialogue figcaption {
   margin: 18px 0 0 72px;
 }
@@ -541,6 +544,7 @@ a:hover span[aria-hidden] {
   .dialogue p {
     grid-template-columns: 54px auto;
   }
+  .dialogue .action,
   .dialogue figcaption {
     margin-left: 62px;
   }

@@ -126,6 +126,34 @@ for (const film of all) {
   });
 }
 
+test('The hosts are quoted word for word, and the link opens the film at their last line', async () => {
+  const letters = words => words.replace(/[^\p{L}\d]/gu, '').toLowerCase();
+  for (const lang of ['en', 'es']) {
+    const source = await readFile(resolve(root, lang === 'es' ? 'content/longevity.es.md' : 'content/longevity.md'), 'utf8');
+    const lines = [...source.matchAll(/\{ speaker = "(\w+)", line = "([^"]+)" \}/g)].map(([, speaker, line]) => ({ speaker, line }));
+    const [, id, at] = source.match(/^film = \{ page = "([^"]+)", at = ([\d.]+),/m);
+    const film = all.find(item => item.id === id);
+    assert(film?.published, 'Quote a published film: ' + id);
+    // Join the captions into whole turns, one per change of speaker.
+    const turns = [];
+    for (const cue of await cues(id, `${lang}/captions.${lang}.vtt`)) {
+      const words = cue.lines.join(' ').replace(/^[A-Z]+: /, '');
+      if (cue.speaker || !turns.length) turns.push({ speaker: cue.speaker, words, start: cue.start });
+      else turns.at(-1).words += ' ' + words;
+    }
+    const first = turns.findIndex(turn => letters(turn.words).endsWith(letters(lines[0].line)));
+    assert(first >= 0, `${lang}: ${lines[0].line}`);
+    lines.forEach(({ speaker, line }, i) => {
+      assert.equal(turns[first + i].speaker, speaker.toUpperCase(), line);
+      assert.equal(letters(turns[first + i].words), letters(line), lang);
+    });
+    const last = turns[first + lines.length - 1].start;
+    assert(Number(at) <= last && last - Number(at) < .1, `${lang}: open the film at ${last}`);
+    const html = await readFile(resolve(output, lang === 'es' ? 'es/longevity/index.html' : 'longevity/index.html'), 'utf8');
+    assert(html.includes(`${film.routes[lang]}#t=${at}`), lang);
+  }
+});
+
 test('Chapters, shared times and going back move the film as expected', {
   skip: process.env.KEEGOID_VERIFY_LAYOUT !== '1' || !all.some(film => film.published),
 }, async () => {
