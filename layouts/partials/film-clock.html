@@ -1,0 +1,2 @@
+{{- $s := int . -}}
+{{- return printf "%d:%02d" (div $s 60) (mod $s 60) -}}

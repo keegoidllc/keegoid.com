@@ -349,6 +349,27 @@ a:hover span[aria-hidden] {
 .copy p.quiet {
   margin: 24px 0 0;
 }
+.film-list {
+  list-style: none;
+  margin: 18px 0;
+  padding: 0;
+}
+.film-list a {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding-block: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--body);
+}
+.film-list img { border-radius: 6px; }
+.film-list a span { font: inherit; }
+.film-list strong { display: block; font-size: 18px; color: var(--brand); }
+.film-list a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.film-list small { color: #53635d; font-size: 14px; white-space: nowrap; }
 @media (max-width: 1050px) {
   .hero {
     min-height: 310px;

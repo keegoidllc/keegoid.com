@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { published } from './films.mjs';
 
 // Check the approved offer contract against Hugo output. Stripe amounts are
 // verified separately through read-only API and hosted-checkout checks.
@@ -153,7 +154,7 @@ test('Both languages introduce the hosts and cover health and longevity across s
   }
 });
 
-test('Free film sections distinguish the two series and link to available previews before launch', async () => {
+test('Free film sections distinguish the two series and link only to published films', async () => {
   for (const home of ['/', '/es/']) {
     const es = home === '/es/';
     for (const [slug, name, destination] of [
@@ -165,8 +166,14 @@ test('Free film sections distinguish the two series and link to available previe
       assert.ok(films, slug);
       assert.ok(page.indexOf('id="guide-offer"') < page.indexOf(films) && page.indexOf(films) < page.indexOf('id="systems"'));
       assert.ok(text(films).includes(name));
-      assert.match(text(films), es ? /Próximamente.*Ver los cortos.*gratis.*sin registrarte/ : /Coming soon.*Watch the films.*free.*No signup required/);
-      assert.deepEqual(anchors(films).map(a => a.href), [home + destination]);
+      const listed = await published(slug);
+      const ready = listed.map(film => film.routes[es ? 'es' : 'en']);
+      assert.deepEqual([...films.matchAll(/<img src="?([^"\s>]+\/)/g)].map(match => match[1]), listed.map(film => `/films/${film.id}/${es ? 'es' : 'en'}/`));
+      if (ready.length) {
+        assert.doesNotMatch(text(films), /Coming soon|Próximamente/);
+        assert.match(text(films), es ? /Ver los cortos.*gratis.*sin registrarte/ : /Watch the films.*free.*No signup required/);
+      } else assert.match(text(films), es ? /Próximamente.*Ver los cortos.*gratis.*sin registrarte/ : /Coming soon.*Watch the films.*free.*No signup required/);
+      assert.deepEqual(anchors(films).map(a => a.href), [...ready, home + destination]);
       const [path, id] = (home + destination).split('#');
       assert.ok(main(await html(path)).includes(`id="${id}"`));
       assert.doesNotMatch(films, /<video|<iframe|<form|\.mp4|\$\d/i);
@@ -535,6 +542,7 @@ const spanish = {
   '/guilt-free-it/': '/es/guilt-free-it/',
   '/terms/longevity/': '/es/terms/longevity/',
 };
+for (const { routes } of await published()) spanish[routes.en] = routes.es;
 
 // The private signup preview alone uses filenames outside the Hugo build.
 function guideDestinations(home, page) {
@@ -1166,7 +1174,8 @@ test('Spanish readers get the same free offer with English email and localized d
   const terms = await html('/es/terms/longevity/');
   const signup = 'https://longevityreconsidered.substack.com/subscribe';
   const privacy = '/es/terms/longevity/';
-  assert.deepEqual(anchors(main(series)).map(a => a.href), [signup, privacy, signup, privacy]);
+  const cortos = (await published('daily')).map(film => film.routes.es);
+  assert.deepEqual(anchors(main(series)).map(a => a.href), [signup, privacy, ...cortos, signup, privacy]);
   assert.match(series, /property="og:description"[^>]*boletín en inglés/);
   assert.match(series, /alt="Dibujo a lápiz del lago Crescent/);
   assert.match(text(main(series)), /Suscríbete gratis en Substack/);
