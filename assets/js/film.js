@@ -4,6 +4,7 @@
   const film = document.getElementById('film');
   const start = document.querySelector('.film-play');
   const links = [...document.querySelectorAll('a[data-at]')];
+  const handled = { film: true };
   const chapters = links.filter(link => link.closest('.film-chapters'));
 
   function mark() {
@@ -29,7 +30,7 @@
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
-      history.replaceState(null, '', link.hash);
+      history.replaceState(handled, '', link.hash);
       seek(Number(link.dataset.at));
       film.play().catch(() => {});
       film.focus({ preventScroll: true });
@@ -44,9 +45,14 @@
   film.addEventListener('play', () => start.remove(), { once: true });
 
   function open() {
-    const at = Number(location.hash.match(/^#t=(\d+(?:\.\d+)?)$/)?.[1]);
-    if (at) seek(at);
+    const at = location.hash.match(/^#t=(\d+(?:\.\d+)?)$/)?.[1];
+    if (!at) return;
+    history.replaceState(handled, '');
+    seek(Number(at));
   }
   for (const name of ['timeupdate', 'seeked', 'play']) film.addEventListener(name, mark);
-  open(); // Only on load. Going back from a source link must not rewind the film.
+  open();
+  // A new time in the address moves the film. Going back from a source link returns to an entry
+  // that was already handled, so the film stays where it is.
+  addEventListener('hashchange', () => { if (!history.state?.film) open(); });
 })();

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { cues, films } from './films.mjs';
@@ -124,3 +125,54 @@ for (const film of all) {
     }
   });
 }
+
+test('Chapters, shared times and going back move the film as expected', {
+  skip: process.env.KEEGOID_VERIFY_LAYOUT !== '1' || !all.some(film => film.published),
+}, async () => {
+  const { chromium } = createRequire(import.meta.url)('playwright');
+  const browser = await chromium.launch({ channel: 'chrome' });
+  const origin = 'https://keegoid.com';
+  try {
+    for (const film of all.filter(film => film.published)) for (const lang of ['en', 'es']) {
+      const page = await browser.newPage({ serviceWorkers: 'block', reducedMotion: 'reduce' });
+      page.setDefaultTimeout(5000);
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      // Only the Hugo build answers. The film itself never loads, so this also covers a failed film.
+      await page.route('**/*', route => {
+        const url = new URL(route.request().url());
+        if (url.origin !== origin) return route.abort();
+        return route.fulfill({ path: resolve(output, '.' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '')) });
+      });
+      const at = expected => page.waitForFunction(time => document.getElementById('film').currentTime === time, expected);
+      const jump = hash => page.evaluate(to => { location.hash = to; }, hash);
+      const [, second, third] = film[lang].chapters;
+
+      await page.goto(`${origin}${film.routes[lang]}#t=${second}`);
+      await at(second);
+      await jump('t=' + third);
+      await at(third);
+      await jump('t=0');
+      await at(0);
+
+      await page.locator('.film-chapters a').nth(1).click();
+      await at(second);
+      assert.equal(new URL(page.url()).hash, '#t=' + second);
+
+      // Read a source, then come back. The film has moved on and must stay there.
+      await page.evaluate(time => { document.getElementById('film').currentTime = time; }, third + 1);
+      await page.locator('.film-article a[href^="#source"]').first().click();
+      await page.waitForFunction(() => location.hash.startsWith('#source'));
+      await page.goBack();
+      await page.waitForFunction(hash => location.hash === hash, '#t=' + second);
+      await page.evaluate(() => new Promise(done => setTimeout(done, 100)));
+      await at(third + 1);
+
+      assert.equal(await page.locator('#film').getAttribute('controls'), '');
+      assert.deepEqual(errors, [], lang);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});

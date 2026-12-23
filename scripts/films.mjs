@@ -7,8 +7,11 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const folder = resolve(root, 'content/films');
 const seconds = stamp => stamp.split(':').reduce((total, part) => total * 60 + Number(part), 0);
 
+// A Windows checkout can end lines with CRLF.
+const read = async path => (await readFile(path, 'utf8')).replaceAll('\r\n', '\n');
+
 export async function cues(film, name) {
-  const file = await readFile(resolve(root, 'assets/films', film, name), 'utf8');
+  const file = await read(resolve(root, 'assets/films', film, name));
   return file.trim().split(/\n\n+/).slice(1).map(block => {
     const lines = block.split('\n');
     const timing = lines.findIndex(line => line.includes(' --> '));
@@ -23,7 +26,7 @@ export async function cues(film, name) {
 }
 
 async function page(name) {
-  const [, head, body] = (await readFile(resolve(folder, name), 'utf8')).split(/^\+\+\+$/m);
+  const [, head, body] = (await read(resolve(folder, name))).split(/^\+\+\+$/m);
   const top = head.split(/^\[/m)[0];
   const value = key => top.match(new RegExp(`^${key} = "(.*)"$`, 'm'))?.[1];
   return {
@@ -41,6 +44,9 @@ async function page(name) {
 // Hugo leaves out drafts and pages dated in the future, so neither counts as published.
 export async function films() {
   const names = (await readdir(folder)).filter(name => name.endsWith('.md') && !name.startsWith('_index'));
+  for (const name of names.filter(name => name.endsWith('.es.md'))) {
+    if (!names.includes(name.replace('.es.md', '.md'))) throw Error('No English page for ' + name);
+  }
   return Promise.all(names.filter(name => !name.endsWith('.es.md')).map(async name => {
     const id = name.slice(0, -3);
     const [en, es] = await Promise.all([page(name), page(id + '.es.md')]);
