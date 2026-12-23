@@ -174,6 +174,14 @@ test('Chapters, shared times and going back move the film as expected', {
       await page.goBack();
       await at(third);
 
+      // Two times with a source link between them.
+      await jump('source-1');
+      await jump('t=' + second);
+      await at(second);
+      await page.goBack();
+      await page.goBack();
+      await at(third);
+
       assert.equal(await page.locator('#film').getAttribute('controls'), '');
       assert.deepEqual(errors, [], lang);
       await page.close();

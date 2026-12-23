@@ -4,8 +4,14 @@
   const film = document.getElementById('film');
   const start = document.querySelector('.film-play');
   const links = [...document.querySelectorAll('a[data-at]')];
-  const handled = { film: true };
   const chapters = links.filter(link => link.closest('.film-chapters'));
+
+  // Each shared time in the browser history gets its own id. The film follows whichever is open.
+  let entry;
+  function remember(hash) {
+    entry = Math.random();
+    history.replaceState({ film: entry }, '', hash);
+  }
 
   function mark() {
     const now = film.currentTime + .05;
@@ -30,7 +36,7 @@
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
-      history.replaceState(handled, '', link.hash);
+      remember(link.hash);
       seek(Number(link.dataset.at));
       film.play().catch(() => {});
       film.focus({ preventScroll: true });
@@ -44,18 +50,14 @@
   });
   film.addEventListener('play', () => start.remove(), { once: true });
 
-  const time = address => new URL(address).hash.match(/^#t=(\d+(?:\.\d+)?)$/)?.[1];
-  function open(address) {
-    const at = time(address);
-    if (!at) return;
-    history.replaceState(handled, '');
+  function open() {
+    const at = location.hash.match(/^#t=(\d+(?:\.\d+)?)$/)?.[1];
+    // Coming back from a source link reopens the same entry, so the film stays where it is.
+    if (!at || (entry && history.state?.film === entry)) return;
+    remember(location.hash);
     seek(Number(at));
   }
   for (const name of ['timeupdate', 'seeked', 'play']) film.addEventListener(name, mark);
-  open(location.href);
-  // A new time in the address moves the film, and so does Back from one time to another. Coming
-  // back from a source link returns to an entry already handled, so the film stays where it is.
-  addEventListener('hashchange', event => {
-    if (!history.state?.film || time(event.oldURL)) open(event.newURL);
-  });
+  open();
+  addEventListener('hashchange', open);
 })();
