@@ -101,9 +101,9 @@ Pricing lives at `/pricing/` and `/es/precios/`. The services section permalinks
 
 Keep the one-time price under each free homepage action in sync with the other offers through `data/guide_prices.toml`. The free PDF remains the primary action.
 
-Daily and Front Desk show the film series below the guide offer. Until publication they link to the hosts or the interactive demo. Only add approved, public, translated episode pages with verified playback links. Keep video files out of the site repository. Include the findings or demonstration, limitations and sources on the episode page. Watching a film requires no purchase or signup.
+Daily and Front Desk show the film series below the guide offer. Daily lists its published films. Front Desk says its films are coming soon until the first one is published. Only add approved, public, translated episode pages with verified playback links. Keep video files out of the site repository. Include the findings or demonstration, limitations and sources on the episode page. Watching a film requires no purchase or signup.
 
-Set `film_guide = "daily"` on both translations to list an episode on Daily and Longevity, Reconsidered. Use `film_guide = "front-desk"` for Keegoid Tech on Front Desk. The shared list uses the page title and date, newest first. On first release update the prelaunch copy and tests for that series. Never put private review material in the build.
+Set `film_guide = "daily"` on both translations to list an episode on Daily and Longevity, Reconsidered. The film page is written for that series, so a Keegoid Tech film on Front Desk needs its own page layout first. See `docs/films.md`. The shared list uses the page title and date, newest first. Never put private review material in the build.
 
 The Spanish homepage is at `/es/`. Hugo pairs translations by source filename. Spanish slugs and section permalinks produce `/es/ia/`, `/es/precios/` and `/es/condiciones/`. Keep English and Spanish scope, prices, terms and `i18n/` strings in sync. Publish a matching translation for every indexable page and register both paths in the sitemap test. Posts are at `/es/#posts` and licensing at `/es/condiciones/licencias/`.
 

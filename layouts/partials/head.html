@@ -18,6 +18,9 @@
     {{- $ogDefault = ($card.Process "jpg q86").Permalink -}}
   {{- end -}}
   {{- $ogImage := $ogDefault -}}{{- with .Params.background_image }}{{ $ogImage = absURL (string .) }}{{ end -}}
+  {{- if eq .Layout "film" -}}
+    {{- with resources.Get (printf "films/%s/%s/poster.jpg" .File.TranslationBaseName .Language.Lang) }}{{ $ogImage = (.Fill "1200x630 Center jpg q86").Permalink }}{{ end -}}
+  {{- end -}}
   {{ if eq .Layout "account" }}
     <meta name="referrer" content="no-referrer">
   {{ end }}
@@ -63,6 +66,10 @@
     {{ if eq .Layout "guide" }}
       {{ $sheets = $sheets | append (resources.Get "css/systems.css") (resources.Get "css/guide.css") }}
       {{ $bundle = "css/welcome-guide.css" }}
+    {{ end }}
+    {{ if eq .Layout "film" }}
+      {{ $sheets = $sheets | append (resources.Get "css/film.css") }}
+      {{ $bundle = "css/welcome-film.css" }}
     {{ end }}
     {{ if eq .Layout "care" }}
       {{ $sheets = $sheets | append (resources.Get "css/care-cycle.css") }}

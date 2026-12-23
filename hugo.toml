@@ -18,12 +18,15 @@ enableGitInfo = true
     posts = '/notas/:slug/'
     services = '/servicios/:slug/'
     terms = '/condiciones/:slug/'
+    films = '/cortos/:slug/'
   [languages.es.permalinks.section]
     services = '/precios/'
     terms = '/condiciones/'
 
 [params]
   mainSections = ["posts"]
+  # Public address of the film files, without a trailing slash. A published film page fails the build until this is set.
+  film_host = "https://films.keegoid.com"
   description = "Practical AI consulting and everyday remote computer support from Keegoid LLC."
 
 [markup]

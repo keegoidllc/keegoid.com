@@ -1,0 +1,37 @@
+{{- /* Dialogue and on-screen text in one timed transcript, split at the film's chapters. */ -}}
+{{- $lang := .Language.Lang -}}
+{{- $folder := printf "films/%s/%s" .File.TranslationBaseName $lang -}}
+{{- $rows := slice -}}
+{{- range partial "film-cues.html" (printf "%s/captions.%s.vtt" $folder $lang) -}}
+  {{- $rows = $rows | append . -}}
+{{- end -}}
+{{- range partial "film-cues.html" (printf "%s/screen.vtt" $folder) -}}
+  {{- $rows = $rows | append (merge . (dict "screen" true)) -}}
+{{- end -}}
+{{- $rows = sort $rows "at" -}}
+{{- $chapters := .Params.chapters -}}
+{{- range $i, $chapter := $chapters }}
+  {{- $end := 1e9 -}}
+  {{- with index $chapters (add $i 1) }}{{ $end = .at }}{{ end -}}
+  {{- $turns := slice -}}
+  {{- $open := dict -}}
+  {{- range $rows -}}
+    {{- if and (ge .at $chapter.at) (lt .at $end) -}}
+      {{- if and $open (not .screen) (not $open.screen) (eq .who $open.who) -}}
+        {{- $open = merge $open (dict "text" (printf "%s %s" $open.text .text)) -}}
+      {{- else -}}
+        {{- with $open }}{{ $turns = $turns | append . }}{{ end -}}
+        {{- $open = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $open }}{{ $turns = $turns | append . }}{{ end }}
+  <section>
+    <h3><a href="#film" data-at="{{ $chapter.at }}"><time>{{ partial "film-clock.html" $chapter.at }}</time> {{ $chapter.title }}</a></h3>
+    {{ range $turns }}
+      {{ if .screen }}<p class="on-screen"><b>{{ i18n "filmOnScreen" }}</b> {{ .text }}</p>
+      {{ else if .who }}<p><b>{{ .who }}</b> {{ .text }}</p>
+      {{ else }}<p class="on-screen">{{ .text }}</p>{{ end }}
+    {{ end }}
+  </section>
+{{- end -}}

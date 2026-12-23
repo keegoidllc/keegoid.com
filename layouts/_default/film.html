@@ -1,0 +1,90 @@
+{{ define "main" }}
+{{ $folder := printf "films/%s/%s" .File.TranslationBaseName .Language.Lang }}
+{{ $host := strings.TrimSuffix "/" .Site.Params.film_host }}
+{{ if not $host }}
+  {{ if hugo.IsServer }}{{ warnf "The film on %s won't play until params.film_host is set" .RelPermalink }}
+  {{ else }}{{ errorf "Set params.film_host before building film page %s" .RelPermalink }}{{ end }}
+{{ end }}
+{{ range slice "film_guide" "question" "intro" "video" "seconds" "chapters" "sources" }}
+  {{ if not (index $.Params .) }}{{ errorf "Missing %s in %s" . $.File.Path }}{{ end }}
+{{ end }}
+{{ if ne .Params.film_guide "daily" }}{{ errorf "This page is written for the daily series, not %q: %s" .Params.film_guide .File.Path }}{{ end }}
+{{ $video := printf "%s/%s" $host .Params.video }}
+{{ $poster := resources.Get (printf "%s/poster.jpg" $folder) }}
+{{ if not $poster }}{{ errorf "Missing poster for %s" .File.Path }}{{ end }}
+{{ if or (lt $poster.Width 1280) (ne (mul $poster.Width 9) (mul $poster.Height 16)) }}{{ errorf "The poster must be 16:9 and at least 1280 pixels wide: %s" $folder }}{{ end }}
+{{ $cover := $poster.Resize "1280x webp q84" }}
+{{ $clock := partial "film-clock.html" .Params.seconds }}
+<main id="main-content" tabindex="-1">
+  <div class="wrap film-watch">
+    <header class="film-intro">
+      <p class="kicker"><a href="{{ relref . "/longevity" }}" lang="en">Longevity, Reconsidered</a></p>
+      <h1>{{ .Title }}</h1>
+      <p class="film-question">{{ .Params.question }}</p>
+    </header>
+    <div class="film-player">
+    <video id="film" controls playsinline preload="none" width="1280" height="720" poster="{{ $cover.RelPermalink }}" aria-label="{{ .Title }}" aria-describedby="film-about">
+      <source src="{{ $video }}" type="video/mp4">
+      {{ range slice (dict "lang" "en" "label" "English") (dict "lang" "es" "label" "Español") }}
+        {{ $path := printf "%s/captions.%s.vtt" $folder .lang }}
+        {{ $track := resources.Get $path }}
+        {{ if not $track }}{{ errorf "Missing film text %s" $path }}{{ end }}
+        <track kind="{{ cond (eq .lang $.Language.Lang) "captions" "subtitles" }}" srclang="{{ .lang }}" label="{{ .label }}" src="{{ ($track | fingerprint).RelPermalink }}"{{ if eq .lang $.Language.Lang }} default{{ end }}>
+      {{ end }}
+      <a href="{{ $video }}">{{ i18n "filmDownload" }}</a>
+    </video>
+    <button type="button" class="film-play" hidden aria-label="{{ i18n "filmDownload" }} · {{ $clock }}"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5Z"/></svg></button>
+    </div>
+    <nav class="film-chapters" aria-label="{{ i18n "filmChapters" }}">
+      {{ range .Params.chapters }}
+        <a href="#film" data-at="{{ .at }}"><time>{{ partial "film-clock.html" .at }}</time> {{ .title }}</a>
+      {{ end }}
+    </nav>
+    <div class="film-about" id="film-about">
+      <p>{{ .Params.intro }}</p>
+      <p class="quiet">{{ $clock }} · {{ i18n "filmLanguages" }} {{ i18n "filmCast" }}</p>
+    </div>
+    <details class="film-transcript">
+      <summary><h2>{{ i18n "filmTranscript" }}</h2></summary>
+      <div>{{ partial "film-transcript.html" . }}</div>
+    </details>
+  </div>
+  <article class="wrap film-article">
+    {{ .Content }}
+    <h2 id="sources">{{ i18n "filmSources" }}</h2>
+    <ol class="film-sources">
+      {{ range $i, $source := .Params.sources }}
+        <li id="source-{{ add $i 1 }}"><a href="{{ .url }}">{{ .title }} <span aria-hidden="true">↗</span></a><small>{{ .detail }}</small></li>
+      {{ end }}
+    </ol>
+  </article>
+  <aside class="feature" aria-labelledby="film-next">
+    <div class="wrap film-next">
+      <div>
+        <p class="kicker" lang="en">Keegoid Daily</p>
+        <h2 id="film-next">{{ i18n "filmPlanTitle" }}</h2>
+        <p>{{ i18n "filmPlanText" }}</p>
+        <a class="button" href="{{ relref . "/daily" }}">{{ i18n "filmPlanLink" }} <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="quiet">{{ i18n "disclosure" }} <a href="{{ relref . "/terms/longevity" }}">{{ i18n "seriesTerms" }}</a></p>
+    </div>
+  </aside>
+</main>
+<script type="application/ld+json">{{ dict
+  "@context" "https://schema.org"
+  "@type" "VideoObject"
+  "name" .Title
+  "description" .Description
+  "thumbnailUrl" ($poster.Resize "1280x jpg q86").Permalink
+  "uploadDate" (.Date.Format "2006-01-02T15:04:05Z07:00")
+  "duration" (printf "PT%dM%dS" (div .Params.seconds 60) (mod .Params.seconds 60))
+  "contentUrl" ($video | absURL)
+  "inLanguage" .Language.Lang
+  "url" .Permalink
+| jsonify | safeJS }}</script>
+{{ end }}
+
+{{ define "scripts" }}
+  {{ $script := resources.Get "js/film.js" | minify | fingerprint }}
+  <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{ end }}

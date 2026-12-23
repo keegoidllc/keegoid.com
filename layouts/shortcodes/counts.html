@@ -1,0 +1,15 @@
+{{- /* {{< counts one-lux >}} draws [counts.one-lux] from front matter, one circle per person. */ -}}
+{{- $key := .Get 0 -}}
+{{- $chart := index .Page.Params.counts $key -}}
+{{- if not $chart }}{{ errorf "Unknown count chart %q in %s" $key .Page.File.Path }}{{ end }}
+<figure class="counts">
+  <figcaption>{{ $chart.title }}</figcaption>
+  {{ range $chart.groups }}
+    {{ if or (lt .hit 0) (gt .hit .of) }}{{ errorf "Impossible count in %s" $.Page.File.Path }}{{ end }}
+    <div class="count">
+      <span>{{ .label }}</span> <b>{{ i18n "filmCount" . }}</b>
+      <div class="people" aria-hidden="true">{{ $hit := .hit }}{{ range seq .of }}<i{{ if le . $hit }} class="hit"{{ end }}></i>{{ end }}</div>
+    </div>
+  {{ end }}
+  <p>{{ $chart.note }}</p>
+</figure>

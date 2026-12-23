@@ -1,0 +1,24 @@
+{{- /* Read a caption file as a list of { at, who, text }. A line starting "LARA:" names
+      the speaker. Later lines keep that speaker until another name or a [sound]. */ -}}
+{{- $file := resources.Get . -}}
+{{- if not $file }}{{ errorf "Missing film text %s" . }}{{ end -}}
+{{- $cues := slice -}}
+{{- $who := "" -}}
+{{- range split (replace $file.Content "\r" "") "\n\n" -}}
+  {{- $parts := split (trim . "\n") "\n" -}}
+  {{- range $i, $line := $parts -}}
+    {{- if in $line " --> " -}}
+      {{- $clock := split (index (split $line " --> ") 0) ":" -}}
+      {{- $at := add (mul 3600 (float (index $clock 0))) (mul 60 (float (index $clock 1))) (float (index $clock 2)) -}}
+      {{- $text := delimit (after (add $i 1) $parts) " " -}}
+      {{- with findRE `^\p{Lu}+: ` $text -}}
+        {{- $who = title (lower (strings.TrimSuffix ": " (index . 0))) -}}
+        {{- $text = strings.TrimPrefix (index . 0) $text -}}
+      {{- else -}}
+        {{- if hasPrefix $text "[" }}{{ $who = "" }}{{ end -}}
+      {{- end -}}
+      {{- $cues = $cues | append (dict "at" $at "who" $who "text" $text) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $cues -}}

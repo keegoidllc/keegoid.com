@@ -19,9 +19,15 @@
     {{ with $page.Params.film_intro }}<p>{{ . }}</p>{{ end }}
     {{ if $films }}
       <p>{{ i18n "filmsFree" }}</p>
-      <ul>
+      <ul class="film-list">
         {{ range $films.ByDate.Reverse }}
-          <li><a class="action" href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></li>
+          {{ $poster := resources.Get (printf "films/%s/%s/poster.jpg" .File.TranslationBaseName .Language.Lang) }}
+          {{ if not $poster }}{{ errorf "Missing poster for %s" .File.Path }}{{ end }}
+          {{ $thumb := $poster.Resize "320x webp q82" }}
+          <li><a href="{{ .RelPermalink }}">
+            <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy">
+            <span><strong>{{ .Title }}</strong> {{ .Params.question }} <small>{{ partial "film-clock.html" .Params.seconds }}</small></span>
+          </a></li>
         {{ end }}
       </ul>
     {{ else }}

@@ -1,0 +1,11 @@
+{{- /* {{< cite russell fda >}} links to numbered entries in the page's sources list. */ -}}
+{{- $sources := .Page.Params.sources -}}
+<sup class="cite">
+{{- range $want := .Params -}}
+  {{- $n := 0 -}}
+  {{- range $i, $source := $sources }}{{ if eq $source.id $want }}{{ $n = add $i 1 }}{{ end }}{{ end -}}
+  {{- if not $n }}{{ errorf "Unknown source %q in %s" $want $.Page.File.Path }}{{ end -}}
+  <a href="#source-{{ $n }}" aria-label="{{ i18n "filmSource" }} {{ $n }}">[{{ $n }}]</a>
+{{- end -}}
+</sup>
+{{- /* trim */ -}}
