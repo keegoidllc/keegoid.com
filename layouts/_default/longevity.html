@@ -23,6 +23,7 @@
         <h2>{{ .title }}</h2>
         <p>{{ .question }}</p>
         <p>{{ .summary }}</p>
+        {{ with .setup }}<p>{{ . | markdownify }}</p>{{ end }}
       </div>
       <figure class="dialogue">
         <blockquote>
@@ -30,6 +31,11 @@
             <p><b>{{ .speaker }}</b> {{ .line }}</p>
           {{ end }}
         </blockquote>
+        {{ with .film }}
+          {{ $film := $.Site.GetPage (printf "/films/%s" .page) }}
+          {{ if not $film }}{{ errorf "No film %q for the hosts on %s" .page $.File.Path }}{{ end }}
+          <a class="action" href="{{ $film.RelPermalink }}#t={{ .at }}">{{ .link }} <span aria-hidden="true">→</span></a>
+        {{ end }}
         <figcaption>{{ i18n "fiction" }}</figcaption>
       </figure>
     </div>
