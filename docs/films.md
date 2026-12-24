@@ -17,7 +17,7 @@ Both film folders hold the same four files, timed to that film:
 
 | File | What it holds |
 | --- | --- |
-| `captions.en.vtt` and `captions.es.vtt` | Subtitles in both languages, with the same speakers |
+| `captions.en.vtt` and `captions.es.vtt` | Subtitles in both languages, with the same speakers. They start switched off; viewers turn them on in the player |
 | `screen.vtt` | Words shown in the picture, for the transcript |
 | `poster.jpg` | Opening picture, 16:9, at least 1280 pixels wide |
 

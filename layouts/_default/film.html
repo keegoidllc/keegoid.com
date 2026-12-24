@@ -29,7 +29,7 @@
         {{ $path := printf "%s/captions.%s.vtt" $folder .lang }}
         {{ $track := resources.Get $path }}
         {{ if not $track }}{{ errorf "Missing film text %s" $path }}{{ end }}
-        <track kind="{{ cond (eq .lang $.Language.Lang) "captions" "subtitles" }}" srclang="{{ .lang }}" label="{{ .label }}" src="{{ ($track | fingerprint).RelPermalink }}"{{ if eq .lang $.Language.Lang }} default{{ end }}>
+        <track kind="{{ cond (eq .lang $.Language.Lang) "captions" "subtitles" }}" srclang="{{ .lang }}" label="{{ .label }}" src="{{ ($track | fingerprint).RelPermalink }}">
       {{ end }}
       <a href="{{ $video }}">{{ i18n "filmDownload" }}</a>
     </video>
