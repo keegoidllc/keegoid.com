@@ -14,7 +14,7 @@ themes = ["vision", "gene therapy", "what a test can miss"]
 
 question = "El cuarto está a oscuras. ¿Puedes encontrar la puerta?"
 intro = "Hay personas que nacen con las dos copias de un gen dañadas. Cuando baja la luz, dejan de ver el cuarto. Jesse le construye a Lara una maqueta de la prueba que tuvo que superar una terapia génica."
-video = "find-the-door-es-v2-1080p.mp4"
+video = "find-the-door-es-v3-1080p.mp4"
 seconds = 269
 chapters = [
   { at = 0, title = "El cuarto oscuro" },
