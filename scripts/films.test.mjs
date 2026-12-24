@@ -94,7 +94,7 @@ for (const film of all) {
         const src = track.match(/ src="?([^"\s>]+)/)[1];
         assert(src.startsWith(own), 'Subtitles must be the ones for this film, on this site: ' + src);
         await access(resolve(output, src.slice(1)));
-        assert.equal(/ default\b/.test(track), track.includes(`srclang="${lang}"`) || track.includes(`srclang=${lang}`));
+        assert.doesNotMatch(track, / default\b/, 'Subtitles start switched off');
       }
       const main = html.match(/<main\b[\s\S]*?<\/main>/)[0];
       assert(video.match(/ poster="?([^"\s>]+)/)[1].startsWith(own), 'Poster');
