@@ -12,7 +12,7 @@ themes = ["vision", "gene therapy", "what a test can miss"]
 
 question = "The room is dark. Can you find the door?"
 intro = "Some people are born with both copies of one gene broken. When the light drops, they lose the room. Jesse builds Lara a model of the test that a gene therapy had to pass."
-video = "find-the-door-1080p.mp4"
+video = "find-the-door-v2-1080p.mp4"
 seconds = 246
 chapters = [
   { at = 0, title = "The dark room" },
