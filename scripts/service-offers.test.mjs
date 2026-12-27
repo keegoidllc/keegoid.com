@@ -539,6 +539,7 @@ const spanish = {
   '/longevity/': '/es/longevity/',
   '/language/': '/es/idiomas/',
   '/picks/': '/es/lo-que-uso/',
+  '/we-the-shareholders/': '/es/nosotros-los-accionistas/',
   '/guilt-free-it/': '/es/guilt-free-it/',
   '/terms/longevity/': '/es/terms/longevity/',
 };
@@ -702,7 +703,7 @@ test('The shared menu resolves each guide and destination from every bilingual p
     const groups = {
       living: [daily, local('/longevity/')],
       business: [front, home + '#delegation', show, local('/ai/')],
-      more: [home + '#overview', home + '#posts', local('/language/'), local('/picks/')],
+      more: [home + '#overview', home + '#posts', local('/language/'), local('/picks/'), local('/we-the-shareholders/')],
     };
     const topics = [...groups.living, ...groups.business, local('/guilt-free-it/'), ...groups.more];
     const pricing = local('/pricing/');

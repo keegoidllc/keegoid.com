@@ -75,6 +75,10 @@
       {{ $sheets = $sheets | append (resources.Get "css/care-cycle.css") }}
       {{ $bundle = "css/welcome-care.css" }}
     {{ end }}
+    {{ if eq .Layout "shares" }}
+      {{ $sheets = $sheets | append (resources.Get "css/shares.css") }}
+      {{ $bundle = "css/welcome-shares.css" }}
+    {{ end }}
   {{ else if and .IsPage (eq .Section "services") (eq .File.TranslationBaseName "guilt-free-it") }}
     {{ $sheets = $sheets | append (resources.Get "css/care-cycle.css") }}
     {{ $bundle = "css/site-care.css" }}
