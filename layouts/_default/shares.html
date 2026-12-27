@@ -1,0 +1,146 @@
+{{ define "main" }}
+{{ $ui := .Params.ui }}
+{{ $es := eq .Language.Lang "es" }}
+<main class="shares" id="main-content" tabindex="-1">
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <p class="kicker">{{ .Params.kicker }}</p>
+      <h1 id="title">{{ .Params.heading }}<br><em>{{ .Params.emphasis }}</em></h1>
+      <p class="lead">{{ .Params.intro }}</p>
+      <a class="button" href="#write">{{ $ui.write }} <span aria-hidden="true">↓</span></a>
+      <p class="quiet"><a href="#plans">{{ $ui.compare }}</a></p>
+    </div>
+    <figure>
+      {{ partial "home-scene.html" (dict "hero" true "name" "hood-canal-olympics" "alt" $ui.art) }}
+      <figcaption>Hood Canal, Washington</figcaption>
+    </figure>
+  </section>
+
+  <section class="feature" aria-labelledby="view">
+    <div class="wrap share-view">
+      <div>
+        <p class="kicker" id="view">{{ $ui.why }}</p>
+        <blockquote><p>“{{ .Params.view.quote }}”</p></blockquote>
+        <p class="share-by">Keegan Mullaney</p>
+      </div>
+      <div class="share-text">
+        {{ range .Params.view.text }}<p>{{ . | markdownify }}</p>{{ end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap share-section" id="plans" aria-labelledby="plans-heading">
+    <h2 id="plans-heading">{{ $ui.plans }}</h2>
+    <p class="share-intro">{{ $ui.plans_intro }}</p>
+    <ol class="share-index">
+      {{ range $i, $plan := .Params.plans }}
+      <li><a href="#{{ $plan.id }}"><b aria-hidden="true">{{ add $i 1 }}</b><span><strong>{{ $plan.holder }}</strong>{{ $plan.name }}</span></a></li>
+      {{ end }}
+    </ol>
+    {{ range $i, $plan := .Params.plans }}
+    <article class="share-plan" id="{{ .id }}" aria-labelledby="{{ .id }}-heading">
+      <header>
+        <b aria-hidden="true">{{ add $i 1 }}</b>
+        <div>
+          <h3 id="{{ .id }}-heading">{{ .name }}</h3>
+          <p>{{ .who }}</p>
+        </div>
+      </header>
+      <dl>
+        <div><dt>{{ $ui.how }}</dt><dd>{{ partial "share-refs.html" (dict "text" .how "source" $ui.source) }}</dd></div>
+        <div><dt>{{ $ui.get }}</dt><dd>{{ partial "share-refs.html" (dict "text" .get "source" $ui.source) }}</dd></div>
+        <div><dt>{{ $ui.stands }}</dt><dd>{{ partial "share-refs.html" (dict "text" .stands "source" $ui.source) }}</dd></div>
+      </dl>
+      <div class="share-cases">
+        <section><h4>{{ $ui.pro }}</h4><p>{{ partial "share-refs.html" (dict "text" .pro "source" $ui.source) }}</p></section>
+        <section><h4>{{ $ui.con }}</h4><p>{{ partial "share-refs.html" (dict "text" .con "source" $ui.source) }}</p></section>
+      </div>
+    </article>
+    {{ end }}
+    <p class="share-note">{{ partial "share-refs.html" (dict "text" $ui.other "source" $ui.source) }}</p>
+  </section>
+
+  <section class="feature" aria-labelledby="alaska">
+    <div class="wrap share-alaska">
+      <div class="share-figure">
+        <strong>{{ $ui.alaska_amount }}</strong>
+        <span>{{ partial "share-refs.html" (dict "text" $ui.alaska_label "source" $ui.source) }}</span>
+      </div>
+      <div class="share-text">
+        <h2 id="alaska">{{ $ui.alaska }}</h2>
+        {{ range $ui.alaska_text }}<p>{{ partial "share-refs.html" (dict "text" . "source" $ui.source) }}</p>{{ end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap share-section share-pair" aria-labelledby="poll">
+    <div>
+      <h2 id="poll">{{ $ui.poll }}</h2>
+      <p>{{ partial "share-refs.html" (dict "text" $ui.poll_text "source" $ui.source) }}</p>
+      <dl class="share-bars">
+        {{ range $ui.poll_bars }}<div><dt>{{ .label }}</dt><dd style="--n: {{ .n }}%"><i></i><b>{{ .n }}%</b></dd></div>{{ end }}
+      </dl>
+      <p class="quiet">{{ $ui.poll_note }}</p>
+    </div>
+    <div>
+      <h2>{{ $ui.ask }}</h2>
+      <ul class="share-questions">
+        {{ range $ui.questions }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" id="write" aria-labelledby="write-heading">
+    <div class="wrap share-write">
+      <div class="share-why">
+        <h2 id="write-heading">{{ $ui.tell }}</h2>
+        <p>{{ partial "share-refs.html" (dict "text" $ui.tell_text "source" $ui.source) }}</p>
+        <dl class="share-bars">
+        {{ range $ui.tell_bars }}<div><dt>{{ .label }}</dt><dd style="--n: {{ .n }}%"><i></i><b>{{ .n }}%</b></dd></div>{{ end }}
+      </dl>
+        <p class="quiet">{{ $ui.tell_note }}</p>
+        <h3>{{ $ui.where }}</h3>
+        <p class="share-links">
+          <a class="button" href="https://www.house.gov/representatives/find-your-representative">{{ $ui.house }} <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://www.senate.gov/senators/senators-contact.htm">{{ $ui.senate }} <span aria-hidden="true">↗</span></a>
+        </p>
+        <p class="quiet">{{ $ui.where_note }}</p>
+      </div>
+      <div class="share-draft" id="share-draft" role="group" data-empty="{{ $ui.empty }}" data-copied="{{ $ui.copied }}" data-blocked="{{ $ui.blocked }}" aria-labelledby="draft-heading">
+        <h3 id="draft-heading">{{ $ui.draft }}</h3>
+        <p class="quiet">{{ $ui.draft_note }}</p>
+        {{ range .Params.message.prompts }}
+        <label for="share-{{ .id }}">{{ .label }}</label>
+        <p class="share-hint" id="share-{{ .id }}-hint">{{ .hint }}</p>
+        <textarea id="share-{{ .id }}" rows="3" aria-describedby="share-{{ .id }}-hint"></textarea>
+        {{ end }}
+        <button type="button" class="button">{{ $ui.copy }}</button>
+        <p class="share-status" id="share-status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap share-section" aria-labelledby="more">
+    <h2 id="more">{{ $ui.more }}</h2>
+    <nav class="share-more" aria-labelledby="more">
+      {{ range $ui.more_links }}<a href="{{ relref $ .path }}"><strong>{{ .name }}</strong><span>{{ .line }}</span></a>{{ end }}
+    </nav>
+  </section>
+
+  <section class="wrap share-section share-sources" id="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">{{ $ui.sources }}</h2>
+    <p>{{ $ui.checked }}</p>
+    <p>{{ $ui.credit }}</p>
+    <ol>
+      {{ range $i, $source := hugo.Data.share_sources.sources }}
+      <li id="source-{{ add $i 1 }}"><a href="{{ $source.url }}"{{ if $es }} lang="en" hreflang="en"{{ end }}>{{ $source.name }}</a> <span>{{ cond $es $source.by_es $source.by }}</span></li>
+      {{ end }}
+    </ol>
+  </section>
+</main>
+{{ end }}
+
+{{ define "scripts" }}
+  {{ $script := resources.Get "js/share-draft.js" | minify | fingerprint }}
+  <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{ end }}

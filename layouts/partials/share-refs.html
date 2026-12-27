@@ -1,0 +1,5 @@
+{{- /* Turn [3] into a link to source 3, and Markdown links into HTML. */ -}}
+{{- $link := printf `<sup><a href="#source-$1" aria-label="%s $1">$1</a></sup>` .source -}}
+{{- $html := replaceRE `\s*\[(\d+)\]` $link (.text | markdownify) -}}
+{{- /* Only back-to-back sources get a comma. */ -}}
+{{- replace $html "</sup><sup>" `</sup><sup class="next">` | safeHTML -}}
