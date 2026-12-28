@@ -26,8 +26,19 @@
           <a href="{{ $ai }}"{{ if eq $page $ai }} aria-current="page"{{ end }}><strong>{{ i18n "navAI" }}</strong><small>{{ i18n "navAIDetail" }}</small></a>
         </div>
       </details>
-      {{ $help := relref . "/guilt-free-it" }}
-      <a href="{{ $help }}"{{ if eq $page $help }} aria-current="page"{{ end }}>{{ .Site.Home.Params.help }}</a>
+      <details name="site-topic" id="menu-help">
+        <summary>{{ .Site.Home.Params.help }}</summary>
+        <div class="nav-links">
+          {{ range slice
+            (dict "path" "/guilt-free-it" "label" "navHelpCompare" "detail" "navHelpCompareDetail")
+            (dict "path" "/services/guilt-free-it" "label" "navCare" "detail" "navCareDetail")
+            (dict "path" "/services/backups" "label" "navBackups" "detail" "navBackupsDetail")
+          }}
+            {{ $target := relref $ .path }}
+            <a href="{{ $target }}"{{ if eq $target $page }} aria-current="page"{{ end }}><strong>{{ i18n .label }}</strong><small>{{ i18n .detail }}</small></a>
+          {{ end }}
+        </div>
+      </details>
       <details name="site-topic" id="menu-more">
         <summary>{{ i18n "navMore" }}</summary>
         <div class="nav-links">

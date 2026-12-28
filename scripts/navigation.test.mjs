@@ -170,7 +170,7 @@ test('Shared navigation supports keyboard use, same-page jumps and script-free a
         }
         await checkBar(page, service, width);
         await openTopics(bar);
-        for (const group of ['living', 'business', 'more']) {
+        for (const group of ['living', 'business', 'help', 'more']) {
           const panel = bar.locator('#menu-' + group);
           await panel.locator('summary').click();
           assert.equal(await bar.locator('details[open]').count(), 1, label);

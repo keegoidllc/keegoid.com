@@ -719,9 +719,10 @@ test('The shared menu resolves each guide and destination from every bilingual p
     const groups = {
       living: [daily, local('/longevity/')],
       business: [front, home + '#delegation', show, local('/ai/')],
+      help: [local('/guilt-free-it/'), local('/services/guilt-free-it/'), local('/services/backups/')],
       more: [home + '#overview', home + '#posts', local('/language/'), local('/picks/'), local('/we-the-shareholders/')],
     };
-    const topics = [...groups.living, ...groups.business, local('/guilt-free-it/'), ...groups.more];
+    const topics = [...groups.living, ...groups.business, ...groups.help, ...groups.more];
     const pricing = local('/pricing/');
     const account = local('/account/');
     for (const [enPath, esPath] of Object.entries(pairs)) {
@@ -1287,14 +1288,14 @@ test('Homepage and inner pages share localized menu controls and topic labels', 
     const menu = es ? 'Menú' : 'Menu';
     assert(controls.includes(menu), path + ' ' + menu);
     assert.deepEqual(controls.filter(label => label !== menu), es
-      ? ['Longevidad', 'Para tu negocio', 'Más']
-      : ['Longevity', 'For business', 'More'], path);
+      ? ['Longevidad', 'Para tu negocio', 'Soporte informático', 'Más']
+      : ['Longevity', 'For business', 'Computer help', 'More'], path);
     const labels = anchors(header).map(a => a.label);
     for (const label of [
       'Keegoid Daily', 'Longevity, Reconsidered', 'Keegoid Front Desk', 'Keegoid Show &amp; Sell', 'Blog',
-      ...(es ? ['Prueba Front Desk en Guilt-Free IT', 'Soporte informático', 'Compara las cinco opciones',
+      ...(es ? ['Prueba Front Desk en Guilt-Free IT', 'Compara el soporte informático', 'Copias de seguridad', 'Compara las cinco opciones',
         'Consultoría de IA', 'Precios', 'Clases de idiomas', 'Lo que uso']
-        : ['Try Front Desk at Guilt-Free IT', 'Computer help', 'Compare all five offerings',
+        : ['Try Front Desk at Guilt-Free IT', 'Compare computer help', 'Managed computer backups', 'Compare all five offerings',
           'AI consulting', 'Pricing', 'Language lessons', 'What I use']),
     ]) assert(labels.some(value => value.startsWith(label)), path + ' ' + label);
     if (path === '/' || path === '/es/') {
