@@ -560,6 +560,22 @@ function guideDestinations(home, page) {
   return rooted;
 }
 
+// Sources are numbered by position. Adding or removing one without renumbering
+// leaves a source nobody cites or a number with no source. A straight swap of
+// two sources is not caught here.
+test('We the Shareholders cites every source, in the same places in both languages', async () => {
+  const route = '/we-the-shareholders/';
+  const cited = {};
+  for (const path of [route, spanish[route]]) {
+    const page = main(await html(path));
+    const sources = [...page.matchAll(/\sid="?source-([^"\s>]+)/g)].map(m => m[1]);
+    cited[path] = [...page.matchAll(/href="?#source-([^"\s>]+)/g)].map(m => m[1]);
+    assert(sources.length, path + ' lists no sources');
+    assert.deepEqual(new Set(cited[path]), new Set(sources), path + ' citations do not match its source list');
+  }
+  assert.deepEqual(cited[spanish[route]], cited[route], 'The languages cite different sources');
+});
+
 test('Each guide has localized public downloads and a separate inquiry for the paid guide', async () => {
   for (const lang of ['en', 'es']) {
     const es = lang === 'es';

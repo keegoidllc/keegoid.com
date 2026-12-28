@@ -2,6 +2,8 @@
 (() => {
   const draft = document.getElementById('share-draft');
   const status = document.getElementById('share-status');
+  // An edit makes the last message out of date.
+  draft.addEventListener('input', () => { status.textContent = ''; });
   draft.querySelector('button').addEventListener('click', async () => {
     const fields = [...draft.querySelectorAll('textarea')];
     const message = fields.map(field => field.value.trim()).filter(Boolean).join('\n\n');
