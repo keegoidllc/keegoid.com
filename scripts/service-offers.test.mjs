@@ -568,8 +568,8 @@ test('We the Shareholders cites every source, in the same places in both languag
   const cited = {};
   for (const path of [route, spanish[route]]) {
     const page = main(await html(path));
-    const sources = [...page.matchAll(/\sid="?source-(\d+)/g)].map(m => +m[1]);
-    cited[path] = [...page.matchAll(/href="?#source-(\d+)/g)].map(m => +m[1]);
+    const sources = [...page.matchAll(/\sid="?source-([^"\s>]+)/g)].map(m => +m[1]);
+    cited[path] = [...page.matchAll(/href="?#source-([^"\s>]+)/g)].map(m => +m[1]);
     assert(sources.length, path + ' lists no sources');
     assert.deepEqual([...new Set(cited[path])].sort((a, b) => a - b), sources, path + ' citations do not match its source list');
   }
